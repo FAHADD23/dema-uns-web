@@ -432,7 +432,7 @@
                     <div id="edit-ktm-wrap" class="hidden pt-1">
                         <strong class="text-dark block mb-1.5">Berkas KTM Verifikasi:</strong>
                         <img id="edit-ktm-img" src="" alt="Foto KTM Pelapor" class="hidden max-h-56 rounded-lg border border-stone-200 object-contain bg-white">
-                        <a id="edit-ktm-pdf" href="#" download="ktm-pelapor.pdf" class="hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-primary text-white font-bold text-xs hover:bg-dark">Unduh KTM (PDF)</a>
+                        <a id="edit-ktm-pdf" href="#" download="ktm-pelapor.pdf" class="hidden items-center gap-1.5 px-3 py-1.5 rounded-lg bg-primary text-white font-bold text-xs hover:bg-dark">Unduh KTM (PDF)</a>
                     </div>
                     <p><strong class="text-dark">Judul:</strong> <span id="edit-judul"></span></p>
                     <p class="pt-1 text-stone-600 whitespace-pre-wrap" id="edit-detail"></p>
@@ -799,6 +799,7 @@
             const ktmData = String(item.ktm_data || '');
             ktmImg.classList.add('hidden');
             ktmPdf.classList.add('hidden');
+            ktmPdf.classList.remove('inline-flex');
             if (ktmData.startsWith('data:image/')) {
                 ktmImg.src = ktmData;
                 ktmImg.classList.remove('hidden');
@@ -807,6 +808,7 @@
                 ktmPdf.href = ktmData;
                 ktmPdf.download = `KTM-${item.token}.pdf`;
                 ktmPdf.classList.remove('hidden');
+                ktmPdf.classList.add('inline-flex');
                 ktmWrap.classList.remove('hidden');
             } else {
                 ktmWrap.classList.add('hidden');
