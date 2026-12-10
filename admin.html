@@ -79,6 +79,9 @@
             <button type="button" data-tab="sakti" class="tab-btn px-4 py-2 rounded-xl text-xs font-bold bg-primary text-white transition-colors cursor-pointer">
                 Kelola Laporan SAKTi
             </button>
+            <button type="button" data-tab="hukum" class="tab-btn px-4 py-2 rounded-xl text-xs font-bold bg-white text-stone-600 border border-stone-200 hover:text-primary transition-colors cursor-pointer">
+                Produk Hukum (JDIH)
+            </button>
             <button type="button" data-tab="agenda" class="tab-btn px-4 py-2 rounded-xl text-xs font-bold bg-white text-stone-600 border border-stone-200 hover:text-primary transition-colors cursor-pointer">
                 Kalender Agenda
             </button>
@@ -230,6 +233,69 @@
                 <div id="activity-list" class="space-y-3"></div>
             </div>
         </section>
+        <!-- TAB 1B: PRODUK HUKUM (KOMISI 1 & SUPER ADMIN) -->
+        <section id="panel-hukum" class="hidden grid-cols-1 lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-5 bg-white rounded-2xl border border-stone-200 shadow-sm p-6 h-fit">
+                <h2 class="text-base font-bold text-dark mb-4">Tambah Produk Hukum (JDIH)</h2>
+                <form id="hukum-form" class="space-y-4">
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label for="hk-cat" class="block text-xs font-bold uppercase tracking-wider mb-1.5">Kategori</label>
+                            <select id="hk-cat" required class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 bg-light text-sm focus:outline-none focus:border-primary">
+                                <option value="uu">Undang-Undang (UU)</option>
+                                <option value="perma">Peraturan DEMA</option>
+                                <option value="adart">AD/ART KBM UNS</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="hk-status" class="block text-xs font-bold uppercase tracking-wider mb-1.5">Status</label>
+                            <select id="hk-status" required class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 bg-light text-sm focus:outline-none focus:border-primary">
+                                <option value="Berlaku">Berlaku</option>
+                                <option value="Dicabut">Dicabut</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div>
+                        <label for="hk-title" class="block text-xs font-bold uppercase tracking-wider mb-1.5">Judul Peraturan</label>
+                        <input type="text" id="hk-title" placeholder="UU KBM UNS Nomor 01 Tahun 2026" required class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 bg-light text-sm focus:outline-none focus:border-primary">
+                    </div>
+                    <div>
+                        <label for="hk-subtitle" class="block text-xs font-bold uppercase tracking-wider mb-1.5">Tentang</label>
+                        <input type="text" id="hk-subtitle" placeholder="Tentang ..." required class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 bg-light text-sm focus:outline-none focus:border-primary">
+                    </div>
+                    <div>
+                        <label for="hk-desc" class="block text-xs font-bold uppercase tracking-wider mb-1.5">Ringkasan Isi</label>
+                        <textarea id="hk-desc" rows="3" placeholder="Ringkasan pokok pengaturan..." required class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 bg-light text-sm focus:outline-none focus:border-primary"></textarea>
+                    </div>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label for="hk-tgl-card" class="block text-xs font-bold uppercase tracking-wider mb-1.5">Tanggal Ringkas</label>
+                            <input type="text" id="hk-tgl-card" placeholder="Disahkan 10 Juni 2026" required class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 bg-light text-sm focus:outline-none focus:border-primary">
+                        </div>
+                        <div>
+                            <label for="hk-ttd" class="block text-xs font-bold uppercase tracking-wider mb-1.5">Penandatangan</label>
+                            <input type="text" id="hk-ttd" placeholder="Ketua Umum DEMA UNS 2026" required class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 bg-light text-sm focus:outline-none focus:border-primary">
+                        </div>
+                    </div>
+                    <div>
+                        <label for="hk-cabut" class="block text-xs font-bold uppercase tracking-wider mb-1.5">Mencabut (Opsional)</label>
+                        <input type="text" id="hk-cabut" placeholder="-" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 bg-light text-sm focus:outline-none focus:border-primary">
+                    </div>
+                    <div>
+                        <label for="hk-file" class="block text-xs font-bold uppercase tracking-wider mb-1.5">Path / URL PDF</label>
+                        <input type="text" id="hk-file" placeholder="assets/UU_KBM_UNS_NO_1_TAHUN_2026.pdf atau https://..." required class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 bg-light text-sm focus:outline-none focus:border-primary">
+                    </div>
+                    <button type="submit" class="w-full bg-primary hover:bg-dark text-white font-bold py-3 rounded-xl text-sm transition-colors cursor-pointer">
+                        Simpan Produk Hukum
+                    </button>
+                </form>
+            </div>
+            <div class="lg:col-span-7 bg-white rounded-2xl border border-stone-200 shadow-sm p-6">
+                <h2 class="text-base font-bold text-dark mb-4">Daftar Produk Hukum Tersimpan</h2>
+                <div id="hukum-list" class="space-y-3"></div>
+            </div>
+        </section>
+
         <!-- TAB 4: KELOLA ADMIN (SUPER ADMIN ONLY) -->
         <section id="panel-admins" class="hidden grid-cols-1 lg:grid-cols-12 gap-6">
             <div class="lg:col-span-5 bg-white rounded-2xl border border-stone-200 shadow-sm p-6 h-fit">
@@ -252,10 +318,12 @@
                         <div>
                             <label for="inv-role" class="block text-xs font-bold uppercase tracking-wider mb-1.5">Role</label>
                             <select id="inv-role" required class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 bg-light text-sm font-medium focus:outline-none focus:border-primary">
-                                <option value="admin">Admin Umum</option>
-                                <option value="admin_sakti">Admin SAKTi</option>
-                                <option value="admin_konten">Admin Konten</option>
-                                <option value="super_admin">Super Admin</option>
+                                <option value="komisi_1">Komisi 1 (Produk Hukum)</option>
+                                <option value="komisi_2">Komisi 2 (SAKTi)</option>
+                                <option value="komisi_3">Komisi 3 (Kalender Agenda)</option>
+                                <option value="biro_adkes">Biro Adkes (Aktivitas)</option>
+                                <option value="biro_po">Biro PO (Agenda &amp; Aktivitas)</option>
+                                <option value="super_admin">Super Admin (Akses Penuh)</option>
                             </select>
                         </div>
                     </div>
@@ -317,21 +385,25 @@
     <script>
         let sbClient = null;
         let currentUserId = null;
-        let currentUserRole = 'admin';
+        let currentUserRole = 'komisi_2';
         let saktiCache = [];
 
         const ROLE_LABELS = {
             super_admin: 'Super Admin',
-            admin: 'Admin Umum',
-            admin_sakti: 'Admin SAKTi',
-            admin_konten: 'Admin Konten'
+            komisi_1: 'Komisi 1 (Produk Hukum)',
+            komisi_2: 'Komisi 2 (SAKTi)',
+            komisi_3: 'Komisi 3 (Agenda)',
+            biro_adkes: 'Biro Adkes (Aktivitas)',
+            biro_po: 'Biro PO (Agenda & Aktivitas)'
         };
 
         const ROLE_TABS = {
-            super_admin: ['sakti', 'agenda', 'aktivitas', 'admins'],
-            admin: ['sakti', 'agenda', 'aktivitas'],
-            admin_sakti: ['sakti'],
-            admin_konten: ['agenda', 'aktivitas']
+            super_admin: ['sakti', 'hukum', 'agenda', 'aktivitas', 'admins'],
+            komisi_1: ['hukum'],
+            komisi_2: ['sakti'],
+            komisi_3: ['agenda'],
+            biro_adkes: ['aktivitas'],
+            biro_po: ['agenda', 'aktivitas']
         };
 
         function showToast(msg, isError = false) {
@@ -363,6 +435,7 @@
 
             const panels = {
                 sakti: { el: document.getElementById('panel-sakti'), showClass: 'space-y-6' },
+                hukum: { el: document.getElementById('panel-hukum'), showClass: 'grid grid-cols-1 lg:grid-cols-12 gap-6' },
                 agenda: { el: document.getElementById('panel-agenda'), showClass: 'grid grid-cols-1 lg:grid-cols-12 gap-6' },
                 aktivitas: { el: document.getElementById('panel-aktivitas'), showClass: 'grid grid-cols-1 lg:grid-cols-12 gap-6' },
                 admins: { el: document.getElementById('panel-admins'), showClass: 'grid grid-cols-1 lg:grid-cols-12 gap-6' }
@@ -403,7 +476,7 @@
             }
 
             currentUserId = adminRow.user_id;
-            currentUserRole = adminRow.role || 'admin';
+            currentUserRole = adminRow.role || 'komisi_2';
             const roleLabel = ROLE_LABELS[currentUserRole] || currentUserRole;
 
             document.getElementById('admin-identity').textContent = `${adminRow.nama} — ${adminRow.jabatan} (${roleLabel})`;
@@ -415,6 +488,7 @@
 
             const tasks = [];
             if (allowedTabs.includes('sakti')) tasks.push(loadSakti());
+            if (allowedTabs.includes('hukum')) tasks.push(loadLegalProducts());
             if (allowedTabs.includes('agenda')) tasks.push(loadAgendas());
             if (allowedTabs.includes('aktivitas')) tasks.push(loadActivities());
             if (allowedTabs.includes('admins')) tasks.push(loadAdminManagement());
@@ -687,6 +761,93 @@
             e.target.reset();
             showToast('Aktivitas berhasil ditambahkan.');
             loadActivities();
+        });
+
+        // === PRODUK HUKUM (KOMISI 1 & SUPER ADMIN) ===
+        const HUKUM_CAT_LABELS = {
+            uu: 'Undang-Undang (UU)',
+            perma: 'Peraturan DEMA',
+            adart: 'AD/ART KBM UNS'
+        };
+
+        async function loadLegalProducts() {
+            const { data, error } = await sbClient
+                .from('legal_products')
+                .select('*')
+                .order('created_at', { ascending: false });
+
+            if (error) return;
+            const list = document.getElementById('hukum-list');
+            list.innerHTML = '';
+
+            if (!data || data.length === 0) {
+                const p = document.createElement('p');
+                p.className = 'text-xs text-stone-500';
+                p.textContent = 'Belum ada produk hukum di database.';
+                list.appendChild(p);
+                return;
+            }
+
+            data.forEach(doc => {
+                const card = document.createElement('div');
+                card.className = 'p-4 rounded-xl bg-light border border-stone-200 flex items-start justify-between gap-4';
+
+                const info = document.createElement('div');
+                const meta = document.createElement('p');
+                meta.className = 'text-[11px] font-bold text-primary';
+                meta.textContent = `${doc.cat_label} • ${doc.status} • ${doc.tanggal_card}`;
+                const title = document.createElement('h4');
+                title.className = 'text-sm font-bold text-dark mt-0.5';
+                title.textContent = doc.title;
+                const sub = document.createElement('p');
+                sub.className = 'text-xs text-stone-600 mt-1';
+                sub.textContent = doc.subtitle;
+                info.append(meta, title, sub);
+
+                const del = document.createElement('button');
+                del.type = 'button';
+                del.className = 'text-xs font-bold text-rose-600 hover:text-rose-800 shrink-0 cursor-pointer';
+                del.textContent = 'Hapus';
+                del.addEventListener('click', async () => {
+                    const { error: delErr } = await sbClient.from('legal_products').delete().eq('id', doc.id);
+                    if (delErr) return showToast('Gagal menghapus produk hukum.', true);
+                    showToast('Produk hukum dihapus.');
+                    loadLegalProducts();
+                });
+
+                card.append(info, del);
+                list.appendChild(card);
+            });
+        }
+
+        document.getElementById('hukum-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const cat = document.getElementById('hk-cat').value;
+            const catLabel = HUKUM_CAT_LABELS[cat] || cat;
+            const tglCard = document.getElementById('hk-tgl-card').value.trim();
+            const title = document.getElementById('hk-title').value.trim();
+            const subtitle = document.getElementById('hk-subtitle').value.trim();
+
+            const payload = {
+                cat,
+                cat_label: catLabel,
+                status: document.getElementById('hk-status').value,
+                title,
+                subtitle,
+                description: document.getElementById('hk-desc').value.trim(),
+                tanggal_card: tglCard,
+                jenis: catLabel,
+                tanggal: tglCard,
+                ttd: document.getElementById('hk-ttd').value.trim(),
+                cabut: document.getElementById('hk-cabut').value.trim() || '-',
+                file_url: document.getElementById('hk-file').value.trim(),
+                keywords: `${title} ${subtitle} ${catLabel}`.toLowerCase()
+            };
+            const { error } = await sbClient.from('legal_products').insert(payload);
+            if (error) return showToast('Gagal menambahkan produk hukum.', true);
+            e.target.reset();
+            showToast('Produk hukum berhasil ditambahkan.');
+            loadLegalProducts();
         });
 
         // === KELOLA ADMIN (SUPER ADMIN) ===
