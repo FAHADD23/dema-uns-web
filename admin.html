@@ -1094,6 +1094,17 @@
         });
 
         // === AGENDA ===
+        let agendaSeededOnce = false;
+        const INITIAL_AGENDAS = [
+            { event_date: '2026-05-23', time_label: '09.00 WIB', location: 'Gedung Graha Ormawa', title: 'Sidang Paripurna I DEMA UNS', description: 'Pembahasan dan penetapan agenda strategis awal periode kepengurusan 2026.' },
+            { event_date: '2026-06-03', time_label: '10.00 WIB', location: 'Jakarta / Kampus UNTAR', title: 'Studi Banding DEMA UNS x DPM UNTAR', description: 'Pertukaran wawasan kelegislatifan dan manajemen kelembagaan parlemen mahasiswa.' },
+            { event_date: '2026-06-12', time_label: '13.00 WIB', location: 'Gedung E FKIP UNS', title: 'Sambang Fakultas: DEMA FKIP UNS', description: 'Koordinasi kelembagaan dan penjaringan aspirasi bersama DEMA FKIP UNS.' },
+            { event_date: '2026-09-08', time_label: '15.30 WIB', location: 'RK 2 Lt. 1 FK UNS', title: 'Serap Aspirasi Fakultas Kedokteran', description: 'Forum diskusi dan penjaringan aspirasi mahasiswa bersama DEMA FK UNS.' },
+            { event_date: '2026-09-12', time_label: '08.30 WIB', location: 'Ruang Sidang DEMA UNS', title: 'Pleno Tengah Periode', description: 'Evaluasi capaian program kerja paruh periode kepengurusan DEMA UNS 2026.' },
+            { event_date: '2026-09-18', time_label: '19.00 WIB', location: 'Kampus UNS Kentingan', title: 'Sarasehan DEMA UNS x BEM UNS', description: 'Silaturahmi dan penyelarasan sinergi kelembagaan eksekutif-legislatif.' },
+            { event_date: '2026-09-26', time_label: '09.00 WIB', location: 'Ruang Sidang Utama', title: 'Sidang Paripurna II DEMA UNS', description: 'Sidang penetapan ketetapan dan evaluasi agenda strategis DEMA UNS.' }
+        ];
+
         async function loadAgendas() {
             const { data, error } = await sbClient
                 .from('agendas')
@@ -1103,6 +1114,14 @@
             if (error) return;
             const list = document.getElementById('agenda-list');
             list.innerHTML = '';
+
+            if ((!data || data.length === 0) && !agendaSeededOnce) {
+                agendaSeededOnce = true;
+                const { error: seedErr } = await sbClient.from('agendas').insert(INITIAL_AGENDAS);
+                if (!seedErr) {
+                    return loadAgendas();
+                }
+            }
 
             if (!data || data.length === 0) {
                 const p = document.createElement('p');
@@ -1230,6 +1249,16 @@
         });
 
         // === PRODUK HUKUM (KOMISI 1 & SUPER ADMIN) ===
+        let hukumSeededOnce = false;
+        const INITIAL_LEGAL_PRODUCTS = [
+            { cat: 'adart', cat_label: 'AD/ART KBM UNS', title: 'AD/ART KBM UNS', subtitle: 'Anggaran Dasar & Anggaran Rumah Tangga Keluarga Besar Mahasiswa UNS', description: 'Peraturan dasar tertulis yang mengatur asas, landasan Tri Dharma, kedaulatan, struktur keorganisasian tingkat universitas hingga program studi, hak dan kewajiban mahasiswa, serta tata kelola KBM UNS.', tanggal_card: 'Ditetapkan 3 Februari 2000', jenis: 'AD/ART KBM UNS', tanggal: 'Surakarta, 3 Februari 2000', ttd: 'Kongres Mahasiswa / Musyawarah KBM UNS', cabut: '-', status: 'Berlaku', file_url: 'assets/AD-ART_KBM_UNS.pdf', keywords: 'ad art anggaran dasar rumah tangga kbm uns 2000' },
+            { cat: 'uu', cat_label: 'Undang-Undang (UU)', title: 'UU KBM UNS Nomor 02 Tahun 2025', subtitle: 'Tentang Pemilihan Umum Mahasiswa', description: 'Mengatur penyelenggaraan Pemilihan Umum Mahasiswa (Pemilu UNS) secara daring untuk memilih Anggota Legislatif DEMA UNS serta Presiden dan Wakil Presiden BEM UNS, pembentukan KPU UNS, Tim ITPD, Panwaslu, Tim Yudisial, hingga penyelesaian sengketa Pemilu.', tanggal_card: 'Disahkan 18 September 2025', jenis: 'Undang-Undang (UU)', tanggal: '18 September 2025 (21:56 WIB)', ttd: 'Bagus Tri Oxtavianto Wibowo (Ketua Umum DEMA UNS 2025)', cabut: 'Undang-Undang KBM UNS Nomor 1 Tahun 2020 tentang Pemilihan Umum Mahasiswa UNS', status: 'Berlaku', file_url: 'assets/UU_KBM_UNS_NO_2_TAHUN_2025.pdf', keywords: 'uu nomor 02 2 tahun 2025 pemilihan umum mahasiswa pemilu pemira kpu panwaslu itpd yudisial' },
+            { cat: 'uu', cat_label: 'Undang-Undang (UU)', title: 'UU KBM UNS Nomor 01 Tahun 2025', subtitle: 'Tentang Pengawasan Badan Eksekutif Mahasiswa UNS', description: 'Mengatur mekanisme pengawasan kinerja BEM UNS oleh DEMA UNS, perizinan aksi/penyikapan publik, alur pengesahan program kerja, pelaksanaan Progress Report, serta penjatuhan sanksi eksekutif.', tanggal_card: 'Disahkan 21 Juni 2025', jenis: 'Undang-Undang (UU)', tanggal: '21 Juni 2025 (12:25 WIB)', ttd: 'Bagus Tri Oxtavianto Wibowo (Ketua Umum DEMA UNS 2025)', cabut: 'Ketetapan / Peraturan Pengawasan BEM UNS Terdahulu', status: 'Berlaku', file_url: 'assets/UU_KBM_UNS_NO_1_TAHUN_2025.pdf', keywords: 'uu nomor 01 1 tahun 2025 pengawasan bem uns eksekutif progress report' },
+            { cat: 'perma', cat_label: 'Peraturan DEMA', title: 'Peraturan DEMA UNS Nomor 01 Tahun 2025', subtitle: 'Tentang Tata Tertib Dewan Mahasiswa UNS', description: 'Mengatur susunan kelengkapan dewan, fungsi legislasi, aspirasi, pengawasan, anggaran, tata cara persidangan dan rapat, hak interpelasi, angket, serta pengawasan internal DEMA UNS.', tanggal_card: 'Disahkan 21 Juni 2025', jenis: 'Peraturan DEMA', tanggal: '21 Juni 2025 (13:58 WIB)', ttd: 'Bagus Tri Oxtavianto Wibowo (Ketua Umum DEMA UNS 2025)', cabut: 'Peraturan Tata Tertib DEMA UNS Periode Sebelumnya', status: 'Berlaku', file_url: 'assets/PERATURAN_DEMA_NO_1_TAHUN_2025.pdf', keywords: 'peraturan dema nomor 01 1 tahun 2025 tata tertib persidangan rapat' },
+            { cat: 'uu', cat_label: 'Undang-Undang (UU)', title: 'UU KBM UNS Nomor 02 Tahun 2018', subtitle: 'Tentang Pembentukan Peraturan Perundang-undangan KBM UNS', description: 'Landasan yuridis tata cara pembentukan hukum di KBM UNS, meliputi hierarki perundang-undangan, Proleg KBM UNS, teknik penyusunan naskah hukum, serta tahapan pengesahan dan pengundangan.', tanggal_card: 'Disahkan 16 September 2018', jenis: 'Undang-Undang (UU)', tanggal: '16 September 2018', ttd: 'Muhammad Gilar Hellas Duta (Ketua DEMA UNS 2018)', cabut: 'Peraturan Perundang-undangan KBM UNS Terdahulu', status: 'Berlaku', file_url: 'assets/UU_KBM_UNS_NO_2_TAHUN_2018.pdf', keywords: 'uu nomor 02 2 tahun 2018 pembentukan peraturan perundang-undangan kbm uns proleg' },
+            { cat: 'uu', cat_label: 'Undang-Undang (UU)', title: 'UU KBM UNS Nomor 04 Tahun 2018', subtitle: 'Tentang Partai Politik Mahasiswa', description: 'Mengatur syarat pembentukan, verifikasi legalitas, pendanaan, hak dan kewajiban, penyelesaian sengketa internal partai, serta pengawasan partai politik peserta Pemilu Mahasiswa UNS.', tanggal_card: 'Disahkan Tahun 2018', jenis: 'Undang-Undang (UU)', tanggal: 'Tahun 2018', ttd: 'Ketua DEMA UNS 2018', cabut: 'Undang-Undang Nomor 02 Tahun 2013 tentang Partai Politik Mahasiswa UNS', status: 'Berlaku', file_url: 'assets/UU_KBM_UNS_NO_4_TAHUN_2018.pdf', keywords: 'uu nomor 04 4 tahun 2018 partai politik mahasiswa parpol pemilu kbm uns' }
+        ];
+
         const HUKUM_CAT_LABELS = {
             uu: 'Undang-Undang (UU)',
             perma: 'Peraturan DEMA',
@@ -1245,6 +1274,14 @@
             if (error) return;
             const list = document.getElementById('hukum-list');
             list.innerHTML = '';
+
+            if ((!data || data.length === 0) && !hukumSeededOnce) {
+                hukumSeededOnce = true;
+                const { error: seedErr } = await sbClient.from('legal_products').insert(INITIAL_LEGAL_PRODUCTS);
+                if (!seedErr) {
+                    return loadLegalProducts();
+                }
+            }
 
             if (!data || data.length === 0) {
                 const p = document.createElement('p');
@@ -1270,9 +1307,24 @@
                 sub.textContent = doc.subtitle;
                 info.append(meta, title, sub);
 
+                const actions = document.createElement('div');
+                actions.className = 'flex items-center gap-2 shrink-0';
+
+                const toggleStatus = document.createElement('button');
+                toggleStatus.type = 'button';
+                toggleStatus.className = 'text-xs font-bold text-primary hover:text-dark cursor-pointer';
+                toggleStatus.textContent = doc.status === 'Berlaku' ? 'Cabut' : 'Aktifkan';
+                toggleStatus.addEventListener('click', async () => {
+                    const nextStatus = doc.status === 'Berlaku' ? 'Dicabut' : 'Berlaku';
+                    const { error: updErr } = await sbClient.from('legal_products').update({ status: nextStatus }).eq('id', doc.id);
+                    if (updErr) return showToast('Gagal mengubah status produk hukum.', true);
+                    showToast(`Status diubah menjadi ${nextStatus}.`);
+                    loadLegalProducts();
+                });
+
                 const del = document.createElement('button');
                 del.type = 'button';
-                del.className = 'text-xs font-bold text-rose-600 hover:text-rose-800 shrink-0 cursor-pointer';
+                del.className = 'text-xs font-bold text-rose-600 hover:text-rose-800 cursor-pointer';
                 del.textContent = 'Hapus';
                 del.addEventListener('click', async () => {
                     const { error: delErr } = await sbClient.from('legal_products').delete().eq('id', doc.id);
@@ -1281,7 +1333,8 @@
                     loadLegalProducts();
                 });
 
-                card.append(info, del);
+                actions.append(toggleStatus, del);
+                card.append(info, actions);
                 list.appendChild(card);
             });
         }

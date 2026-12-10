@@ -912,17 +912,16 @@
                 ]);
 
                 if (Array.isArray(agendas) && agendas.length > 0) {
+                    Object.keys(localEventsData).forEach(k => delete localEventsData[k]);
                     agendas.forEach(ev => {
                         const key = ev.event_date;
                         if (!localEventsData[key]) localEventsData[key] = [];
-                        if (!localEventsData[key].some(x => x.title === ev.title)) {
-                            localEventsData[key].push({
-                                time: ev.time_label,
-                                location: ev.location || '',
-                                title: ev.title,
-                                desc: ev.description || ''
-                            });
-                        }
+                        localEventsData[key].push({
+                            time: ev.time_label,
+                            location: ev.location || '',
+                            title: ev.title,
+                            desc: ev.description || ''
+                        });
                     });
                     renderCalendarGrid();
                 }

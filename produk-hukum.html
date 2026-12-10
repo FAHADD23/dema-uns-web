@@ -161,6 +161,7 @@
                         <select id="status-filter" class="w-full bg-light border border-stone-200 rounded-xl px-3.5 py-2.5 text-sm font-medium text-stone-700 focus:outline-none focus:border-primary cursor-pointer">
                             <option value="all">Semua Status</option>
                             <option value="berlaku">Berlaku</option>
+                            <option value="dicabut">Dicabut</option>
                         </select>
                     </div>
                 </div>
@@ -426,11 +427,15 @@
 
         function cardHTML(d) {
             const safeFile = isSafePdfPath(d.file) ? escapeHTML(d.file) : '#';
+            const isDicabut = String(d.status || 'Berlaku').toLowerCase() === 'dicabut';
+            const statusCls = isDicabut
+                ? 'bg-rose-50 text-rose-700 border-rose-200'
+                : 'bg-emerald-50 text-emerald-700 border-emerald-200';
             return `
             <article class="bg-white rounded-2xl border border-stone-200 shadow-sm hover:border-primary/40 transition-colors p-6 flex flex-col md:flex-row md:items-center justify-between gap-5">
                 <div class="space-y-2 max-w-3xl">
                     <div class="flex flex-wrap items-center gap-2">
-                        <span class="bg-emerald-50 text-emerald-700 text-[11px] font-bold px-2.5 py-0.5 rounded-md border border-emerald-200">Berlaku</span>
+                        <span class="${statusCls} text-[11px] font-bold px-2.5 py-0.5 rounded-md border">${isDicabut ? 'Dicabut' : 'Berlaku'}</span>
                         <span class="bg-primary text-accent text-[11px] font-bold px-2.5 py-0.5 rounded-md">${escapeHTML(d.catLabel)}</span>
                         <span class="text-xs text-stone-400 font-medium">${escapeHTML(d.tanggalCard)}</span>
                     </div>
@@ -456,7 +461,8 @@
             const hasil = DOCS.filter(d => {
                 const cocokCari = q === '' || norm(d.title + d.subtitle + d.keywords + d.catLabel).includes(q);
                 const cocokCat = cat === 'all' || d.cat === cat;
-                const cocokStatus = status === 'all' || status === 'berlaku';
+                const docStatus = String(d.status || 'Berlaku').toLowerCase();
+                const cocokStatus = status === 'all' || docStatus === status;
                 return cocokCari && cocokCat && cocokStatus;
             });
 
@@ -578,9 +584,9 @@
                     .order('created_at', { ascending: false });
                 if (error || !Array.isArray(data) || data.length === 0) return;
 
+                DOCS.length = 0;
                 data.forEach(row => {
-                    if (DOCS.some(d => d.title.toLowerCase() === String(row.title || '').toLowerCase())) return;
-                    DOCS.unshift({
+                    DOCS.push({
                         id: 'sb-' + row.id,
                         cat: row.cat,
                         catLabel: row.cat_label,
@@ -592,13 +598,14 @@
                         tanggal: row.tanggal,
                         ttd: row.ttd,
                         cabut: row.cabut || '-',
+                        status: row.status || 'Berlaku',
                         file: row.file_url,
                         keywords: row.keywords || ''
                     });
                 });
 
                 el('stat-total').textContent = String(DOCS.length);
-                el('stat-berlaku').textContent = String(DOCS.length);
+                el('stat-berlaku').textContent = String(DOCS.filter(d => String(d.status || 'Berlaku').toLowerCase() === 'berlaku').length);
                 applyFilter();
             } catch {}
         }
