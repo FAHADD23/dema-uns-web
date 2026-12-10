@@ -416,21 +416,13 @@
         async function prosesKirim(formData, supabasePayload, btnSubmit) {
             try {
                 const sbClient = typeof window.getSupabaseClient === 'function' ? window.getSupabaseClient() : null;
-                const tasks = [
-                    fetch(SCRIPT_URL, {
-                        method: 'POST',
-                        mode: 'no-cors',
-                        credentials: 'omit',
-                        headers: {
-                            'Content-Type': 'application/x-www-form-urlencoded'
-                        },
-                        body: formData.toString()
-                    })
-                ];
-                if (sbClient) {
-                    tasks.push(sbClient.from('sakti_reports').insert(supabasePayload));
+                if (!sbClient) {
+                    throw new Error('Supabase belum terkonfigurasi.');
                 }
-                await Promise.allSettled(tasks);
+                const { error } = await sbClient.from('sakti_reports').insert(supabasePayload);
+                if (error) {
+                    throw error;
+                }
 
                 try {
                     localStorage.setItem('sakti_last_submit', String(Date.now()));
