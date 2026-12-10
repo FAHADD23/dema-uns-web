@@ -3,494 +3,459 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Aktivitas & Berita | DEMA UNS 2026</title>
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests;">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <title>Aktivitas &amp; Dokumentasi — DEMA UNS 2026</title>
 
-    <!-- Memanggil Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
             theme: {
                 fontFamily: {
-                    sans: ['Poppins', 'sans-serif'],
+                    sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    serif: ['Playfair Display', 'serif']
                 },
                 extend: {
                     colors: {
-                        primary: '#7F011F', /* Wine Red */
-                        accent: '#F5EBD0',  /* Light Sand */
-                        dark: '#2d000a',    /* Dark Wine */
-                        light: '#fdfbf7'    /* Soft Cream */
+                        primary: '#7F011F',
+                        accent: '#F5EBD0',
+                        dark: '#22030A',
+                        light: '#FAF8F5'
                     }
                 }
             }
+        };
+        if (window.top !== window.self) {
+            window.top.location = window.self.location;
         }
     </script>
 </head>
-<body class="bg-light text-dark font-sans relative">
+<body class="bg-light text-dark font-sans antialiased selection:bg-primary selection:text-accent flex flex-col min-h-screen">
 
- <!-- NAVBAR DEMA UNS -->
-<div id="navbar" class="fixed top-6 left-1/2 transform -translate-x-1/2 z-50 w-auto transition-all duration-500">
-    <nav class="bg-[#7F011F]/90 backdrop-blur-md border border-white/20 shadow-2xl rounded-full px-8 py-3.5 flex items-center justify-between gap-8 md:gap-10">
-        <!-- Logo -->
-        <a href="index.html" class="flex items-center shrink-0">
-            <img src="assets/logo-dema.png" alt="Logo DEMA UNS" class="w-10 h-10 object-contain">
-        </a>
-
-        <!-- Menu Desktop -->
-        <div class="hidden md:flex items-center space-x-6 md:space-x-8 font-bold text-sm md:text-base text-white">
-            <a href="index.html" class="hover:text-accent transition duration-300 pb-1">Beranda</a>
-            
-            <!-- DROPDOWN MENU ANGGOTA -->
-            <div class="relative group">
-                <button class="hover:text-accent transition duration-300 pb-1 font-bold flex items-center gap-1.5 focus:outline-none">
-                    <span>Anggota</span>
-                    <svg class="w-4 h-4 transition-transform group-hover:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
-                    </svg>
-                </button>
-                
-                <!-- Submenu Terpisah Per File -->
-                <div class="absolute left-0 mt-3 w-64 bg-[#7F011F] border border-white/20 rounded-2xl shadow-2xl opacity-0 group-hover:opacity-100 invisible group-hover:visible transition-all duration-300 overflow-hidden py-2 text-left">
-                    <a href="ketua-umum.html" class="block px-4 py-2.5 text-xs text-white hover:bg-white/10 hover:text-accent font-medium">Ketua Umum</a>
-                    <a href="sekjen.html" class="block px-4 py-2.5 text-xs text-white hover:bg-white/10 hover:text-accent font-medium">Sekretaris Jenderal</a>
-                    <a href="komisi-1.html" class="block px-4 py-2.5 text-xs text-white hover:bg-white/10 hover:text-accent font-medium">Komisi 1 (Legislasi)</a>
-                    <a href="komisi-2.html" class="block px-4 py-2.5 text-xs text-white hover:bg-white/10 hover:text-accent font-medium">Komisi 2 (Aspirasi & Kelembagaan)</a>
-                    <a href="komisi-3.html" class="block px-4 py-2.5 text-xs text-white hover:bg-white/10 hover:text-accent font-medium">Komisi 3 (Pengawasan)</a>
-                    <a href="biro-po.html" class="block px-4 py-2.5 text-xs text-white hover:bg-white/10 hover:text-accent font-medium">Biro PO</a>
-                    <a href="biro-adkes.html" class="block px-4 py-2.5 text-xs text-white hover:bg-white/10 hover:text-accent font-medium">Biro Adkes</a>
+    <!-- Navbar -->
+    <header id="navbar" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[94%] max-w-7xl transition-all duration-300">
+        <nav class="bg-primary/95 backdrop-blur-md border border-white/15 shadow-lg rounded-2xl px-5 md:px-7 py-3 flex items-center justify-between">
+            <a href="index.html" class="flex items-center gap-3 shrink-0">
+                <img src="assets/logo-dema.png" alt="Logo DEMA UNS" class="w-9 h-9 object-contain">
+                <div class="hidden sm:block leading-tight">
+                    <span class="block text-white font-bold text-sm tracking-wide">DEMA UNS</span>
+                    <span class="block text-accent/80 text-[11px]">Parlemen Berdikari 2026</span>
                 </div>
+            </a>
+
+            <div class="hidden md:flex items-center space-x-7 text-sm font-semibold text-white/90">
+                <a href="index.html" class="hover:text-accent transition-colors pb-0.5">Beranda</a>
+
+                <div class="relative group">
+                    <button type="button" class="hover:text-accent transition-colors pb-0.5 flex items-center gap-1.5 focus:outline-none">
+                        <span>Anggota</span>
+                        <svg class="w-3.5 h-3.5 transition-transform group-hover:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                        </svg>
+                    </button>
+                    <div class="absolute left-0 top-full pt-3 w-60 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 invisible group-hover:visible group-focus-within:visible transition-all duration-200">
+                        <div class="bg-primary border border-white/15 rounded-xl shadow-xl overflow-hidden py-1.5 text-left">">
+                        </div>
+                    </div>
+                </div>
+
+                <a href="sakti.html" class="hover:text-accent transition-colors pb-0.5">SAKTi</a>
+                <a href="aktivitas.html" class="text-accent border-b-2 border-accent pb-0.5">Aktivitas</a>
+                <a href="produk-hukum.html" class="hover:text-accent transition-colors pb-0.5">Produk Hukum</a>
             </div>
 
-            <a href="sakti.html" class="hover:text-accent transition duration-300 pb-1">SAKTi</a>
-            <a href="aktivitas.html" class="hover:text-accent transition duration-300 pb-1">Aktivitas</a>
-            <a href="produk-hukum.html" class="hover:text-accent transition duration-300 pb-1">Produk Hukum</a>
+            <button type="button" onclick="toggleMobileMenu()" aria-label="Buka menu navigasi" class="md:hidden text-white hover:text-accent p-1.5 focus:outline-none">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
+            </button>
+        </nav>
+
+        <div id="mobile-menu" class="hidden md:hidden mt-2 bg-primary/95 backdrop-blur-xl border border-white/15 rounded-2xl p-4 shadow-xl flex-col gap-1.5 text-white text-sm font-medium">
+            <a href="index.html" class="px-3 py-2 rounded-lg hover:bg-white/10">Beranda</a>
+            <div class="px-3 pt-2 pb-1 text-[11px] text-accent/70 font-semibold uppercase tracking-wider border-t border-white/10 mt-1">Struktur &amp; Anggota</div>
+            <a href="ketua-umum.html" class="px-3 py-1.5 text-xs text-white/90 hover:text-accent">Ketua Umum</a>
+            <a href="sekjen.html" class="px-3 py-1.5 text-xs text-white/90 hover:text-accent">Sekretaris Jenderal</a>
+            <a href="komisi-1.html" class="px-3 py-1.5 text-xs text-white/90 hover:text-accent">Komisi 1 (Legislasi)</a>
+            <a href="komisi-2.html" class="px-3 py-1.5 text-xs text-white/90 hover:text-accent">Komisi 2 (Aspirasi &amp; Kelembagaan)</a>
+            <a href="komisi-3.html" class="px-3 py-1.5 text-xs text-white/90 hover:text-accent">Komisi 3 (Pengawasan)</a>
+            <a href="biro-po.html" class="px-3 py-1.5 text-xs text-white/90 hover:text-accent">Biro PO</a>
+            <a href="biro-adkes.html" class="px-3 py-1.5 text-xs text-white/90 hover:text-accent">Biro Adkes</a>
+            <div class="border-t border-white/10 my-1"></div>
+            <a href="sakti.html" class="px-3 py-2 rounded-lg hover:bg-white/10">SAKTi</a>
+            <a href="aktivitas.html" class="px-3 py-2 rounded-lg bg-white/10 text-accent font-semibold">Aktivitas</a>
+            <a href="produk-hukum.html" class="px-3 py-2 rounded-lg hover:bg-white/10">Produk Hukum</a>
         </div>
+    </header>
 
-        <!-- Tombol Mobile -->
-        <button onclick="toggleMobileMenu()" class="md:hidden text-white hover:text-accent p-1 focus:outline-none">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
-            </svg>
-        </button>
-    </nav>
-
-    <!-- Dropdown Mobile Menu -->
-    <div id="mobile-menu" class="hidden md:hidden mt-3 bg-[#7F011F]/95 backdrop-blur-2xl border border-white/20 rounded-3xl p-5 shadow-2xl flex flex-col gap-2 text-white text-center font-medium">
-        <a href="index.html" class="py-2 rounded-xl hover:bg-white/10">Beranda</a>
-        
-        <div class="py-2 text-accent font-bold border-b border-t border-white/10 my-1">-- Anggota Parlemen --</div>
-        <a href="ketua-umum.html" class="py-1 text-xs text-gray-200 hover:text-accent">Ketua Umum</a>
-        <a href="sekjen.html" class="py-1 text-xs text-gray-200 hover:text-accent">Sekretaris Jenderal</a>
-        <a href="komisi-1.html" class="py-1 text-xs text-gray-200 hover:text-accent">Komisi 1 (Legislasi)</a>
-        <a href="komisi-2.html" class="py-1 text-xs text-gray-200 hover:text-accent">Komisi 2 (Aspirasi & Kelembagaan)</a>
-        <a href="komisi-3.html" class="py-1 text-xs text-gray-200 hover:text-accent">Komisi 3 (Pengawasan)</a>
-        <a href="biro-bpo.html" class="py-1 text-xs text-gray-200 hover:text-accent">Biro BPO</a>
-        <a href="biro-adkes.html" class="py-1 text-xs text-gray-200 hover:text-accent">Biro Adkes</a>
-        
-        <a href="sakti.html" class="py-2 rounded-xl hover:bg-white/10 mt-2">SAKTi</a>
-        <a href="aktivitas.html" class="py-2 rounded-xl hover:bg-white/10">Aktivitas</a>
-        <a href="produk-hukum.html" class="py-2 rounded-xl hover:bg-white/10">Produk Hukum</a>
-    </div>
-</div>
-
-    <!-- ================= HERO SECTION AKTIVITAS ================= -->
-    <section class="relative min-h-[70vh] bg-[#1a0005] text-white flex items-center justify-center pt-36 pb-24 overflow-hidden">
-        
-        <!-- Ambient Light & Grid Texture -->
+    <!-- Hero Section -->
+    <section class="relative bg-dark text-white pt-36 pb-20 overflow-hidden">
         <div class="absolute inset-0 z-0 pointer-events-none">
-            <img src="assets/foto-uns.jpeg" alt="Aktivitas DEMA UNS" class="w-full h-full object-cover object-center opacity-20 mix-blend-luminosity filter contrast-125 scale-105" />
-            <div class="absolute inset-0 bg-gradient-to-b from-primary/50 via-dark/90 to-[#120004]"></div>
-            <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-primary/40 rounded-full blur-[130px]"></div>
-            <div class="absolute inset-0 bg-[radial-gradient(rgba(245,235,208,0.12)_1px,transparent_1px)] [background-size:32px_32px] opacity-40"></div>
+            <img src="assets/foto-uns.jpeg" alt="" class="w-full h-full object-cover object-center opacity-15 mix-blend-luminosity">
+            <div class="absolute inset-0 bg-gradient-to-b from-primary/70 via-dark/90 to-dark"></div>
         </div>
 
-        <!-- Konten Hero -->
-        <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center flex flex-col items-center">
-            
-            <div class="inline-flex items-center gap-2.5 bg-white/10 backdrop-blur-md border border-white/20 text-accent px-5 py-2 rounded-full text-xs md:text-sm font-semibold tracking-widest uppercase mb-6 shadow-2xl">
-                <span class="w-2.5 h-2.5 rounded-full bg-accent animate-ping"></span>
-                <span>Kabar & Agenda Parlemen Berdikari</span>
+        <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="inline-flex items-center gap-2 bg-white/10 border border-white/15 text-accent px-4 py-1.5 rounded-full text-xs font-semibold tracking-wider uppercase mb-6">
+                <span class="w-2 h-2 rounded-full bg-accent"></span>
+                <span>Arsip Kegiatan Dewan</span>
             </div>
 
-            <h1 class="text-4xl sm:text-5xl md:text-6xl font-black tracking-tight leading-tight mb-6">
-                Jejak Pergerakan & <br>
-                <span class="text-transparent bg-clip-text bg-gradient-to-r from-accent via-white to-accent drop-shadow-md">
-                    Aktivitas Terkini DEMA UNS
-                </span>
+            <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight mb-5">
+                Jejak Pergerakan &amp; <br>
+                <span class="font-serif italic font-bold text-accent">Aktivitas DEMA UNS 2026</span>
             </h1>
 
-            <p class="text-base sm:text-lg text-gray-200/90 max-w-2xl leading-relaxed font-light mb-8">
-                Ikuti seluruh dokumentasi pers, persidangan, advokasi, dan program kerja secara langsung melalui tautan publikasi resmi kami.
+            <p class="text-sm sm:text-base text-white/80 max-w-2xl mx-auto leading-relaxed">
+                Dokumentasi persidangan, penyerapan aspirasi fakultas, pengawasan lembaga eksekutif, serta agenda kunjungan kelembagaan Parlemen Berdikari.
             </p>
-
-            <!-- Floating Micro Cards -->
-            <div class="grid grid-cols-2 md:grid-cols-3 gap-4 w-full max-w-2xl mt-4">
-                <div class="p-3.5 rounded-2xl bg-white/5 backdrop-blur-md border border-white/10 hover:border-accent/40 transition">
-                    <p class="text-accent text-lg font-black font-mono">@dema11maret</p>
-                    <p class="text-xs text-gray-300 font-medium">Instagram Resmi</p>
-                </div>
-                <div class="p-3.5 rounded-2xl bg-white/5 backdrop-blur-md border border-white/10 hover:border-accent/40 transition">
-                    <p class="text-accent text-lg font-black font-mono">Real-time</p>
-                    <p class="text-xs text-gray-300 font-medium">Update Informasi</p>
-                </div>
-                <div class="p-3.5 rounded-2xl bg-white/5 backdrop-blur-md border border-white/10 hover:border-accent/40 transition col-span-2 md:col-span-1">
-                    <p class="text-accent text-lg font-black font-mono">Transparan</p>
-                    <p class="text-xs text-gray-300 font-medium">Dokumentasi Terbuka</p>
-                </div>
-            </div>
-
         </div>
     </section>
 
-    <!-- ================= DAFTAR AKTIVITAS & BERITA ================= -->
-    <section class="py-20 bg-light">
+    <!-- Konten Utama -->
+    <main class="flex-1 py-16 bg-light">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
-<!-- ================= HEADLINE ITEM (Sorotan Utama - Proporsional & Pas) ================= -->
-            <div class="mb-16">
-                <div class="bg-white rounded-3xl shadow-xl border border-gray-100 overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-center hover:shadow-2xl transition duration-300">
-                    
-                    <!-- Frame Foto / Poster (Porsi 5/12 Pas & Rapi) -->
-                    <div class="lg:col-span-5 bg-gradient-to-br from-primary/10 via-dark/5 to-primary/5 p-6 sm:p-8 flex items-center justify-center relative min-h-[280px]">
-                        <!-- Badge Sorotan Utama -->
-                        <span class="absolute top-4 left-4 z-10 bg-primary text-accent text-xs font-extrabold px-3.5 py-1.5 rounded-full shadow-md border border-accent/20">
+            <!-- Sorotan Utama -->
+            <div class="mb-14">
+                <div class="bg-white rounded-2xl shadow-sm border border-stone-200 overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-center">
+                    <div class="lg:col-span-5 bg-stone-100 p-6 sm:p-8 flex items-center justify-center relative min-h-[260px]">
+                        <span class="absolute top-4 left-4 z-10 bg-primary text-accent text-[11px] font-bold px-3 py-1 rounded-md">
                             SOROTAN UTAMA
                         </span>
-
-                        <!-- Frame Poster Berita -->
-                        <div class="w-full max-w-[300px] lg:max-w-[320px] aspect-square rounded-2xl overflow-hidden shadow-2xl border-4 border-white relative group">
-                            <img src="assets/berita-utama.webp" alt="Poster Berita Utama" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        <div class="w-full max-w-[280px] aspect-square rounded-xl overflow-hidden shadow-md border border-stone-200">
+                            <img src="assets/berita-utama.webp" alt="Sidang Paripurna II DEMA UNS 2026" class="w-full h-full object-cover">
                         </div>
                     </div>
 
-                    <!-- Konten Teks Berita (Porsi 7/12 Lebih Luas) -->
-                    <div class="lg:col-span-7 p-6 sm:p-8 lg:p-10 flex flex-col justify-between h-full">
+                    <div class="lg:col-span-7 p-6 sm:p-8 lg:p-10 flex flex-col justify-between">
                         <div>
-                            <div class="flex items-center gap-3 text-xs text-gray-400 font-semibold mb-3">
-                                <span class="bg-primary/10 text-primary px-3 py-1 rounded-full font-bold">Komisi 1 Legislasi</span>
+                            <div class="flex items-center gap-2.5 text-xs text-stone-500 font-semibold mb-3">
+                                <span class="bg-primary/10 text-primary px-2.5 py-0.5 rounded-md font-bold">Komisi 1 Legislasi</span>
                                 <span>&bull;</span>
-                                <span>26 September 2026</span>
+                                <time>26 September 2026</time>
                             </div>
 
-                            <h2 class="text-2xl sm:text-3xl font-black text-dark mb-4 leading-snug hover:text-primary transition">
+                            <h2 class="text-2xl sm:text-3xl font-extrabold text-dark mb-3 leading-snug">
                                 Sidang Paripurna II DEMA UNS 2026
                             </h2>
 
-                            <p class="text-gray-600 text-sm sm:text-base leading-relaxed mb-6 font-normal">
-                                Sidang Paripurna II Dewan Mahasiswa Universitas Sebelas Maret telah terlaksana pada 26 September 2026 sebagai forum konstitusional untuk melanjutkan pembahasan serta menetapkan berbagai agenda strategis organisasi.
+                            <p class="text-stone-600 text-sm sm:text-base leading-relaxed mb-6">
+                                Sidang Paripurna II Dewan Mahasiswa Universitas Sebelas Maret telah terlaksana pada 26 September 2026 sebagai forum konstitusional tertinggi untuk melanjutkan pembahasan serta menetapkan berbagai agenda strategis organisasi.
                             </p>
                         </div>
 
-                        <!-- Tombol Direct Link Ke IG Post -->
-                        <div class="pt-4 border-t border-gray-100">
-                            <a href="https://www.instagram.com/p/DdyKaMPmJNg/?utm_source=ig_web_copy_link&dlrf=MzRlODBiNWFlZA==&srtk=MzRlODBiNWFlZA==" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2.5 bg-primary text-white font-extrabold px-6 py-3 rounded-xl hover:bg-accent hover:text-primary transition duration-300 shadow-md group text-sm w-full sm:w-auto">
-                                <svg class="w-4 h-4 text-accent group-hover:text-primary transition" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4s1.791-4 4-4 4 1.79 4 4-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
-                                <span>Baca Selengkapnya di Instagram</span>
+                        <div class="pt-4 border-t border-stone-100">
+                            <a href="https://www.instagram.com/p/DdyKaMPmJNg/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-primary text-white font-bold px-5 py-2.5 rounded-xl hover:bg-dark transition-colors text-xs sm:text-sm">
+                                <span>Lihat Publikasi di Instagram</span>
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
                             </a>
                         </div>
                     </div>
-
                 </div>
             </div>
 
-            <!-- GRID KARTU AKTIVITAS LAINNYA -->
-            <div class="mb-10">
-                <h3 class="text-2xl font-black text-primary mb-2">Dokumentasi Kegiatan Lainnya</h3>
-                <div class="w-20 h-1.5 bg-accent rounded-full mb-8"></div>
+            <!-- Header & Filter Dokumentasi -->
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+                <div>
+                    <span class="text-xs font-bold text-primary uppercase tracking-widest">Indeks Dokumentasi</span>
+                    <h3 class="text-xl sm:text-2xl font-extrabold text-dark mt-1">Dokumentasi Kegiatan Lainnya</h3>
+                </div>
+                <div>
+                    <label for="filter-bidang" class="sr-only">Filter berdasarkan komisi atau bidang</label>
+                    <select id="filter-bidang" class="px-4 py-2.5 bg-white border border-stone-200 rounded-xl text-xs sm:text-sm font-semibold text-stone-700 focus:outline-none focus:border-primary cursor-pointer">
+                        <option value="all">Semua Bidang / Komisi</option>
+                        <option value="legislasi">Komisi 1 — Legislasi</option>
+                        <option value="aspirasi">Komisi 2 — Aspirasi &amp; Kelembagaan</option>
+                        <option value="pengawasan">Komisi 3 — Pengawasan</option>
+                        <option value="po">Biro Pengembangan Organisasi</option>
+                        <option value="umum">Agenda Umum Dewan</option>
+                    </select>
+                </div>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Grid Kartu Aktivitas -->
+            <div id="activity-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
 
                 <!-- Kartu 1 -->
-                <div class="bg-white rounded-3xl shadow-lg border border-gray-100 overflow-hidden flex flex-col hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-1.5 group">
-                    <div class="relative h-52 overflow-hidden bg-dark">
-                        <img src="assets/pleno-tengah.jpg" alt="Aktivitas 1" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
-                        <span class="absolute top-3 left-3 bg-primary/90 backdrop-blur-md text-accent text-xs font-bold px-3 py-1 rounded-full">Umum</span>
+                <article data-cat="umum" class="bg-white rounded-2xl shadow-sm border border-stone-200 overflow-hidden flex flex-col hover:shadow-md transition-shadow">
+                    <div class="relative h-48 overflow-hidden bg-dark">
+                        <img src="assets/pleno-tengah.jpg" alt="Pleno Tengah DEMA UNS 2026" loading="lazy" decoding="async" class="w-full h-full object-cover">
+                        <span class="absolute top-3 left-3 bg-primary/95 text-accent text-[11px] font-semibold px-3 py-1 rounded-md">Agenda Umum</span>
                     </div>
-                    <div class="p-6 flex flex-col flex-1 justify-between">
+                    <div class="p-5 flex flex-col flex-1 justify-between">
                         <div>
-                            <p class="text-xs text-gray-400 font-semibold mb-2">12 September 2026</p>
-                            <h4 class="text-lg font-extrabold text-dark mb-3 group-hover:text-primary transition leading-snug">
+                            <time class="text-xs text-stone-400 font-medium block mb-1.5">12 September 2026</time>
+                            <h4 class="text-base font-bold text-dark mb-2 leading-snug">
                                 Pleno Tengah DEMA UNS 2026
                             </h4>
-                            <p class="text-gray-600 text-sm leading-relaxed mb-6">
-                                dilaksanakan Pleno Tengah Dewan Mahasiswa Universitas Sebelas Maret sebagai forum evaluasi dan pembahasan perkembangan pelaksanaan program kerja selama periode kepengurusan berlangsung.
+                            <p class="text-stone-600 text-xs sm:text-sm leading-relaxed mb-5">
+                                Pelaksanaan Pleno Tengah Dewan Mahasiswa Universitas Sebelas Maret sebagai forum evaluasi capaian dan pembahasan perkembangan pelaksanaan program kerja selama paruh periode kepengurusan.
                             </p>
                         </div>
-                        <!-- Direct Link IG -->
-                        <a href="https://www.instagram.com/p/DdiziItmKV2/?utm_source=ig_web_copy_link&psln=MzRlODBiNWFlZA==&srtk=MzRlODBiNWFlZA==" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-between text-sm font-extrabold text-primary hover:text-accent bg-light hover:bg-primary px-4 py-3 rounded-xl transition duration-300 group/btn">
-                            <span class="flex items-center gap-2">
-                                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4s1.791-4 4-4 4 1.79 4 4-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
-                                Lihat di Instagram
-                            </span>
-                            <svg class="w-4 h-4 transform group-hover/btn:translate-x-1 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path></svg>
+                        <a href="https://www.instagram.com/p/DdiziItmKV2/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-between text-xs font-bold text-primary hover:text-dark pt-3 border-t border-stone-100 transition-colors">
+                            <span>Lihat di Instagram</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
                         </a>
                     </div>
-                </div>
+                </article>
 
                 <!-- Kartu 2 -->
-                <div class="bg-white rounded-3xl shadow-lg border border-gray-100 overflow-hidden flex flex-col hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-1.5 group">
-                    <div class="relative h-52 overflow-hidden bg-dark">
-                        <img src="assets/serap-aspirasi-fk.jpg" alt="Aktivitas 2" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
-                        <span class="absolute top-3 left-3 bg-primary/90 backdrop-blur-md text-accent text-xs font-bold px-3 py-1 rounded-full">Komisi II Aspirasi & Hubungan Kelembagaan</span>
+                <article data-cat="aspirasi" class="bg-white rounded-2xl shadow-sm border border-stone-200 overflow-hidden flex flex-col hover:shadow-md transition-shadow">
+                    <div class="relative h-48 overflow-hidden bg-dark">
+                        <img src="assets/serap-aspirasi-fk.jpg" alt="Serap Aspirasi Fakultas Kedokteran UNS" loading="lazy" decoding="async" class="w-full h-full object-cover">
+                        <span class="absolute top-3 left-3 bg-primary/95 text-accent text-[11px] font-semibold px-3 py-1 rounded-md">Komisi 2 Aspirasi</span>
                     </div>
-                    <div class="p-6 flex flex-col flex-1 justify-between">
+                    <div class="p-5 flex flex-col flex-1 justify-between">
                         <div>
-                            <p class="text-xs text-gray-400 font-semibold mb-2">8 September 2026</p>
-                            <h4 class="text-lg font-extrabold text-dark mb-3 group-hover:text-primary transition leading-snug">
-                                SERAP ASPIRASI FAKULTAS KEDOKTERAN UNS
+                            <time class="text-xs text-stone-400 font-medium block mb-1.5">8 September 2026</time>
+                            <h4 class="text-base font-bold text-dark mb-2 leading-snug">
+                                Serap Aspirasi Fakultas Kedokteran UNS
                             </h4>
-                            <p class="text-gray-600 text-sm leading-relaxed mb-6">
-                                Dewan Mahasiswa (DEMA) UNS telah menyelenggarakan agenda Serap Aspirasi yang bertempat di RK 2 Lantai 1 Fakultas Kedokteran UNS, berkolaborasi dan berkoordinasi langsung dengan DEMA FK UNS.
+                            <p class="text-stone-600 text-xs sm:text-sm leading-relaxed mb-5">
+                                Penyelenggaraan agenda Serap Aspirasi bertempat di RK 2 Lantai 1 Fakultas Kedokteran UNS, berkolaborasi dan berkoordinasi langsung bersama DEMA FK UNS.
                             </p>
                         </div>
-                        <!-- Direct Link IG -->
-                        <a href="https://www.instagram.com/p/DdE6MZHk-wx/?utm_source=ig_web_copy_link&obrf=MzRlODBiNWFlZA==&srtk=MzRlODBiNWFlZA==" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-between text-sm font-extrabold text-primary hover:text-accent bg-light hover:bg-primary px-4 py-3 rounded-xl transition duration-300 group/btn">
-                            <span class="flex items-center gap-2">
-                                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4s1.791-4 4-4 4 1.79 4 4-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
-                                Lihat di Instagram
-                            </span>
-                            <svg class="w-4 h-4 transform group-hover/btn:translate-x-1 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path></svg>
+                        <a href="https://www.instagram.com/p/DdE6MZHk-wx/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-between text-xs font-bold text-primary hover:text-dark pt-3 border-t border-stone-100 transition-colors">
+                            <span>Lihat di Instagram</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
                         </a>
                     </div>
-                </div>
+                </article>
 
                 <!-- Kartu 3 -->
-                <div class="bg-white rounded-3xl shadow-lg border border-gray-100 overflow-hidden flex flex-col hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-1.5 group">
-                    <div class="relative h-52 overflow-hidden bg-dark">
-                        <img src="assets/sarasehan.jpg" alt="Aktivitas 3" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
-                        <span class="absolute top-3 left-3 bg-primary/90 backdrop-blur-md text-accent text-xs font-bold px-3 py-1 rounded-full">Komisi III Pengawasan</span>
+                <article data-cat="pengawasan" class="bg-white rounded-2xl shadow-sm border border-stone-200 overflow-hidden flex flex-col hover:shadow-md transition-shadow">
+                    <div class="relative h-48 overflow-hidden bg-dark">
+                        <img src="assets/sarasehan.jpg" alt="Sarasehan DEMA UNS x BEM UNS 2026" loading="lazy" decoding="async" class="w-full h-full object-cover">
+                        <span class="absolute top-3 left-3 bg-primary/95 text-accent text-[11px] font-semibold px-3 py-1 rounded-md">Komisi 3 Pengawasan</span>
                     </div>
-                    <div class="p-6 flex flex-col flex-1 justify-between">
+                    <div class="p-5 flex flex-col flex-1 justify-between">
                         <div>
-                            <p class="text-xs text-gray-400 font-semibold mb-2">18 September 2026</p>
-                            <h4 class="text-lg font-extrabold text-dark mb-3 group-hover:text-primary transition leading-snug">
-                                SERASEHAN DEMA UNS X BEM UNS 2026
+                            <time class="text-xs text-stone-400 font-medium block mb-1.5">18 September 2026</time>
+                            <h4 class="text-base font-bold text-dark mb-2 leading-snug">
+                                Sarasehan DEMA UNS &times; BEM UNS 2026
                             </h4>
-                            <p class="text-gray-600 text-sm leading-relaxed mb-6">
-                                telah terlaksana kegiatan Sarasehan antara Dewan Mahasiswa Universitas Sebelas Maret dan Badan Eksekutif Mahasiswa Universitas Sebelas Maret. Kegiatan ini menjadi ruang dialog dan silaturahmi yang bertujuan untuk mempererat hubungan antarlembaga serta memperkuat sinergi dalam menjalankan fungsi dan peran masing-masing organisasi kemahasiswaan.
+                            <p class="text-stone-600 text-xs sm:text-sm leading-relaxed mb-5">
+                                Ruang dialog dan silaturahmi kelembagaan antara DEMA UNS dan BEM UNS untuk mempererat sinergi dalam menjalankan fungsi pengawasan serta kemitraan kritis.
                             </p>
                         </div>
-                        <!-- Direct Link IG -->
-                        <a href="https://www.instagram.com/p/Dab7kFeGH04/?utm_source=ig_web_copy_link&mdxt=MzRlODBiNWFlZA==&srtk=MzRlODBiNWFlZA==" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-between text-sm font-extrabold text-primary hover:text-accent bg-light hover:bg-primary px-4 py-3 rounded-xl transition duration-300 group/btn">
-                            <span class="flex items-center gap-2">
-                                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4s1.791-4 4-4 4 1.79 4 4-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
-                                Lihat di Instagram
-                            </span>
-                            <svg class="w-4 h-4 transform group-hover/btn:translate-x-1 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path></svg>
+                        <a href="https://www.instagram.com/p/Dab7kFeGH04/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-between text-xs font-bold text-primary hover:text-dark pt-3 border-t border-stone-100 transition-colors">
+                            <span>Lihat di Instagram</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
                         </a>
                     </div>
-                </div>
-                <!-- Kartu 4 -->
-                <div class="bg-white rounded-3xl shadow-lg border border-gray-100 overflow-hidden flex flex-col hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-1.5 group">
-                    <div class="relative h-52 overflow-hidden bg-dark">
-                        <img src="assets/sambangfkip.jpg" alt="Aktivitas 3" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
-                        <span class="absolute top-3 left-3 bg-primary/90 backdrop-blur-md text-accent text-xs font-bold px-3 py-1 rounded-full">Komisi II Aspirasi & Hubungan Kelembagaan</span>
-                    </div>
-                    <div class="p-6 flex flex-col flex-1 justify-between">
-                        <div>
-                            <p class="text-xs text-gray-400 font-semibold mb-2">12 Juni 2026</p>
-                            <h4 class="text-lg font-extrabold text-dark mb-3 group-hover:text-primary transition leading-snug">
-                                SAMBANG FAKULTAS DEMA UNS X DEMA FKIP UNS
-                            </h4>
-                            <p class="text-gray-600 text-sm leading-relaxed mb-6">
-                                telah terlaksana kegiatan Sambang Fakultas antara Dewan Mahasiswa Universitas Sebelas Maret (DEMA UNS) dan Dewan Mahasiswa Fakultas Keguruan dan Ilmu Pendidikan (DEMA FKIP) yang bertempat di Gedung E FKIP UNS Lantai 2, Ruang IE01. Kegiatan ini menjadi wadah komunikasi dan koordinasi antara DEMA UNS dengan DEMA FKIP dalam rangka mempererat hubungan kelembagaan serta memperkuat sinergi dalam menjalankan fungsi representasi mahasiswa.
-                            </p>
-                        </div>
-                        <!-- Direct Link IG -->
-                        <a href="https://www.instagram.com/p/DahQ8-vmOCR/?utm_source=ig_web_copy_link&srtk=MzRlODBiNWFlZA==" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-between text-sm font-extrabold text-primary hover:text-accent bg-light hover:bg-primary px-4 py-3 rounded-xl transition duration-300 group/btn">
-                            <span class="flex items-center gap-2">
-                                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4s1.791-4 4-4 4 1.79 4 4-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
-                                Lihat di Instagram
-                            </span>
-                            <svg class="w-4 h-4 transform group-hover/btn:translate-x-1 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path></svg>
-                        </a>
-                    </div>
-                </div>
-<!-- Kartu 5 -->
-                <div class="bg-white rounded-3xl shadow-lg border border-gray-100 overflow-hidden flex flex-col hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-1.5 group">
-                    <div class="relative h-52 overflow-hidden bg-dark">
-                        <img src="assets/untar.jpg" alt="Aktivitas 3" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
-                        <span class="absolute top-3 left-3 bg-primary/90 backdrop-blur-md text-accent text-xs font-bold px-3 py-1 rounded-full">Pengembangan Organisasi</span>
-                    </div>
-                    <div class="p-6 flex flex-col flex-1 justify-between">
-                        <div>
-                            <p class="text-xs text-gray-400 font-semibold mb-2">3 Juni 2026</p>
-                            <h4 class="text-lg font-extrabold text-dark mb-3 group-hover:text-primary transition leading-snug">
-                               Studi Banding DEMA UNS x DPM UNTAR
-                            </h4>
-                            <p class="text-gray-600 text-sm leading-relaxed mb-6">
-                                telah terlaksana program studi banding antara Dewan Mahasiswa Universitas Sebelas Maret dan Dewan Perwakilan Mahasiswa Universitas Tarumanegara. Studi banding bukan sekadar kunjungan, tetapi kesempatan untuk belajar, berbagi pengalaman, dan menemukan inspirasi baru.
-                            </p>
-                        </div>
-                        <!-- Direct Link IG -->
-                        <a href="https://www.instagram.com/p/DZjl1lGmPjF/?utm_source=ig_web_copy_link&dlrf=MzRlODBiNWFlZA==&srtk=MzRlODBiNWFlZA==" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-between text-sm font-extrabold text-primary hover:text-accent bg-light hover:bg-primary px-4 py-3 rounded-xl transition duration-300 group/btn">
-                            <span class="flex items-center gap-2">
-                                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4s1.791-4 4-4 4 1.79 4 4-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
-                                Lihat di Instagram
-                            </span>
-                            <svg class="w-4 h-4 transform group-hover/btn:translate-x-1 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path></svg>
-                        </a>
-                    </div>
-                </div>
-<!-- Kartu 6 -->
-                <div class="bg-white rounded-3xl shadow-lg border border-gray-100 overflow-hidden flex flex-col hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-1.5 group">
-                    <div class="relative h-52 overflow-hidden bg-dark">
-                        <img src="assets/paripurna1.jpg" alt="Aktivitas 3" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
-                        <span class="absolute top-3 left-3 bg-primary/90 backdrop-blur-md text-accent text-xs font-bold px-3 py-1 rounded-full">Komisi I Legislasi</span>
-                    </div>
-                    <div class="p-6 flex flex-col flex-1 justify-between">
-                        <div>
-                            <p class="text-xs text-gray-400 font-semibold mb-2">23 Mei 2026</p>
-                            <h4 class="text-lg font-extrabold text-dark mb-3 group-hover:text-primary transition leading-snug">
-                                Sidang Paripurna I Dema UNS 2026
-                            </h4>
-                            <p class="text-gray-600 text-sm leading-relaxed mb-6">
-                                menjadi momentum penting bagi Dewan Mahasiswa UNS 2026 melalui pelaksanaan Sidang Paripurna. Kegiatan ini diselenggarakan sebagai forum resmi untuk membahas, menetapkan, serta mengevaluasi berbagai agenda strategis organisasi demi mewujudkan tata kelola kelembagaan yang transparan, aspiratif, dan berorientasi pada kepentingan mahasiswa.
-                            </p>
-                        </div>
-                        <!-- Direct Link IG -->
-                        <a href="https://www.instagram.com/p/DZIKLTIGIBH/?utm_source=ig_web_copy_link&srtk=MzRlODBiNWFlZA==" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-between text-sm font-extrabold text-primary hover:text-accent bg-light hover:bg-primary px-4 py-3 rounded-xl transition duration-300 group/btn">
-                            <span class="flex items-center gap-2">
-                                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4s1.791-4 4-4 4 1.79 4 4-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
-                                Lihat di Instagram
-                            </span>
-                            <svg class="w-4 h-4 transform group-hover/btn:translate-x-1 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path></svg>
-                        </a>
-                    </div>
-                </div>
+                </article>
 
+                <!-- Kartu 4 -->
+                <article data-cat="aspirasi" class="bg-white rounded-2xl shadow-sm border border-stone-200 overflow-hidden flex flex-col hover:shadow-md transition-shadow">
+                    <div class="relative h-48 overflow-hidden bg-dark">
+                        <img src="assets/sambangfkip.jpg" alt="Sambang Fakultas DEMA UNS x DEMA FKIP UNS" loading="lazy" decoding="async" class="w-full h-full object-cover">
+                        <span class="absolute top-3 left-3 bg-primary/95 text-accent text-[11px] font-semibold px-3 py-1 rounded-md">Komisi 2 Aspirasi</span>
+                    </div>
+                    <div class="p-5 flex flex-col flex-1 justify-between">
+                        <div>
+                            <time class="text-xs text-stone-400 font-medium block mb-1.5">12 Juni 2026</time>
+                            <h4 class="text-base font-bold text-dark mb-2 leading-snug">
+                                Sambang Fakultas: DEMA UNS &times; DEMA FKIP UNS
+                            </h4>
+                            <p class="text-stone-600 text-xs sm:text-sm leading-relaxed mb-5">
+                                Kegiatan Sambang Fakultas di Gedung E FKIP UNS Lantai 2, Ruang IE01 sebagai wadah koordinasi dan penguatan representasi mahasiswa tingkat universitas dan fakultas.
+                            </p>
+                        </div>
+                        <a href="https://www.instagram.com/p/DahQ8-vmOCR/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-between text-xs font-bold text-primary hover:text-dark pt-3 border-t border-stone-100 transition-colors">
+                            <span>Lihat di Instagram</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Kartu 5 -->
+                <article data-cat="po" class="bg-white rounded-2xl shadow-sm border border-stone-200 overflow-hidden flex flex-col hover:shadow-md transition-shadow">
+                    <div class="relative h-48 overflow-hidden bg-dark">
+                        <img src="assets/untar.jpg" alt="Studi Banding DEMA UNS x DPM UNTAR" loading="lazy" decoding="async" class="w-full h-full object-cover">
+                        <span class="absolute top-3 left-3 bg-primary/95 text-accent text-[11px] font-semibold px-3 py-1 rounded-md">Biro PO</span>
+                    </div>
+                    <div class="p-5 flex flex-col flex-1 justify-between">
+                        <div>
+                            <time class="text-xs text-stone-400 font-medium block mb-1.5">3 Juni 2026</time>
+                            <h4 class="text-base font-bold text-dark mb-2 leading-snug">
+                                Studi Banding DEMA UNS &times; DPM UNTAR
+                            </h4>
+                            <p class="text-stone-600 text-xs sm:text-sm leading-relaxed mb-5">
+                                Kunjungan dan pertukaran wawasan kelembagaan antara Dewan Mahasiswa Universitas Sebelas Maret dan Dewan Perwakilan Mahasiswa Universitas Tarumanagara.
+                            </p>
+                        </div>
+                        <a href="https://www.instagram.com/p/DZjl1lGmPjF/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-between text-xs font-bold text-primary hover:text-dark pt-3 border-t border-stone-100 transition-colors">
+                            <span>Lihat di Instagram</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Kartu 6 -->
+                <article data-cat="legislasi" class="bg-white rounded-2xl shadow-sm border border-stone-200 overflow-hidden flex flex-col hover:shadow-md transition-shadow">
+                    <div class="relative h-48 overflow-hidden bg-dark">
+                        <img src="assets/paripurna1.jpg" alt="Sidang Paripurna I DEMA UNS 2026" loading="lazy" decoding="async" class="w-full h-full object-cover">
+                        <span class="absolute top-3 left-3 bg-primary/95 text-accent text-[11px] font-semibold px-3 py-1 rounded-md">Komisi 1 Legislasi</span>
+                    </div>
+                    <div class="p-5 flex flex-col flex-1 justify-between">
+                        <div>
+                            <time class="text-xs text-stone-400 font-medium block mb-1.5">23 Mei 2026</time>
+                            <h4 class="text-base font-bold text-dark mb-2 leading-snug">
+                                Sidang Paripurna I DEMA UNS 2026
+                            </h4>
+                            <p class="text-stone-600 text-xs sm:text-sm leading-relaxed mb-5">
+                                Forum resmi awal periode DEMA UNS 2026 untuk membahas, menetapkan, serta mengevaluasi agenda strategis demi tata kelola kelembagaan yang transparan dan aspiratif.
+                            </p>
+                        </div>
+                        <a href="https://www.instagram.com/p/DZIKLTIGIBH/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-between text-xs font-bold text-primary hover:text-dark pt-3 border-t border-stone-100 transition-colors">
+                            <span>Lihat di Instagram</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                        </a>
+                    </div>
+                </article>
 
             </div>
-
         </div>
-    </section>
+    </main>
 
-    <!-- FOOTER SECTION -->
-    <footer class="bg-primary text-white pt-16 pb-8 border-t-4 border-accent">
+    <!-- Footer -->
+    <footer class="bg-dark text-white pt-14 pb-8 border-t-2 border-primary">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
-                <div class="md:col-span-1">
-                    <div class="flex items-center gap-3 mb-4">
-                        <img src="assets/logo-dema.png" alt="Logo DEMA UNS" class="w-10 h-10 object-contain">
-                        <h3 class="text-xl font-bold tracking-wide">DEMA UNS</h3>
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-10 mb-10">
+                <div>
+                    <div class="flex items-center gap-3 mb-3">
+                        <img src="assets/logo-dema.png" alt="Logo DEMA UNS" class="w-9 h-9 object-contain">
+                        <span class="text-lg font-bold tracking-wide">DEMA UNS</span>
                     </div>
-                    <p class="text-gray-300 text-sm leading-relaxed">
-                        Parlemen Berdikari 2026. Wadah aspirasi utama bagi seluruh mahasiswa Universitas Sebelas Maret untuk menjaga tata kelola kampus yang transparan.
+                    <p class="text-white/70 text-xs leading-relaxed">
+                        Parlemen Berdikari 2026. Lembaga legislatif mahasiswa Universitas Sebelas Maret yang mengawal demokrasi, regulasi, dan aspirasi mahasiswa.
                     </p>
                 </div>
-
                 <div>
-                    <h4 class="text-accent font-bold mb-4 uppercase tracking-wider text-sm">Tautan Cepat</h4>
-                    <ul class="space-y-3 text-sm text-gray-300">
-                        <li><a href="index.html" class="hover:text-accent transition duration-300 flex items-center gap-2"><span class="w-1 h-1 bg-accent rounded-full"></span> Beranda</a></li>
-                        <li><a href="sakti.html" class="hover:text-accent transition duration-300 flex items-center gap-2"><span class="w-1 h-1 bg-accent rounded-full"></span> SAKTi</a></li>
-                        <li><a href="aktivitas.html" class="hover:text-accent transition duration-300 flex items-center gap-2"><span class="w-1 h-1 bg-accent rounded-full"></span> Aktivitas</a></li>
-                        <li><a href="produk-hukum.html" class="hover:text-accent transition duration-300 flex items-center gap-2"><span class="w-1 h-1 bg-accent rounded-full"></span> Produk Hukum</a></li>
+                    <h4 class="text-accent font-bold mb-3 uppercase tracking-wider text-xs">Navigasi</h4>
+                    <ul class="space-y-2 text-xs text-white/75">
+                        <li><a href="index.html" class="hover:text-accent transition-colors">Beranda</a></li>
+                        <li><a href="sakti.html" class="hover:text-accent transition-colors">Portal Aspirasi SAKTi</a></li>
+                        <li><a href="aktivitas.html" class="hover:text-accent transition-colors">Dokumentasi Aktivitas</a></li>
+                        <li><a href="produk-hukum.html" class="hover:text-accent transition-colors">JDIH Produk Hukum</a></li>
                     </ul>
                 </div>
-
                 <div>
-                    <h4 class="text-accent font-bold mb-4 uppercase tracking-wider text-sm">Sekretariat</h4>
-                    <p class="text-sm text-gray-300 leading-relaxed">
-                        <strong>Gedung Graha Ormawa 1</strong><br>
-                        Lantai 2, Ruang DEMA UNS<br>
-                        Jl. Ir. Sutami No.36A, Kentingan, Jebres,<br>
-                        Surakarta, Jawa Tengah 57126
+                    <h4 class="text-accent font-bold mb-3 uppercase tracking-wider text-xs">Sekretariat</h4>
+                    <p class="text-xs text-white/75 leading-relaxed">
+                        Gedung Graha Ormawa 1, Lantai 2<br>
+                        Jl. Ir. Sutami No. 36A, Kentingan, Jebres<br>
+                        Kota Surakarta, Jawa Tengah 57126
                     </p>
                 </div>
-
                 <div>
-                    <h4 class="text-accent font-bold mb-4 uppercase tracking-wider text-sm">Media Sosial</h4>
-                    <p class="text-sm text-gray-300 mb-4">Ikuti perkembangan regulasi dan aktivitas kami.</p>
-                    <div class="flex space-x-4">
-                        <a href="https://www.instagram.com/dema11maret/" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-accent hover:text-primary transition duration-300" aria-label="Instagram">
-                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4s1.791-4 4-4 4 1.79 4 4-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                    <h4 class="text-accent font-bold mb-3 uppercase tracking-wider text-xs">Kontak Resmi</h4>
+                    <p class="text-xs text-white/75 mb-3">Hubungi kami melalui kanal resmi:</p>
+                    <div class="flex items-center gap-3">
+                        <a href="https://www.instagram.com/dema11maret/" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-lg bg-white/10 flex items-center justify-center hover:bg-accent hover:text-primary transition-colors" aria-label="Instagram DEMA UNS">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4s1.791-4 4-4 4 1.79 4 4-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
                         </a>
-                        <a href="mailto:dema@uns.ac.id" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-accent hover:text-primary transition duration-300" aria-label="Email">
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                        <a href="mailto:dema@uns.ac.id" class="w-9 h-9 rounded-lg bg-white/10 flex items-center justify-center hover:bg-accent hover:text-primary transition-colors" aria-label="Email DEMA UNS">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
                         </a>
                     </div>
                 </div>
             </div>
-
-            <div class="border-t border-white/20 pt-8 flex flex-col md:flex-row justify-between items-center text-sm text-gray-400">
-                <p>&copy; 2026 DEMA UNS. Hak Cipta Dilindungi.</p>
-                <p class="mt-2 md:mt-0 font-medium">Dirancang untuk Parlemen Berdikari</p>
+            <div class="border-t border-white/10 pt-6 flex flex-col sm:flex-row justify-between items-center text-xs text-white/50">
+                <p>&copy; 2026 Dewan Mahasiswa Universitas Sebelas Maret.</p>
+                <p class="mt-1 sm:mt-0">Parlemen Berdikari</p>
             </div>
         </div>
     </footer>
 
-    <!-- SCRIPT AKSI NAVBAR -->
+    <!-- Narahubung WhatsApp -->
+    <div class="fixed bottom-5 right-5 z-50 flex flex-col items-end">
+        <div id="wa-panel" class="hidden flex-col gap-2.5 bg-primary border border-white/15 p-4 rounded-2xl shadow-xl mb-2.5 w-72 text-white">
+            <div class="border-b border-white/10 pb-2 flex items-center justify-between">
+                <span class="text-xs font-bold uppercase tracking-wider text-accent">Narahubung DEMA UNS</span>
+                <button type="button" onclick="toggleWaPanel()" aria-label="Tutup panel kontak" class="text-white/60 hover:text-white">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+            <p class="text-[11px] text-white/80 leading-snug">Hubungi narahubung kami melalui WhatsApp untuk pertanyaan kelembagaan:</p>
+            <a href="https://wa.me/6283136037431?text=Halo%20Jasmine,%20saya%20ingin%20bertanya%20seputar%20DEMA%20UNS" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between bg-white/10 hover:bg-white/15 border border-white/10 p-2.5 rounded-xl transition-colors">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-8 h-8 rounded-lg bg-accent/20 flex items-center justify-center font-bold text-accent text-xs">J</div>
+                    <div>
+                        <h5 class="text-xs font-bold text-white">Jasmine</h5>
+                        <p class="text-[10px] text-white/70">Humas &amp; Kelembagaan</p>
+                    </div>
+                </div>
+                <span class="bg-emerald-600 text-white text-[10px] font-semibold px-2.5 py-1 rounded-md">Hubungi</span>
+            </a>
+            <a href="https://wa.me/6285282821923?text=Halo%20Naufal,%20saya%20ingin%20bertanya%20seputar%20DEMA%20UNS" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between bg-white/10 hover:bg-white/15 border border-white/10 p-2.5 rounded-xl transition-colors">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-8 h-8 rounded-lg bg-accent/20 flex items-center justify-center font-bold text-accent text-xs">N</div>
+                    <div>
+                        <h5 class="text-xs font-bold text-white">Naufal</h5>
+                        <p class="text-[10px] text-white/70">Presidium</p>
+                    </div>
+                </div>
+                <span class="bg-emerald-600 text-white text-[10px] font-semibold px-2.5 py-1 rounded-md">Hubungi</span>
+            </a>
+        </div>
+        <button type="button" onclick="toggleWaPanel()" class="bg-primary hover:bg-dark border border-accent/60 text-white px-4 py-3 rounded-full shadow-lg flex items-center gap-2 transition-colors">
+            <svg class="w-5 h-5 text-accent" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/>
+            </svg>
+            <span class="text-xs font-bold hidden sm:inline">Hubungi Kami</span>
+        </button>
+    </div>
+
     <script>
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            if (!menu) return;
+            menu.classList.toggle('hidden');
+            menu.classList.toggle('flex');
+        }
+
+        function toggleWaPanel() {
+            const panel = document.getElementById('wa-panel');
+            if (!panel) return;
+            panel.classList.toggle('hidden');
+            panel.classList.toggle('flex');
+        }
+
+        document.getElementById('filter-bidang').addEventListener('change', function() {
+            const selected = this.value;
+            const cards = document.querySelectorAll('#activity-grid article');
+            cards.forEach(card => {
+                if (selected === 'all' || card.getAttribute('data-cat') === selected) {
+                    card.classList.remove('hidden');
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+        });
+
         let prevScrollpos = window.pageYOffset;
         const navbar = document.getElementById('navbar');
-
         window.addEventListener('scroll', function () {
             const current = window.pageYOffset;
             if (!navbar) return;
-
-            if (prevScrollpos > current) {
+            const mobileMenu = document.getElementById('mobile-menu');
+            if (mobileMenu && !mobileMenu.classList.contains('hidden')) {
+                prevScrollpos = current;
+                return;
+            }
+            if (prevScrollpos > current || current < 80) {
                 navbar.classList.remove('-translate-y-28', 'opacity-0');
-            } else if (current > 80) {
+            } else {
                 navbar.classList.add('-translate-y-28', 'opacity-0');
             }
             prevScrollpos = current;
         });
     </script>
-    <!-- FLOATING CONTACT PERSON WHATSAPP -->
-<div class="fixed bottom-6 right-6 z-50 flex flex-col items-end group">
-    <!-- Pop-up Kartu Kontak (Muncul saat hover / diklik) -->
-    <div class="hidden group-hover:flex flex-col gap-3 bg-[#7F011F]/95 backdrop-blur-xl border border-white/20 p-4 rounded-3xl shadow-2xl mb-3 w-72 text-white animate-fade-in transition-all">
-        <div class="border-b border-white/10 pb-2 flex items-center justify-between">
-            <span class="text-xs font-bold uppercase tracking-wider text-accent">Pusat Bantuan DEMA</span>
-            <span class="flex h-2 w-2 relative">
-                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
-                <span class="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
-            </span>
-        </div>
-        <p class="text-[11px] text-gray-200 leading-snug">Ada pertanyaan atau kendala? Hubungi tim admin kami via WhatsApp:</p>
-        
-        <!-- CP 1: Jasmine -->
-        <a href="https://wa.me/6283136037431?text=Halo%20Jasmine,%20saya%20ingin%20bertanya%20seputar%20DEMA%20UNS" target="_blank" class="flex items-center justify-between bg-white/10 hover:bg-white/20 border border-white/10 p-2.5 rounded-2xl transition duration-300">
-            <div class="flex items-center gap-3">
-                <div class="w-8 h-8 rounded-full bg-accent/20 flex items-center justify-center font-bold text-accent text-xs">J</div>
-                <div class="text-left">
-                    <h5 class="text-xs font-bold text-white">Jasmine</h5>
-                    <p class="text-[10px] text-gray-300">Contact Person 1</p>
-                </div>
-            </div>
-            <span class="bg-green-500 text-white text-[10px] font-bold px-2.5 py-1 rounded-full flex items-center gap-1 shadow-sm">
-                Chat 💬
-            </span>
-        </a>
-
-        <!-- CP 2: Naufal -->
-        <a href="https://wa.me/6285282821923?text=Halo%20Naufal,%20saya%20ingin%20bertanya%20seputar%20DEMA%20UNS" target="_blank" class="flex items-center justify-between bg-white/10 hover:bg-white/20 border border-white/10 p-2.5 rounded-2xl transition duration-300">
-            <div class="flex items-center gap-3">
-                <div class="w-8 h-8 rounded-full bg-accent/20 flex items-center justify-center font-bold text-accent text-xs">N</div>
-                <div class="text-left">
-                    <h5 class="text-xs font-bold text-white">Naufal</h5>
-                    <p class="text-[10px] text-gray-300">Contact Person 2</p>
-                </div>
-            </div>
-            <span class="bg-green-500 text-white text-[10px] font-bold px-2.5 py-1 rounded-full flex items-center gap-1 shadow-sm">
-                Chat 💬
-            </span>
-        </a>
-    </div>
-
-    <!-- Tombol Utama Melayang -->
-    <button class="bg-[#7F011F] hover:bg-dark border-2 border-accent text-white p-3.5 rounded-full shadow-2xl flex items-center gap-2 transition-all duration-300 hover:scale-105 active:scale-95">
-        <svg class="w-6 h-6 text-accent" fill="currentColor" viewBox="0 0 24 24">
-            <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/>
-        </svg>
-        <span class="text-xs font-bold pr-1 hidden sm:inline">Hubungi Kami</span>
-    </button>
-</div>
 </body>
 </html>

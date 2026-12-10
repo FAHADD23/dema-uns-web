@@ -3,326 +3,568 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Produk Hukum | DEMA UNS 2026</title>
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; frame-src 'self'; object-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests;">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <title>JDIH Produk Hukum — DEMA UNS 2026</title>
 
-    <!-- Memanggil Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,700;1,900&family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-    <!-- Tailwind CSS Config -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
             theme: {
                 fontFamily: {
-                    sans: ['Poppins', 'sans-serif'],
+                    sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    serif: ['Playfair Display', 'serif']
                 },
                 extend: {
                     colors: {
-                        primary: '#7F011F', /* Wine Red */
-                        accent: '#F5EBD0',  /* Light Sand */
-                        dark: '#2d000a',    /* Dark Wine */
-                        light: '#fdfbf7'    /* Soft Cream */
+                        primary: '#7F011F',
+                        accent: '#F5EBD0',
+                        dark: '#22030A',
+                        light: '#FAF8F5'
                     }
                 }
             }
+        };
+        if (window.top !== window.self) {
+            window.top.location = window.self.location;
         }
     </script>
 </head>
-<body class="bg-light text-dark font-sans flex flex-col min-h-screen justify-between relative">
+<body class="bg-light text-dark font-sans antialiased selection:bg-primary selection:text-accent flex flex-col min-h-screen">
 
-<!-- NAVBAR DEMA UNS -->
-<div id="navbar" class="fixed top-6 left-1/2 transform -translate-x-1/2 z-50 w-auto transition-all duration-500">
-    <nav class="bg-[#7F011F]/90 backdrop-blur-md border border-white/20 shadow-2xl rounded-full px-8 py-3.5 flex items-center justify-between gap-8 md:gap-10">
-        <!-- Logo -->
-        <a href="index.html" class="flex items-center shrink-0">
-            <img src="assets/logo-dema.png" alt="Logo DEMA UNS" class="w-10 h-10 object-contain">
-        </a>
-
-        <!-- Menu Desktop -->
-        <div class="hidden md:flex items-center space-x-6 md:space-x-8 font-bold text-sm md:text-base text-white">
-            <a href="index.html" class="hover:text-accent transition duration-300 pb-1">Beranda</a>
-            
-            <!-- DROPDOWN MENU ANGGOTA -->
-            <div class="relative group">
-                <button class="hover:text-accent transition duration-300 pb-1 font-bold flex items-center gap-1.5 focus:outline-none">
-                    <span>Anggota</span>
-                    <svg class="w-4 h-4 transition-transform group-hover:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
-                    </svg>
-                </button>
-                
-                <!-- Submenu Terpisah Per File -->
-                <div class="absolute left-0 mt-3 w-64 bg-[#7F011F] border border-white/20 rounded-2xl shadow-2xl opacity-0 group-hover:opacity-100 invisible group-hover:visible transition-all duration-300 overflow-hidden py-2 text-left">
-                    <a href="ketua-umum.html" class="block px-4 py-2.5 text-xs text-white hover:bg-white/10 hover:text-accent font-medium">Ketua Umum</a>
-                    <a href="sekjen.html" class="block px-4 py-2.5 text-xs text-white hover:bg-white/10 hover:text-accent font-medium">Sekretaris Jenderal</a>
-                    <a href="komisi-1.html" class="block px-4 py-2.5 text-xs text-white hover:bg-white/10 hover:text-accent font-medium">Komisi 1 (Legislasi)</a>
-                    <a href="komisi-2.html" class="block px-4 py-2.5 text-xs text-white hover:bg-white/10 hover:text-accent font-medium">Komisi 2 (Aspirasi & Kelembagaan)</a>
-                    <a href="komisi-3.html" class="block px-4 py-2.5 text-xs text-white hover:bg-white/10 hover:text-accent font-medium">Komisi 3 (Pengawasan)</a>
-                    <a href="biro-bpo.html" class="block px-4 py-2.5 text-xs text-white hover:bg-white/10 hover:text-accent font-medium">Biro BPO</a>
-                    <a href="biro-adkes.html" class="block px-4 py-2.5 text-xs text-white hover:bg-white/10 hover:text-accent font-medium">Biro Adkes</a>
+    <!-- Navbar -->
+    <header id="navbar" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[94%] max-w-7xl transition-all duration-300">
+        <nav class="bg-primary/95 backdrop-blur-md border border-white/15 shadow-lg rounded-2xl px-5 md:px-7 py-3 flex items-center justify-between">
+            <a href="index.html" class="flex items-center gap-3 shrink-0">
+                <img src="assets/logo-dema.png" alt="Logo DEMA UNS" class="w-9 h-9 object-contain">
+                <div class="hidden sm:block leading-tight">
+                    <span class="block text-white font-bold text-sm tracking-wide">DEMA UNS</span>
+                    <span class="block text-accent/80 text-[11px]">Parlemen Berdikari 2026</span>
                 </div>
+            </a>
+
+            <div class="hidden md:flex items-center space-x-7 text-sm font-semibold text-white/90">
+                <a href="index.html" class="hover:text-accent transition-colors pb-0.5">Beranda</a>
+
+                <div class="relative group">
+                    <button type="button" class="hover:text-accent transition-colors pb-0.5 flex items-center gap-1.5 focus:outline-none">
+                        <span>Anggota</span>
+                        <svg class="w-3.5 h-3.5 transition-transform group-hover:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                        </svg>
+                    </button>
+                    <div class="absolute left-0 top-full pt-3 w-60 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 invisible group-hover:visible group-focus-within:visible transition-all duration-200">
+                        <div class="bg-primary border border-white/15 rounded-xl shadow-xl overflow-hidden py-1.5 text-left">">
+                        </div>
+                    </div>
+                </div>
+
+                <a href="sakti.html" class="hover:text-accent transition-colors pb-0.5">SAKTi</a>
+                <a href="aktivitas.html" class="hover:text-accent transition-colors pb-0.5">Aktivitas</a>
+                <a href="produk-hukum.html" class="text-accent border-b-2 border-accent pb-0.5">Produk Hukum</a>
             </div>
 
-            <a href="sakti.html" class="hover:text-accent transition duration-300 pb-1">SAKTi</a>
-            <a href="aktivitas.html" class="hover:text-accent transition duration-300 pb-1">Aktivitas</a>
-            <a href="produk-hukum.html" class="hover:text-accent transition duration-300 pb-1">Produk Hukum</a>
-        </div>
-
-        <!-- Tombol Mobile -->
-        <button onclick="toggleMobileMenu()" class="md:hidden text-white hover:text-accent p-1 focus:outline-none">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
-            </svg>
-        </button>
-    </nav>
-
-    <!-- Dropdown Mobile Menu -->
-    <div id="mobile-menu" class="hidden md:hidden mt-3 bg-[#7F011F]/95 backdrop-blur-2xl border border-white/20 rounded-3xl p-5 shadow-2xl flex flex-col gap-2 text-white text-center font-medium">
-        <a href="index.html" class="py-2 rounded-xl hover:bg-white/10">Beranda</a>
-        
-        <div class="py-2 text-accent font-bold border-b border-t border-white/10 my-1">-- Anggota Parlemen --</div>
-        <a href="ketua-umum.html" class="py-1 text-xs text-gray-200 hover:text-accent">Ketua Umum</a>
-        <a href="sekjen.html" class="py-1 text-xs text-gray-200 hover:text-accent">Sekretaris Jenderal</a>
-        <a href="komisi-1.html" class="py-1 text-xs text-gray-200 hover:text-accent">Komisi 1 (Legislasi)</a>
-        <a href="komisi-2.html" class="py-1 text-xs text-gray-200 hover:text-accent">Komisi 2 (Aspirasi & Kelembagaan)</a>
-        <a href="komisi-3.html" class="py-1 text-xs text-gray-200 hover:text-accent">Komisi 3 (Pengawasan)</a>
-        <a href="biro-po.html" class="py-1 text-xs text-gray-200 hover:text-accent">Biro PO</a>
-        <a href="biro-adkes.html" class="py-1 text-xs text-gray-200 hover:text-accent">Biro Adkes</a>
-        
-        <a href="sakti.html" class="py-2 rounded-xl hover:bg-white/10 mt-2">SAKTi</a>
-        <a href="aktivitas.html" class="py-2 rounded-xl hover:bg-white/10">Aktivitas</a>
-        <a href="produk-hukum.html" class="py-2 rounded-xl hover:bg-white/10">Produk Hukum</a>
-    </div>
-</div>
-
-            <!-- Tombol Hamburger Mobile -->
-            <button onclick="toggleMobileMenu()" class="md:hidden text-white hover:text-accent p-1 focus:outline-none" aria-label="Toggle Menu">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+            <button type="button" onclick="toggleMobileMenu()" aria-label="Buka menu navigasi" class="md:hidden text-white hover:text-accent p-1.5 focus:outline-none">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
             </button>
         </nav>
 
-        <!-- Dropdown Menu Mobile -->
-        <div id="mobile-menu" class="hidden md:hidden mt-3 bg-primary/95 backdrop-blur-2xl border border-white/20 rounded-3xl p-5 shadow-2xl flex flex-col gap-3 text-white text-center font-medium">
-            <a href="index.html" class="py-2.5 rounded-xl hover:bg-white/10 text-white/90">Beranda</a>
-            <a href="sakti.html" class="py-2.5 rounded-xl hover:bg-white/10 text-white/90">SAKTi</a>
-            <a href="aktivitas.html" class="py-2.5 rounded-xl hover:bg-white/10 text-white/90">Aktivitas</a>
-            <a href="produk-hukum.html" class="py-2.5 rounded-xl bg-white/20 text-accent font-bold">Produk Hukum</a>
+        <div id="mobile-menu" class="hidden md:hidden mt-2 bg-primary/95 backdrop-blur-xl border border-white/15 rounded-2xl p-4 shadow-xl flex-col gap-1.5 text-white text-sm font-medium">
+            <a href="index.html" class="px-3 py-2 rounded-lg hover:bg-white/10">Beranda</a>
+            <div class="px-3 pt-2 pb-1 text-[11px] text-accent/70 font-semibold uppercase tracking-wider border-t border-white/10 mt-1">Struktur &amp; Anggota</div>
+            <a href="ketua-umum.html" class="px-3 py-1.5 text-xs text-white/90 hover:text-accent">Ketua Umum</a>
+            <a href="sekjen.html" class="px-3 py-1.5 text-xs text-white/90 hover:text-accent">Sekretaris Jenderal</a>
+            <a href="komisi-1.html" class="px-3 py-1.5 text-xs text-white/90 hover:text-accent">Komisi 1 (Legislasi)</a>
+            <a href="komisi-2.html" class="px-3 py-1.5 text-xs text-white/90 hover:text-accent">Komisi 2 (Aspirasi &amp; Kelembagaan)</a>
+            <a href="komisi-3.html" class="px-3 py-1.5 text-xs text-white/90 hover:text-accent">Komisi 3 (Pengawasan)</a>
+            <a href="biro-po.html" class="px-3 py-1.5 text-xs text-white/90 hover:text-accent">Biro PO</a>
+            <a href="biro-adkes.html" class="px-3 py-1.5 text-xs text-white/90 hover:text-accent">Biro Adkes</a>
+            <div class="border-t border-white/10 my-1"></div>
+            <a href="sakti.html" class="px-3 py-2 rounded-lg hover:bg-white/10">SAKTi</a>
+            <a href="aktivitas.html" class="px-3 py-2 rounded-lg hover:bg-white/10">Aktivitas</a>
+            <a href="produk-hukum.html" class="px-3 py-2 rounded-lg bg-white/10 text-accent font-semibold">Produk Hukum</a>
         </div>
-    </div>
+    </header>
 
-    <!-- ================= HERO SECTION PRODUK HUKUM ================= -->
-    <section class="relative bg-[#1a0005] text-white pt-36 pb-20 overflow-hidden">
+    <!-- Hero Section -->
+    <section class="relative bg-dark text-white pt-36 pb-20 overflow-hidden">
         <div class="absolute inset-0 z-0 pointer-events-none">
-            <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[550px] h-[550px] bg-primary/40 rounded-full blur-[140px]"></div>
-            <div class="absolute inset-0 bg-[radial-gradient(rgba(245,235,208,0.15)_1px,transparent_1px)] [background-size:32px_32px] opacity-40"></div>
+            <img src="assets/foto-uns.jpeg" alt="" class="w-full h-full object-cover object-center opacity-15 mix-blend-luminosity">
+            <div class="absolute inset-0 bg-gradient-to-b from-primary/70 via-dark/90 to-dark"></div>
         </div>
 
-        <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center flex flex-col items-center">
-            
-            <div class="inline-flex items-center gap-2.5 bg-white/10 backdrop-blur-md border border-white/20 text-accent px-5 py-2 rounded-full text-xs md:text-sm font-semibold tracking-wider uppercase mb-8 shadow-2xl">
-                <span class="w-2.5 h-2.5 rounded-full bg-accent animate-ping"></span>
-                <span>Komisi 1 Legislasi DEMA UNS</span>
+        <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="inline-flex items-center gap-2 bg-white/10 border border-white/15 text-accent px-4 py-1.5 rounded-full text-xs font-semibold tracking-wider uppercase mb-6">
+                <span class="w-2 h-2 rounded-full bg-accent"></span>
+                <span>Jaringan Dokumentasi &amp; Informasi Hukum</span>
             </div>
 
-            <h1 class="text-4xl sm:text-6xl md:text-7xl font-black tracking-tight leading-[1.1] mb-6">
-                Produk Hukum & <br>
-                <span class="text-transparent bg-clip-text bg-gradient-to-r from-accent via-white to-accent drop-shadow-sm">
-                    Regulasi KBM UNS
-                </span>
+            <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight mb-5">
+                Produk Hukum <br>
+                <span class="font-serif italic font-bold text-accent">Keluarga Besar Mahasiswa UNS</span>
             </h1>
 
-            <p class="text-base sm:text-lg md:text-xl text-gray-200/90 max-w-3xl leading-relaxed font-light">
-                Produk Hukum merupakan instrumen regulasi resmi yang berfungsi sebagai landasan yuridis, pedoman tata kelola, dan standarisasi operasional bagi seluruh organisasi kemahasiswaan di lingkungan Universitas Sebelas Maret.
+            <p class="text-sm sm:text-base text-white/80 max-w-2xl mx-auto leading-relaxed">
+                Arsip resmi Anggaran Dasar/Anggaran Rumah Tangga, Undang-Undang KBM UNS, serta Peraturan Dewan Mahasiswa Universitas Sebelas Maret.
             </p>
 
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 w-full max-w-3xl pt-10 border-t border-white/10 mt-10">
-                <div class="p-4 rounded-2xl bg-white/5 backdrop-blur-sm border border-white/10">
-                    <p class="text-accent font-bold text-base">Kepastian Hukum</p>
-                    <p class="text-xs text-gray-300 mt-0.5">Landasan Juridis Organisasi</p>
+            <div class="grid grid-cols-3 gap-4 mt-12 pt-8 border-t border-white/10 max-w-xl mx-auto">
+                <div class="p-3.5 rounded-xl bg-white/5 border border-white/10">
+                    <p id="stat-total" class="text-accent text-lg sm:text-xl font-extrabold">6</p>
+                    <p class="text-xs text-white/70 mt-0.5">Dokumen Resmi</p>
                 </div>
-                <div class="p-4 rounded-2xl bg-white/5 backdrop-blur-sm border border-white/10">
-                    <p class="text-accent font-bold text-base">Transparan</p>
-                    <p class="text-xs text-gray-300 mt-0.5">Terbuka Untuk Mahasiswa</p>
+                <div class="p-3.5 rounded-xl bg-white/5 border border-white/10">
+                    <p id="stat-berlaku" class="text-accent text-lg sm:text-xl font-extrabold">6</p>
+                    <p class="text-xs text-white/70 mt-0.5">Status Berlaku</p>
                 </div>
-                <div class="p-4 rounded-2xl bg-white/5 backdrop-blur-sm border border-white/10">
-                    <p class="text-accent font-bold text-base">Akuntabel</p>
-                    <p class="text-xs text-gray-300 mt-0.5">Uji Publik & Harmonisasi</p>
+                <div class="p-3.5 rounded-xl bg-white/5 border border-white/10">
+                    <p class="text-accent text-lg sm:text-xl font-extrabold">3 Jenis</p>
+                    <p class="text-xs text-white/70 mt-0.5">Hierarki Regulasi</p>
                 </div>
             </div>
-
         </div>
     </section>
 
-    <!-- ================= KONTEN UTAMA (DAFTAR DOKUMEN - UNDER MAINTENANCE) ================= -->
-    <main class="flex-1 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16 w-full">
-        
-        <!-- Header Ringkas -->
-        <div class="flex items-center justify-between mb-8 pb-4 border-b border-gray-200">
-            <div>
-                <h2 class="text-2xl md:text-3xl font-extrabold text-primary">Daftar Dokumen</h2>
-                <p class="text-xs md:text-sm text-gray-500 mt-1">Produk Hukum & Peraturan DEMA UNS 2026</p>
+    <!-- Konten Utama -->
+    <main class="flex-1 py-16 bg-light">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <!-- Filter & Pencarian -->
+            <div class="bg-white rounded-2xl p-5 sm:p-6 border border-stone-200 shadow-sm mb-8">
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-3.5">
+                    <div class="md:col-span-6 relative">
+                        <label for="search-input" class="sr-only">Cari produk hukum</label>
+                        <svg class="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                        </svg>
+                        <input type="text" id="search-input" maxlength="100" placeholder="Cari judul, nomor, atau kata kunci regulasi..." class="w-full bg-light border border-stone-200 rounded-xl px-4 py-2.5 pl-10 text-sm focus:outline-none focus:border-primary">
+                    </div>
+                    <div class="md:col-span-3">
+                        <label for="category-filter" class="sr-only">Jenis peraturan</label>
+                        <select id="category-filter" class="w-full bg-light border border-stone-200 rounded-xl px-3.5 py-2.5 text-sm font-medium text-stone-700 focus:outline-none focus:border-primary cursor-pointer">
+                            <option value="all">Semua Jenis</option>
+                            <option value="adart">AD/ART KBM UNS</option>
+                            <option value="uu">Undang-Undang (UU)</option>
+                            <option value="perma">Peraturan DEMA</option>
+                        </select>
+                    </div>
+                    <div class="md:col-span-3">
+                        <label for="status-filter" class="sr-only">Status</label>
+                        <select id="status-filter" class="w-full bg-light border border-stone-200 rounded-xl px-3.5 py-2.5 text-sm font-medium text-stone-700 focus:outline-none focus:border-primary cursor-pointer">
+                            <option value="all">Semua Status</option>
+                            <option value="berlaku">Berlaku</option>
+                        </select>
+                    </div>
+                </div>
             </div>
-            <span class="text-xs font-semibold bg-gray-100 text-gray-500 px-3.5 py-1.5 rounded-full border border-gray-200">
-                0 Dokumen Diterbitkan
-            </span>
+
+            <p id="result-count" class="text-xs text-stone-500 mb-5 font-semibold uppercase tracking-wider"></p>
+
+            <div id="doc-list" class="grid gap-4"></div>
+
+            <div id="empty-state" class="hidden text-center bg-white rounded-2xl border border-stone-200 p-10">
+                <h3 class="text-lg font-bold text-dark mb-1">Dokumen tidak ditemukan</h3>
+                <p class="text-xs text-stone-500">Silakan gunakan kata kunci lain atau ubah filter pencarian.</p>
+            </div>
         </div>
-
-        <!-- Tampilan Under Maintenance -->
-        <div class="bg-white rounded-3xl p-10 md:p-16 text-center border border-gray-200 shadow-sm">
-            <div class="w-16 h-16 bg-accent/40 text-primary rounded-2xl flex items-center justify-center mx-auto mb-5">
-                <!-- Icon Wrench / Tools -->
-                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 4a2 2 0 114 0v1a1 1 0 001 1h3a1 1 0 011 1v3a1 1 0 01-1 1h-1a2 2 0 100 4h1a1 1 0 011 1v3a1 1 0 01-1 1h-3a1 1 0 01-1-1v-1a2 2 0 10-4 0v1a1 1 0 01-1 1H7a1 1 0 01-1-1v-3a1 1 0 00-1-1H4a2 2 0 110-4h1a1 1 0 001-1V7a1 1 0 011-1h3a1 1 0 001-1V4z"></path>
-                </svg>
-            </div>
-
-            <span class="bg-primary/10 text-primary text-xs font-bold px-3.5 py-1.5 rounded-full uppercase tracking-wider inline-block mb-3">
-                Pemeliharaan Sistem
-            </span>
-
-            <h3 class="text-2xl md:text-3xl font-black text-dark mb-2">Under Maintenance</h3>
-            <p class="text-gray-600 text-sm md:text-base leading-relaxed max-w-lg mx-auto mb-6">
-                Bagian dokumen dan arsip produk hukum sedang dalam tahap pemeliharaan serta pembaharuan basis data oleh Komisi 1 DEMA UNS.
-            </p>
-
-            <div class="inline-flex items-center gap-2 text-xs font-medium text-gray-500 bg-light px-4 py-2.5 rounded-xl border border-gray-200">
-                <span class="w-2.5 h-2.5 rounded-full bg-amber-500 animate-pulse"></span>
-                <span>Dokumen akan segera diunggah secara berkala</span>
-            </div>
-        </div>
-
     </main>
 
-    <!-- FOOTER SECTION -->
-    <footer class="bg-primary text-white pt-16 pb-8 border-t-4 border-accent">
+    <!-- Modal Detail Metadata -->
+    <div id="detail-modal" class="fixed inset-0 z-[60] hidden items-center justify-center bg-black/65 backdrop-blur-sm p-4">
+        <div role="dialog" aria-modal="true" aria-labelledby="m-title" class="bg-white rounded-2xl max-w-xl w-full max-h-[85vh] overflow-y-auto p-6 sm:p-8 shadow-2xl relative border border-stone-200">
+            <button type="button" data-close="detail-modal" aria-label="Tutup" class="absolute top-4 right-4 text-stone-400 hover:text-dark p-1.5 rounded-lg hover:bg-stone-100">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+
+            <span class="bg-primary text-accent text-[11px] font-bold px-2.5 py-1 rounded-md uppercase tracking-wider">Metadata Regulasi</span>
+            <h3 id="m-title" class="text-xl font-extrabold text-dark mt-3 mb-1"></h3>
+            <p id="m-subtitle" class="text-xs font-bold text-primary uppercase tracking-wide mb-5"></p>
+
+            <dl class="text-xs sm:text-sm divide-y divide-stone-100 border-t border-b border-stone-100">
+                <div class="grid grid-cols-3 gap-3 py-3"><dt class="font-semibold text-stone-500">Jenis Peraturan</dt><dd class="col-span-2 font-medium text-dark" id="m-jenis"></dd></div>
+                <div class="grid grid-cols-3 gap-3 py-3"><dt class="font-semibold text-stone-500">Status Hukum</dt><dd class="col-span-2 font-bold text-emerald-700">Berlaku</dd></div>
+                <div class="grid grid-cols-3 gap-3 py-3"><dt class="font-semibold text-stone-500">Tanggal Ditetapkan</dt><dd class="col-span-2 font-medium text-dark" id="m-tanggal"></dd></div>
+                <div class="grid grid-cols-3 gap-3 py-3"><dt class="font-semibold text-stone-500">Penandatangan</dt><dd class="col-span-2 font-medium text-dark" id="m-ttd"></dd></div>
+                <div class="grid grid-cols-3 gap-3 py-3"><dt class="font-semibold text-stone-500">Mencabut</dt><dd class="col-span-2 font-medium text-stone-600" id="m-cabut"></dd></div>
+            </dl>
+
+            <div class="mt-6 flex justify-end gap-2.5">
+                <button type="button" data-close="detail-modal" class="px-4 py-2 bg-light border border-stone-200 hover:bg-stone-100 text-dark font-bold text-xs rounded-xl transition-colors">Tutup</button>
+                <button type="button" id="m-btn-view" class="px-4 py-2 bg-primary hover:bg-dark text-white font-bold text-xs rounded-xl transition-colors">Baca Dokumen PDF</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Pratinjau PDF -->
+    <div id="pdf-modal" class="fixed inset-0 z-[70] hidden items-center justify-center bg-black/80 backdrop-blur-sm p-2 sm:p-4">
+        <div role="dialog" aria-modal="true" aria-labelledby="pdf-modal-title" class="bg-dark rounded-2xl max-w-5xl w-full h-[90vh] flex flex-col shadow-2xl overflow-hidden border border-white/15">
+            <div class="flex items-center justify-between px-5 py-3.5 bg-primary text-white">
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <span class="bg-accent text-primary text-[10px] font-extrabold px-2 py-0.5 rounded uppercase shrink-0">PDF</span>
+                    <h4 id="pdf-modal-title" class="text-xs sm:text-sm font-bold truncate"></h4>
+                </div>
+                <button type="button" data-close="pdf-modal" aria-label="Tutup" class="text-accent hover:text-white p-1 rounded-lg hover:bg-white/10 transition-colors shrink-0">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+            <iframe id="pdf-frame" src="" title="Pratinjau dokumen hukum" class="flex-1 w-full bg-stone-900 border-none"></iframe>
+            <div class="px-5 py-3 bg-dark border-t border-white/10 flex flex-col sm:flex-row justify-between items-center gap-2 text-xs text-accent">
+                <a id="pdf-open-tab" href="#" target="_blank" rel="noopener noreferrer" class="underline hover:text-white">Dokumen tidak tampil? Buka di tab baru</a>
+                <button type="button" data-close="pdf-modal" class="px-4 py-1.5 bg-accent text-primary font-bold rounded-lg hover:bg-white transition-colors">Tutup Pratinjau</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white pt-14 pb-8 border-t-2 border-primary">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
-                <div class="md:col-span-1">
-                    <div class="flex items-center gap-3 mb-4">
-                        <img src="assets/logo-dema.png" alt="Logo DEMA UNS" class="w-10 h-10 object-contain">
-                        <h3 class="text-xl font-bold tracking-wide">DEMA UNS</h3>
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-10 mb-10">
+                <div>
+                    <div class="flex items-center gap-3 mb-3">
+                        <img src="assets/logo-dema.png" alt="Logo DEMA UNS" class="w-9 h-9 object-contain">
+                        <span class="text-lg font-bold tracking-wide">DEMA UNS</span>
                     </div>
-                    <p class="text-gray-300 text-sm leading-relaxed">
-                        Parlemen Berdikari 2026. Wadah aspirasi utama bagi seluruh mahasiswa Universitas Sebelas Maret untuk menjaga tata kelola kampus yang transparan.
+                    <p class="text-white/70 text-xs leading-relaxed">
+                        Parlemen Berdikari 2026. Lembaga legislatif mahasiswa Universitas Sebelas Maret yang mengawal demokrasi, regulasi, dan aspirasi mahasiswa.
                     </p>
                 </div>
-
                 <div>
-                    <h4 class="text-accent font-bold mb-4 uppercase tracking-wider text-sm">Tautan Cepat</h4>
-                    <ul class="space-y-3 text-sm text-gray-300">
-                        <li><a href="index.html" class="hover:text-accent transition duration-300 flex items-center gap-2"><span class="w-1 h-1 bg-accent rounded-full"></span> Beranda</a></li>
-                        <li><a href="sakti.html" class="hover:text-accent transition duration-300 flex items-center gap-2"><span class="w-1 h-1 bg-accent rounded-full"></span> SAKTi</a></li>
-                        <li><a href="aktivitas.html" class="hover:text-accent transition duration-300 flex items-center gap-2"><span class="w-1 h-1 bg-accent rounded-full"></span> Aktivitas</a></li>
-                        <li><a href="produk-hukum.html" class="hover:text-accent transition duration-300 flex items-center gap-2"><span class="w-1 h-1 bg-accent rounded-full"></span> Produk Hukum</a></li>
+                    <h4 class="text-accent font-bold mb-3 uppercase tracking-wider text-xs">Navigasi</h4>
+                    <ul class="space-y-2 text-xs text-white/75">
+                        <li><a href="index.html" class="hover:text-accent transition-colors">Beranda</a></li>
+                        <li><a href="sakti.html" class="hover:text-accent transition-colors">Portal Aspirasi SAKTi</a></li>
+                        <li><a href="aktivitas.html" class="hover:text-accent transition-colors">Dokumentasi Aktivitas</a></li>
+                        <li><a href="produk-hukum.html" class="hover:text-accent transition-colors">JDIH Produk Hukum</a></li>
                     </ul>
                 </div>
-
                 <div>
-                    <h4 class="text-accent font-bold mb-4 uppercase tracking-wider text-sm">Sekretariat</h4>
-                    <p class="text-sm text-gray-300 leading-relaxed">
-                        <strong>Gedung Graha Ormawa 1</strong><br>
-                        Lantai 2, Ruang DEMA UNS<br>
-                        Jl. Ir. Sutami No.36A, Kentingan, Jebres,<br>
-                        Surakarta, Jawa Tengah 57126
+                    <h4 class="text-accent font-bold mb-3 uppercase tracking-wider text-xs">Sekretariat</h4>
+                    <p class="text-xs text-white/75 leading-relaxed">
+                        Gedung Graha Ormawa 1, Lantai 2<br>
+                        Jl. Ir. Sutami No. 36A, Kentingan, Jebres<br>
+                        Kota Surakarta, Jawa Tengah 57126
                     </p>
                 </div>
-
                 <div>
-                    <h4 class="text-accent font-bold mb-4 uppercase tracking-wider text-sm">Media Sosial</h4>
-                    <p class="text-sm text-gray-300 mb-4">Ikuti perkembangan regulasi dan aktivitas kami.</p>
-                    <div class="flex space-x-4">
-                        <a href="https://www.instagram.com/dema11maret/" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-accent hover:text-primary transition duration-300" aria-label="Instagram">
-                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4s1.791-4 4-4 4 1.79 4 4-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                    <h4 class="text-accent font-bold mb-3 uppercase tracking-wider text-xs">Kontak Resmi</h4>
+                    <p class="text-xs text-white/75 mb-3">Hubungi kami melalui kanal resmi:</p>
+                    <div class="flex items-center gap-3">
+                        <a href="https://www.instagram.com/dema11maret/" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-lg bg-white/10 flex items-center justify-center hover:bg-accent hover:text-primary transition-colors" aria-label="Instagram DEMA UNS">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4s1.791-4 4-4 4 1.79 4 4-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
                         </a>
-                        <a href="mailto:dema@uns.ac.id" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-accent hover:text-primary transition duration-300" aria-label="Email">
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                        <a href="mailto:dema@uns.ac.id" class="w-9 h-9 rounded-lg bg-white/10 flex items-center justify-center hover:bg-accent hover:text-primary transition-colors" aria-label="Email DEMA UNS">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
                         </a>
                     </div>
                 </div>
             </div>
-
-            <div class="border-t border-white/20 pt-8 flex flex-col md:flex-row justify-between items-center text-sm text-gray-400">
-                <p>&copy; 2026 DEMA UNS. Hak Cipta Dilindungi.</p>
-                <p class="mt-2 md:mt-0 font-medium">Dirancang untuk Parlemen Berdikari</p>
+            <div class="border-t border-white/10 pt-6 flex flex-col sm:flex-row justify-between items-center text-xs text-white/50">
+                <p>&copy; 2026 Dewan Mahasiswa Universitas Sebelas Maret.</p>
+                <p class="mt-1 sm:mt-0">Parlemen Berdikari</p>
             </div>
         </div>
     </footer>
 
-    <!-- SCRIPT JAVASCRIPT -->
+    <!-- Narahubung WhatsApp -->
+    <div class="fixed bottom-5 right-5 z-50 flex flex-col items-end">
+        <div id="wa-panel" class="hidden flex-col gap-2.5 bg-primary border border-white/15 p-4 rounded-2xl shadow-xl mb-2.5 w-72 text-white">
+            <div class="border-b border-white/10 pb-2 flex items-center justify-between">
+                <span class="text-xs font-bold uppercase tracking-wider text-accent">Narahubung DEMA UNS</span>
+                <button type="button" onclick="toggleWaPanel()" aria-label="Tutup panel kontak" class="text-white/60 hover:text-white">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+            <p class="text-[11px] text-white/80 leading-snug">Hubungi narahubung kami melalui WhatsApp untuk pertanyaan kelembagaan:</p>
+            <a href="https://wa.me/6283136037431?text=Halo%20Jasmine,%20saya%20ingin%20bertanya%20seputar%20DEMA%20UNS" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between bg-white/10 hover:bg-white/15 border border-white/10 p-2.5 rounded-xl transition-colors">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-8 h-8 rounded-lg bg-accent/20 flex items-center justify-center font-bold text-accent text-xs">J</div>
+                    <div>
+                        <h5 class="text-xs font-bold text-white">Jasmine</h5>
+                        <p class="text-[10px] text-white/70">Humas &amp; Kelembagaan</p>
+                    </div>
+                </div>
+                <span class="bg-emerald-600 text-white text-[10px] font-semibold px-2.5 py-1 rounded-md">Hubungi</span>
+            </a>
+            <a href="https://wa.me/6285282821923?text=Halo%20Naufal,%20saya%20ingin%20bertanya%20seputar%20DEMA%20UNS" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between bg-white/10 hover:bg-white/15 border border-white/10 p-2.5 rounded-xl transition-colors">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-8 h-8 rounded-lg bg-accent/20 flex items-center justify-center font-bold text-accent text-xs">N</div>
+                    <div>
+                        <h5 class="text-xs font-bold text-white">Naufal</h5>
+                        <p class="text-[10px] text-white/70">Presidium</p>
+                    </div>
+                </div>
+                <span class="bg-emerald-600 text-white text-[10px] font-semibold px-2.5 py-1 rounded-md">Hubungi</span>
+            </a>
+        </div>
+        <button type="button" onclick="toggleWaPanel()" class="bg-primary hover:bg-dark border border-accent/60 text-white px-4 py-3 rounded-full shadow-lg flex items-center gap-2 transition-colors">
+            <svg class="w-5 h-5 text-accent" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/>
+            </svg>
+            <span class="text-xs font-bold hidden sm:inline">Hubungi Kami</span>
+        </button>
+    </div>
+
     <script>
+        function escapeHTML(str) {
+            if (!str) return '';
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+
+        function isSafePdfPath(path) {
+            return /^assets\/[A-Za-z0-9_\-]+\.pdf$/.test(path);
+        }
+
+        const DOCS = [
+            {
+                id: 'adart',
+                cat: 'adart',
+                catLabel: 'AD/ART KBM UNS',
+                title: 'AD/ART KBM UNS',
+                subtitle: 'Anggaran Dasar & Anggaran Rumah Tangga Keluarga Besar Mahasiswa UNS',
+                desc: 'Peraturan dasar tertulis yang mengatur asas, landasan Tri Dharma, kedaulatan, struktur keorganisasian tingkat universitas hingga program studi, hak dan kewajiban mahasiswa, serta tata kelola KBM UNS.',
+                tanggalCard: 'Ditetapkan 3 Februari 2000',
+                jenis: 'AD/ART KBM UNS',
+                tanggal: 'Surakarta, 3 Februari 2000',
+                ttd: 'Kongres Mahasiswa / Musyawarah KBM UNS',
+                cabut: '-',
+                file: 'assets/AD-ART_KBM_UNS.pdf',
+                keywords: 'ad art anggaran dasar rumah tangga kbm uns 2000'
+            },
+            {
+                id: 'uu-2-2025',
+                cat: 'uu',
+                catLabel: 'Undang-Undang (UU)',
+                title: 'UU KBM UNS Nomor 02 Tahun 2025',
+                subtitle: 'Tentang Pemilihan Umum Mahasiswa',
+                desc: 'Mengatur penyelenggaraan Pemilihan Umum Mahasiswa (Pemilu UNS) secara daring untuk memilih Anggota Legislatif DEMA UNS serta Presiden dan Wakil Presiden BEM UNS, pembentukan KPU UNS, Tim ITPD, Panwaslu, Tim Yudisial, hingga penyelesaian sengketa Pemilu.',
+                tanggalCard: 'Disahkan 18 September 2025',
+                jenis: 'Undang-Undang (UU)',
+                tanggal: '18 September 2025 (21:56 WIB)',
+                ttd: 'Bagus Tri Oxtavianto Wibowo (Ketua Umum DEMA UNS 2025)',
+                cabut: 'Undang-Undang KBM UNS Nomor 1 Tahun 2020 tentang Pemilihan Umum Mahasiswa UNS',
+                file: 'assets/UU_KBM_UNS_NO_2_TAHUN_2025.pdf',
+                keywords: 'uu nomor 02 2 tahun 2025 pemilihan umum mahasiswa pemilu pemira kpu panwaslu itpd yudisial'
+            },
+            {
+                id: 'uu-1-2025',
+                cat: 'uu',
+                catLabel: 'Undang-Undang (UU)',
+                title: 'UU KBM UNS Nomor 01 Tahun 2025',
+                subtitle: 'Tentang Pengawasan Badan Eksekutif Mahasiswa UNS',
+                desc: 'Mengatur mekanisme pengawasan kinerja BEM UNS oleh DEMA UNS, perizinan aksi/penyikapan publik, alur pengesahan program kerja, pelaksanaan Progress Report, serta penjatuhan sanksi eksekutif.',
+                tanggalCard: 'Disahkan 21 Juni 2025',
+                jenis: 'Undang-Undang (UU)',
+                tanggal: '21 Juni 2025 (12:25 WIB)',
+                ttd: 'Bagus Tri Oxtavianto Wibowo (Ketua Umum DEMA UNS 2025)',
+                cabut: 'Ketetapan / Peraturan Pengawasan BEM UNS Terdahulu',
+                file: 'assets/UU_KBM_UNS_NO_1_TAHUN_2025.pdf',
+                keywords: 'uu nomor 01 1 tahun 2025 pengawasan bem uns eksekutif progress report'
+            },
+            {
+                id: 'perma-1-2025',
+                cat: 'perma',
+                catLabel: 'Peraturan DEMA',
+                title: 'Peraturan DEMA UNS Nomor 01 Tahun 2025',
+                subtitle: 'Tentang Tata Tertib Dewan Mahasiswa UNS',
+                desc: 'Mengatur susunan kelengkapan dewan, fungsi legislasi, aspirasi, pengawasan, anggaran, tata cara persidangan dan rapat, hak interpelasi, angket, serta pengawasan internal DEMA UNS.',
+                tanggalCard: 'Disahkan 21 Juni 2025',
+                jenis: 'Peraturan DEMA',
+                tanggal: '21 Juni 2025 (13:58 WIB)',
+                ttd: 'Bagus Tri Oxtavianto Wibowo (Ketua Umum DEMA UNS 2025)',
+                cabut: 'Peraturan Tata Tertib DEMA UNS Periode Sebelumnya',
+                file: 'assets/PERATURAN_DEMA_NO_1_TAHUN_2025.pdf',
+                keywords: 'peraturan dema nomor 01 1 tahun 2025 tata tertib persidangan rapat'
+            },
+            {
+                id: 'uu-2-2018',
+                cat: 'uu',
+                catLabel: 'Undang-Undang (UU)',
+                title: 'UU KBM UNS Nomor 02 Tahun 2018',
+                subtitle: 'Tentang Pembentukan Peraturan Perundang-undangan KBM UNS',
+                desc: 'Landasan yuridis tata cara pembentukan hukum di KBM UNS, meliputi hierarki perundang-undangan, Proleg KBM UNS, teknik penyusunan naskah hukum, serta tahapan pengesahan dan pengundangan.',
+                tanggalCard: 'Disahkan 16 September 2018',
+                jenis: 'Undang-Undang (UU)',
+                tanggal: '16 September 2018',
+                ttd: 'Muhammad Gilar Hellas Duta (Ketua DEMA UNS 2018)',
+                cabut: 'Peraturan Perundang-undangan KBM UNS Terdahulu',
+                file: 'assets/UU_KBM_UNS_NO_2_TAHUN_2018.pdf',
+                keywords: 'uu nomor 02 2 tahun 2018 pembentukan peraturan perundang-undangan kbm uns proleg'
+            },
+            {
+                id: 'uu-4-2018',
+                cat: 'uu',
+                catLabel: 'Undang-Undang (UU)',
+                title: 'UU KBM UNS Nomor 04 Tahun 2018',
+                subtitle: 'Tentang Partai Politik Mahasiswa',
+                desc: 'Mengatur syarat pembentukan, verifikasi legalitas, pendanaan, hak dan kewajiban, penyelesaian sengketa internal partai, serta pengawasan partai politik peserta Pemilu Mahasiswa UNS.',
+                tanggalCard: 'Disahkan Tahun 2018',
+                jenis: 'Undang-Undang (UU)',
+                tanggal: 'Tahun 2018',
+                ttd: 'Ketua DEMA UNS 2018',
+                cabut: 'Undang-Undang Nomor 02 Tahun 2013 tentang Partai Politik Mahasiswa UNS',
+                file: 'assets/UU_KBM_UNS_NO_4_TAHUN_2018.pdf',
+                keywords: 'uu nomor 04 4 tahun 2018 partai politik mahasiswa parpol pemilu kbm uns'
+            }
+        ];
+
+        const norm = s => String(s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+        const el = id => document.getElementById(id);
+        const listEl = el('doc-list');
+
+        function cardHTML(d) {
+            const safeFile = isSafePdfPath(d.file) ? escapeHTML(d.file) : '#';
+            return `
+            <article class="bg-white rounded-2xl border border-stone-200 shadow-sm hover:border-primary/40 transition-colors p-6 flex flex-col md:flex-row md:items-center justify-between gap-5">
+                <div class="space-y-2 max-w-3xl">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="bg-emerald-50 text-emerald-700 text-[11px] font-bold px-2.5 py-0.5 rounded-md border border-emerald-200">Berlaku</span>
+                        <span class="bg-primary text-accent text-[11px] font-bold px-2.5 py-0.5 rounded-md">${escapeHTML(d.catLabel)}</span>
+                        <span class="text-xs text-stone-400 font-medium">${escapeHTML(d.tanggalCard)}</span>
+                    </div>
+                    <h3>
+                        <button type="button" data-detail="${escapeHTML(d.id)}" class="text-left text-base sm:text-lg font-bold text-dark hover:text-primary transition-colors">${escapeHTML(d.title)}</button>
+                    </h3>
+                    <p class="text-xs font-bold text-primary uppercase tracking-wide">${escapeHTML(d.subtitle)}</p>
+                    <p class="text-xs sm:text-sm text-stone-600 leading-relaxed">${escapeHTML(d.desc)}</p>
+                </div>
+                <div class="flex flex-wrap gap-2 shrink-0 md:justify-end">
+                    <button type="button" data-detail="${escapeHTML(d.id)}" class="px-4 py-2 bg-light border border-stone-200 hover:bg-stone-100 text-dark text-xs font-bold rounded-xl transition-colors">Metadata</button>
+                    <button type="button" data-view="${escapeHTML(d.id)}" class="px-4 py-2 bg-accent text-primary border border-primary/20 hover:bg-primary hover:text-white text-xs font-bold rounded-xl transition-colors">Baca</button>
+                    <a href="${safeFile}" download class="px-4 py-2 bg-primary hover:bg-dark text-white text-xs font-bold rounded-xl transition-colors">Unduh PDF</a>
+                </div>
+            </article>`;
+        }
+
+        function applyFilter() {
+            const q = norm(el('search-input').value.trim());
+            const cat = el('category-filter').value;
+            const status = el('status-filter').value;
+
+            const hasil = DOCS.filter(d => {
+                const cocokCari = q === '' || norm(d.title + d.subtitle + d.keywords + d.catLabel).includes(q);
+                const cocokCat = cat === 'all' || d.cat === cat;
+                const cocokStatus = status === 'all' || status === 'berlaku';
+                return cocokCari && cocokCat && cocokStatus;
+            });
+
+            listEl.innerHTML = hasil.map(cardHTML).join('');
+            el('empty-state').classList.toggle('hidden', hasil.length > 0);
+            el('result-count').textContent = `Menampilkan ${hasil.length} dari ${DOCS.length} dokumen hukum`;
+        }
+
+        function openModal(id) {
+            const m = el(id);
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(id) {
+            const m = el(id);
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+            if (id === 'pdf-modal') el('pdf-frame').src = '';
+            if (document.querySelectorAll('#detail-modal.flex, #pdf-modal.flex').length === 0) {
+                document.body.style.overflow = '';
+            }
+        }
+
+        function showDetail(id) {
+            const d = DOCS.find(x => x.id === id);
+            if (!d) return;
+            el('m-title').textContent = d.title;
+            el('m-subtitle').textContent = d.subtitle;
+            el('m-jenis').textContent = d.jenis;
+            el('m-tanggal').textContent = d.tanggal;
+            el('m-ttd').textContent = d.ttd;
+            el('m-cabut').textContent = d.cabut;
+            el('m-btn-view').onclick = () => { closeModal('detail-modal'); showPdf(d.id); };
+            openModal('detail-modal');
+        }
+
+        function showPdf(id) {
+            const d = DOCS.find(x => x.id === id);
+            if (!d || !isSafePdfPath(d.file)) return;
+            el('pdf-modal-title').textContent = d.title;
+            el('pdf-frame').src = d.file;
+            el('pdf-open-tab').href = d.file;
+            openModal('pdf-modal');
+        }
+
+        listEl.addEventListener('click', e => {
+            const detailBtn = e.target.closest('[data-detail]');
+            const viewBtn = e.target.closest('[data-view]');
+            if (detailBtn) showDetail(detailBtn.dataset.detail);
+            if (viewBtn) showPdf(viewBtn.dataset.view);
+        });
+
+        document.querySelectorAll('[data-close]').forEach(btn => {
+            btn.addEventListener('click', () => closeModal(btn.dataset.close));
+        });
+
+        ['detail-modal', 'pdf-modal'].forEach(id => {
+            el(id).addEventListener('click', e => {
+                if (e.target === el(id)) closeModal(id);
+            });
+        });
+
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape') {
+                closeModal('pdf-modal');
+                closeModal('detail-modal');
+            }
+        });
+
+        el('search-input').addEventListener('input', applyFilter);
+        el('category-filter').addEventListener('change', applyFilter);
+        el('status-filter').addEventListener('change', applyFilter);
+
         function toggleMobileMenu() {
             const menu = document.getElementById('mobile-menu');
-            if (menu) {
-                menu.classList.toggle('hidden');
-            }
+            if (!menu) return;
+            menu.classList.toggle('hidden');
+            menu.classList.toggle('flex');
+        }
+
+        function toggleWaPanel() {
+            const panel = document.getElementById('wa-panel');
+            if (!panel) return;
+            panel.classList.toggle('hidden');
+            panel.classList.toggle('flex');
         }
 
         let prevScrollpos = window.pageYOffset;
         const navbar = document.getElementById('navbar');
-
         window.addEventListener('scroll', function () {
             const current = window.pageYOffset;
             if (!navbar) return;
-
-            if (prevScrollpos > current) {
+            const mobileMenu = document.getElementById('mobile-menu');
+            if (mobileMenu && !mobileMenu.classList.contains('hidden')) {
+                prevScrollpos = current;
+                return;
+            }
+            if (prevScrollpos > current || current < 80) {
                 navbar.classList.remove('-translate-y-28', 'opacity-0');
-            } else if (current > 80) {
+            } else {
                 navbar.classList.add('-translate-y-28', 'opacity-0');
             }
             prevScrollpos = current;
         });
+
+        el('stat-total').textContent = String(DOCS.length);
+        el('stat-berlaku').textContent = String(DOCS.length);
+        applyFilter();
     </script>
-    <!-- FLOATING CONTACT PERSON WHATSAPP -->
-<div class="fixed bottom-6 right-6 z-50 flex flex-col items-end group">
-    <!-- Pop-up Kartu Kontak (Muncul saat hover / diklik) -->
-    <div class="hidden group-hover:flex flex-col gap-3 bg-[#7F011F]/95 backdrop-blur-xl border border-white/20 p-4 rounded-3xl shadow-2xl mb-3 w-72 text-white animate-fade-in transition-all">
-        <div class="border-b border-white/10 pb-2 flex items-center justify-between">
-            <span class="text-xs font-bold uppercase tracking-wider text-accent">Pusat Bantuan DEMA</span>
-            <span class="flex h-2 w-2 relative">
-                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
-                <span class="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
-            </span>
-        </div>
-        <p class="text-[11px] text-gray-200 leading-snug">Ada pertanyaan atau kendala? Hubungi tim admin kami via WhatsApp:</p>
-        
-        <!-- CP 1: Jasmine -->
-        <a href="https://wa.me/6283136037431?text=Halo%20Jasmine,%20saya%20ingin%20bertanya%20seputar%20DEMA%20UNS" target="_blank" class="flex items-center justify-between bg-white/10 hover:bg-white/20 border border-white/10 p-2.5 rounded-2xl transition duration-300">
-            <div class="flex items-center gap-3">
-                <div class="w-8 h-8 rounded-full bg-accent/20 flex items-center justify-center font-bold text-accent text-xs">J</div>
-                <div class="text-left">
-                    <h5 class="text-xs font-bold text-white">Jasmine</h5>
-                    <p class="text-[10px] text-gray-300">Contact Person 1</p>
-                </div>
-            </div>
-            <span class="bg-green-500 text-white text-[10px] font-bold px-2.5 py-1 rounded-full flex items-center gap-1 shadow-sm">
-                Chat 💬
-            </span>
-        </a>
-
-        <!-- CP 2: Naufal -->
-        <a href="https://wa.me/6285282821923?text=Halo%20Naufal,%20saya%20ingin%20bertanya%20seputar%20DEMA%20UNS" target="_blank" class="flex items-center justify-between bg-white/10 hover:bg-white/20 border border-white/10 p-2.5 rounded-2xl transition duration-300">
-            <div class="flex items-center gap-3">
-                <div class="w-8 h-8 rounded-full bg-accent/20 flex items-center justify-center font-bold text-accent text-xs">N</div>
-                <div class="text-left">
-                    <h5 class="text-xs font-bold text-white">Naufal</h5>
-                    <p class="text-[10px] text-gray-300">Contact Person 2</p>
-                </div>
-            </div>
-            <span class="bg-green-500 text-white text-[10px] font-bold px-2.5 py-1 rounded-full flex items-center gap-1 shadow-sm">
-                Chat 💬
-            </span>
-        </a>
-    </div>
-
-    <!-- Tombol Utama Melayang -->
-    <button class="bg-[#7F011F] hover:bg-dark border-2 border-accent text-white p-3.5 rounded-full shadow-2xl flex items-center gap-2 transition-all duration-300 hover:scale-105 active:scale-95">
-        <svg class="w-6 h-6 text-accent" fill="currentColor" viewBox="0 0 24 24">
-            <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/>
-        </svg>
-        <span class="text-xs font-bold pr-1 hidden sm:inline">Hubungi Kami</span>
-    </button>
-</div>
 </body>
 </html>

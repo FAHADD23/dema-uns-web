@@ -1,197 +1,213 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Komisi 1 - Legislasi | DEMA UNS 2026</title>
-    
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests;">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <title>Komisi 1 Legislasi — DEMA UNS 2026</title>
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
             theme: {
-                fontFamily: { sans: ['Poppins', 'sans-serif'] },
+                fontFamily: {
+                    sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    serif: ['Playfair Display', 'serif']
+                },
                 extend: {
                     colors: {
-                        primary: '#7F011F', accent: '#F5EBD0', dark: '#2d000a', light: '#fdfbf7'
+                        primary: '#7F011F',
+                        accent: '#F5EBD0',
+                        dark: '#22030A',
+                        light: '#FAF8F5'
                     }
                 }
             }
+        };
+        if (window.top !== window.self) {
+            window.top.location = window.self.location;
         }
     </script>
 </head>
-<body class="bg-light text-dark font-sans min-h-screen flex flex-col justify-between">
+<body class="bg-light text-dark font-sans antialiased selection:bg-primary selection:text-accent min-h-screen flex flex-col justify-between">
 
-    <!-- NAVBAR DEMA UNS -->
-    <div id="navbar" class="fixed top-6 left-1/2 transform -translate-x-1/2 z-50 w-auto">
-        <nav class="bg-[#7F011F]/90 backdrop-blur-md border border-white/20 shadow-2xl rounded-full px-8 py-3.5 flex items-center justify-between gap-8 md:gap-10">
-            <a href="index.html" class="flex items-center shrink-0">
-                <img src="assets/logo-dema.png" alt="Logo DEMA UNS" class="w-10 h-10 object-contain">
+    <!-- Navbar -->
+    <header id="navbar" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[94%] max-w-7xl transition-all duration-300">
+        <nav class="bg-primary/95 backdrop-blur-md border border-white/15 shadow-lg rounded-2xl px-5 md:px-7 py-3 flex items-center justify-between">
+            <a href="index.html" class="flex items-center gap-3 shrink-0">
+                <img src="assets/logo-dema.png" alt="Logo DEMA UNS" class="w-9 h-9 object-contain">
+                <div class="hidden sm:block leading-tight">
+                    <span class="block text-white font-bold text-sm tracking-wide">DEMA UNS</span>
+                    <span class="block text-accent/80 text-[11px]">Parlemen Berdikari 2026</span>
+                </div>
             </a>
 
-            <div class="hidden md:flex items-center space-x-6 md:space-x-8 font-bold text-sm text-white">
-                <a href="index.html" class="hover:text-accent transition duration-300 pb-1">Beranda</a>
-                
-                <!-- DROPDOWN ANGGOTA -->
+            <div class="hidden md:flex items-center space-x-7 text-sm font-semibold text-white/90">
+                <a href="index.html" class="hover:text-accent transition-colors pb-0.5">Beranda</a>
+
                 <div class="relative group">
-                    <button class="text-accent border-b-2 border-accent pb-1 font-bold flex items-center gap-1.5 focus:outline-none">
+                    <button type="button" class="text-accent border-b-2 border-accent pb-0.5 flex items-center gap-1.5 focus:outline-none">
                         <span>Anggota</span>
-                        <svg class="w-4 h-4 transition-transform group-hover:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        <svg class="w-3.5 h-3.5 transition-transform group-hover:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                        </svg>
                     </button>
-                    
-                    <div class="absolute left-0 mt-3 w-64 bg-primary border border-white/20 rounded-2xl shadow-2xl opacity-0 group-hover:opacity-100 invisible group-hover:visible transition-all duration-300 overflow-hidden py-2 text-left">
-                        <a href="ketua-umum.html" class="block px-4 py-2.5 text-xs text-white hover:bg-white/10 hover:text-accent font-medium">Ketua Umum</a>
-                        <a href="sekjen.html" class="block px-4 py-2.5 text-xs text-white hover:bg-white/10 hover:text-accent font-medium">Sekretaris Jenderal</a>
-                        <a href="komisi-1.html" class="block px-4 py-2.5 text-xs text-accent font-bold bg-white/10">Komisi 1 (Legislasi)</a>
-                        <a href="komisi-2.html" class="block px-4 py-2.5 text-xs text-white hover:bg-white/10 hover:text-accent font-medium">Komisi 2 (Aspirasi & Kelembagaan)</a>
-                        <a href="komisi-3.html" class="block px-4 py-2.5 text-xs text-white hover:bg-white/10 hover:text-accent font-medium">Komisi 3 (Pengawasan)</a>
-                        <a href="biro-po.html" class="block px-4 py-2.5 text-xs text-white hover:bg-white/10 hover:text-accent font-medium">Biro PO</a>
-                        <a href="biro-adkes.html" class="block px-4 py-2.5 text-xs text-white hover:bg-white/10 hover:text-accent font-medium">Biro Adkes</a>
+                    <div class="absolute left-0 top-full pt-3 w-60 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 invisible group-hover:visible group-focus-within:visible transition-all duration-200">
+                        <div class="bg-primary border border-white/15 rounded-xl shadow-xl overflow-hidden py-1.5 text-left">">
+                        </div>
                     </div>
                 </div>
 
-                <a href="sakti.html" class="hover:text-accent transition duration-300 pb-1">SAKTi</a>
-                <a href="aktivitas.html" class="hover:text-accent transition duration-300 pb-1">Aktivitas</a>
-                <a href="produk-hukum.html" class="hover:text-accent transition duration-300 pb-1">Produk Hukum</a>
+                <a href="sakti.html" class="hover:text-accent transition-colors pb-0.5">SAKTi</a>
+                <a href="aktivitas.html" class="hover:text-accent transition-colors pb-0.5">Aktivitas</a>
+                <a href="produk-hukum.html" class="hover:text-accent transition-colors pb-0.5">Produk Hukum</a>
             </div>
 
-            <!-- Tombol Mobile -->
-            <button onclick="toggleMobileMenu()" class="md:hidden text-white hover:text-accent p-1 focus:outline-none">
+            <button type="button" onclick="toggleMobileMenu()" aria-label="Buka menu navigasi" class="md:hidden text-white hover:text-accent p-1.5 focus:outline-none">
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
                 </svg>
             </button>
         </nav>
 
-        <!-- Mobile Menu -->
-        <div id="mobile-menu" class="hidden md:hidden mt-3 bg-[#7F011F]/95 backdrop-blur-2xl border border-white/20 rounded-3xl p-5 shadow-2xl flex flex-col gap-2 text-white text-center font-medium">
-            <a href="index.html" class="py-2 rounded-xl hover:bg-white/10">Beranda</a>
-            <div class="py-2 text-accent font-bold border-b border-t border-white/10 my-1">-- Anggota Parlemen --</div>
-            <a href="ketua-umum.html" class="py-1 text-xs text-gray-200 hover:text-accent">Ketua Umum</a>
-            <a href="sekjen.html" class="py-1 text-xs text-gray-200 hover:text-accent">Sekretaris Jenderal</a>
-            <a href="komisi-1.html" class="py-1 text-xs text-accent font-bold">Komisi 1 (Legislasi)</a>
-            <a href="komisi-2.html" class="py-1 text-xs text-gray-200 hover:text-accent">Komisi 2 (Aspirasi & Kelembagaan)</a>
-            <a href="komisi-3.html" class="py-1 text-xs text-gray-200 hover:text-accent">Komisi 3 (Pengawasan)</a>
-            <a href="biro-po.html" class="py-1 text-xs text-gray-200 hover:text-accent">Biro PO</a>
-            <a href="biro-adkes.html" class="py-1 text-xs text-gray-200 hover:text-accent">Biro Adkes</a>
-            <a href="sakti.html" class="py-2 rounded-xl hover:bg-white/10 mt-2">SAKTi</a>
-            <a href="aktivitas.html" class="py-2 rounded-xl hover:bg-white/10">Aktivitas</a>
-            <a href="produk-hukum.html" class="py-2 rounded-xl hover:bg-white/10">Produk Hukum</a>
+        <div id="mobile-menu" class="hidden md:hidden mt-2 bg-primary/95 backdrop-blur-xl border border-white/15 rounded-2xl p-4 shadow-xl flex-col gap-1.5 text-white text-sm font-medium">
+            <a href="index.html" class="px-3 py-2 rounded-lg hover:bg-white/10">Beranda</a>
+            <div class="px-3 pt-2 pb-1 text-[11px] text-accent/70 font-semibold uppercase tracking-wider border-t border-white/10 mt-1">Struktur &amp; Anggota</div>
+            <a href="ketua-umum.html" class="px-3 py-1.5 text-xs text-white/90 hover:text-accent">Ketua Umum</a>
+            <a href="sekjen.html" class="px-3 py-1.5 text-xs text-white/90 hover:text-accent">Sekretaris Jenderal</a>
+            <a href="komisi-1.html" class="px-3 py-1.5 text-xs text-accent font-bold">Komisi 1 (Legislasi)</a>
+            <a href="komisi-2.html" class="px-3 py-1.5 text-xs text-white/90 hover:text-accent">Komisi 2 (Aspirasi &amp; Kelembagaan)</a>
+            <a href="komisi-3.html" class="px-3 py-1.5 text-xs text-white/90 hover:text-accent">Komisi 3 (Pengawasan)</a>
+            <a href="biro-po.html" class="px-3 py-1.5 text-xs text-white/90 hover:text-accent">Biro PO</a>
+            <a href="biro-adkes.html" class="px-3 py-1.5 text-xs text-white/90 hover:text-accent">Biro Adkes</a>
+            <div class="border-t border-white/10 my-1"></div>
+            <a href="sakti.html" class="px-3 py-2 rounded-lg hover:bg-white/10">SAKTi</a>
+            <a href="aktivitas.html" class="px-3 py-2 rounded-lg hover:bg-white/10">Aktivitas</a>
+            <a href="produk-hukum.html" class="px-3 py-2 rounded-lg hover:bg-white/10">Produk Hukum</a>
         </div>
-    </div>
+    </header>
 
-    <!-- HERO SECTION KOMISI 1 -->
-    <section class="relative bg-[#1a0005] text-white pt-36 pb-20 overflow-hidden text-center">
-        <div class="relative z-10 max-w-4xl mx-auto px-4">
-            <span class="inline-block bg-white/10 text-accent text-xs font-bold px-4 py-1.5 rounded-full uppercase tracking-wider mb-4 border border-white/20">
+    <!-- Hero -->
+    <section class="relative bg-dark text-white pt-36 pb-16 overflow-hidden text-center">
+        <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <span class="inline-block bg-white/10 text-accent text-xs font-semibold px-3.5 py-1 rounded-full uppercase tracking-wider mb-4 border border-white/15">
                 Komisi 1
             </span>
-            <h1 class="text-4xl sm:text-6xl font-black mb-4">Bidang Legislasi</h1>
-            <p class="text-gray-200 text-sm md:text-base max-w-2xl mx-auto font-light leading-relaxed">
+            <h1 class="text-3xl sm:text-5xl font-extrabold mb-3">Bidang Legislasi</h1>
+            <p class="text-white/80 text-sm md:text-base max-w-2xl mx-auto leading-relaxed">
                 Penanggung jawab perancangan norma hukum, pelaksanaan persidangan parlemen, edukasi kelegislatifan, serta pengarsipan seluruh regulasi di lingkungan KBM UNS.
             </p>
         </div>
     </section>
 
-    <!-- MAIN CONTENT -->
-    <main class="max-w-5xl mx-auto px-4 py-16 w-full space-y-12">
+    <!-- Konten -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 w-full space-y-12 flex-1">
 
-        <!-- 1. KOTAK PROKER REVISI TERBARU -->
-        <div class="bg-white rounded-3xl p-6 md:p-8 border border-gray-200 shadow-sm">
-            <div class="flex items-center gap-3 mb-6 border-b border-gray-100 pb-4">
-                <div class="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center text-primary font-bold text-lg">
-                    ⚖️
+        <!-- Program Kerja -->
+        <div class="bg-white rounded-2xl p-6 md:p-8 border border-stone-200 shadow-sm">
+            <div class="flex items-center gap-3 mb-6 border-b border-stone-100 pb-4">
+                <div class="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center text-primary shrink-0">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 6l3 1m0 0l-3 9a5.002 5.002 0 006.001 0M6 7l3 9M6 7l6-2m6 2l3-1m-3 1l-3 9a5.002 5.002 0 006.001 0M18 7l3 9m-3-9l-6-2m0-2v2m0 16V5m0 16H9m3 0h3"/>
+                    </svg>
                 </div>
                 <div>
-                    <h3 class="text-lg font-bold text-dark">Program Kerja & Agenda Utama</h3>
-                    <p class="text-xs text-gray-500">Fokus pelaksanaan fungsi Komisi 1 Legislasi DEMA UNS 2026</p>
+                    <h2 class="text-lg font-bold text-dark">Program Kerja &amp; Agenda Utama</h2>
+                    <p class="text-xs text-stone-500">Fokus pelaksanaan fungsi Komisi 1 Legislasi DEMA UNS 2026</p>
                 </div>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div class="bg-light p-4 rounded-2xl border border-gray-100 hover:border-primary/30 transition">
-                    <h4 class="font-bold text-primary text-sm mb-1">1. Pembuatan Produk Hukum</h4>
-                    <p class="text-xs text-gray-600 leading-relaxed">Penyusunan, perancangan draf, dan perumusan ketetapan maupun peraturan hukum resmi KBM UNS.</p>
+                <div class="bg-light p-4 rounded-xl border border-stone-200/80">
+                    <h3 class="font-bold text-primary text-sm mb-1">01. Pembuatan Produk Hukum</h3>
+                    <p class="text-xs text-stone-600 leading-relaxed">Penyusunan, perancangan draf, dan perumusan ketetapan maupun peraturan hukum resmi KBM UNS.</p>
                 </div>
-                
-                <div class="bg-light p-4 rounded-2xl border border-gray-100 hover:border-primary/30 transition">
-                    <h4 class="font-bold text-primary text-sm mb-1">2. Sidang Paripurna</h4>
-                    <p class="text-xs text-gray-600 leading-relaxed">Penyelenggaraan forum pengambilan keputusan tertinggi parlemen untuk pengesahan aturan dan kebijakan strategis.</p>
+
+                <div class="bg-light p-4 rounded-xl border border-stone-200/80">
+                    <h3 class="font-bold text-primary text-sm mb-1">02. Sidang Paripurna</h3>
+                    <p class="text-xs text-stone-600 leading-relaxed">Penyelenggaraan forum pengambilan keputusan tertinggi parlemen untuk pengesahan aturan dan kebijakan strategis.</p>
                 </div>
-                
-                <div class="bg-light p-4 rounded-2xl border border-gray-100 hover:border-primary/30 transition">
-                    <h4 class="font-bold text-primary text-sm mb-1">3. Sekolah Legislatif</h4>
-                    <p class="text-xs text-gray-600 leading-relaxed">Program pelatihan dan pembekalan teknik perancangan hukum (legal drafting) serta wawasan kelegislatifan bagi mahasiswa.</p>
+
+                <div class="bg-light p-4 rounded-xl border border-stone-200/80">
+                    <h3 class="font-bold text-primary text-sm mb-1">03. Sekolah Legislatif</h3>
+                    <p class="text-xs text-stone-600 leading-relaxed">Program pelatihan dan pembekalan teknik perancangan hukum (legal drafting) serta wawasan kelegislatifan bagi mahasiswa.</p>
                 </div>
-                
-                <div class="bg-light p-4 rounded-2xl border border-gray-100 hover:border-primary/30 transition">
-                    <h4 class="font-bold text-primary text-sm mb-1">4. Pengarsipan Produk Hukum</h4>
-                    <p class="text-xs text-gray-600 leading-relaxed">Pendataan, pengelolaan, dan publikasi arsip seluruh dokumen hukum organisasi secara rapi dan terintegrasi.</p>
+
+                <div class="bg-light p-4 rounded-xl border border-stone-200/80">
+                    <h3 class="font-bold text-primary text-sm mb-1">04. Pengarsipan Produk Hukum</h3>
+                    <p class="text-xs text-stone-600 leading-relaxed">Pendataan, pengelolaan, dan publikasi arsip seluruh dokumen hukum organisasi melalui laman JDIH DEMA UNS.</p>
                 </div>
             </div>
         </div>
 
-        <!-- 2. STRUKTUR ANGGOTA KOMISI 1 -->
+        <!-- Struktur Anggota -->
         <div>
-            <h3 class="text-center text-xs font-bold text-gray-400 uppercase tracking-widest mb-6">Struktur Anggota Komisi 1</h3>
+            <h2 class="text-center text-xs font-bold text-stone-400 uppercase tracking-widest mb-6">Fungsionaris Komisi 1 Legislasi</h2>
 
-            <!-- Ketua Komisi -->
-            <div class="max-w-sm mx-auto mb-10">
-                <div class="bg-white rounded-3xl p-6 border border-gray-200 shadow-sm text-center hover:border-primary/40 transition">
-                    <img src="assets/foto-dhimas.JPG" alt="Ketua Komisi 1" class="w-28 h-28 object-cover rounded-2xl mx-auto mb-3 border-2 border-primary/20">
-                    <span class="bg-primary text-white text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider">Ketua Komisi 1</span>
-                    <h3 class="text-base font-bold text-dark mt-3">Dhimas Fifan Akbar</h3>
-                    <p class="text-xs text-gray-500">FH</p>
+            <div class="max-w-xs mx-auto mb-8">
+                <div class="bg-white rounded-2xl p-6 border border-stone-200 shadow-sm text-center">
+                    <img src="assets/foto-dhimas.JPG" alt="Dhimas Fifan Akbar" loading="lazy" decoding="async" class="w-28 h-32 object-cover object-top rounded-xl mx-auto mb-3 border border-stone-200">
+                    <span class="bg-primary text-accent text-[10px] font-bold px-2.5 py-0.5 rounded uppercase tracking-wider">Ketua Komisi 1</span>
+                    <h3 class="text-base font-bold text-dark mt-2.5">Dhimas Fifan Akbar</h3>
+                    <p class="text-xs text-stone-500">FH</p>
                 </div>
             </div>
 
-            <!-- 5 Staf Ahli -->
-            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
-                <div class="bg-white rounded-2xl p-4 border border-gray-200 text-center hover:border-primary/40 transition">
-                    <img src="assets/foto-rafi.JPG" alt="Staf Ahli 1" class="w-20 h-20 object-cover rounded-xl mx-auto mb-2">
-                    <span class="text-[10px] font-bold text-gray-400 block uppercase">Staf Ahli</span>
-                    <h4 class="text-xs font-bold text-dark">Rafi Amirunnajib Subekti</h4>
-                    <p class="text-[10px] text-gray-500">FH</p>
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+                <div class="bg-white rounded-xl p-4 border border-stone-200 text-center">
+                    <img src="assets/foto-rafi.jpg" alt="Rafi Amirunnajib Subekti" loading="lazy" decoding="async" class="w-20 h-24 object-cover object-top rounded-lg mx-auto mb-2.5">
+                    <span class="text-[10px] font-bold text-stone-400 block uppercase">Staf Ahli</span>
+                    <h4 class="text-xs font-bold text-dark mt-0.5">Rafi Amirunnajib Subekti</h4>
+                    <p class="text-[10px] text-stone-500">FH</p>
                 </div>
-                <div class="bg-white rounded-2xl p-4 border border-gray-200 text-center hover:border-primary/40 transition">
-                    <img src="assets/foto-clares.jpg" alt="Staf Ahli 2" class="w-20 h-20 object-cover rounded-xl mx-auto mb-2">
-                    <span class="text-[10px] font-bold text-gray-400 block uppercase">Staf Ahli</span>
-                    <h4 class="text-xs font-bold text-dark">Aprila Claresta Widianti</h4>
-                    <p class="text-[10px] text-gray-500">FP</p>
+                <div class="bg-white rounded-xl p-4 border border-stone-200 text-center">
+                    <img src="assets/foto-clares.JPG" alt="Aprila Claresta Widianti" loading="lazy" decoding="async" class="w-20 h-24 object-cover object-top rounded-lg mx-auto mb-2.5">
+                    <span class="text-[10px] font-bold text-stone-400 block uppercase">Staf Ahli</span>
+                    <h4 class="text-xs font-bold text-dark mt-0.5">Aprila Claresta Widianti</h4>
+                    <p class="text-[10px] text-stone-500">FP</p>
                 </div>
-                <div class="bg-white rounded-2xl p-4 border border-gray-200 text-center hover:border-primary/40 transition">
-                    <img src="assets/foto-kikan.jpg" alt="Staf Ahli 3" class="w-20 h-20 object-cover rounded-xl mx-auto mb-2">
-                    <span class="text-[10px] font-bold text-gray-400 block uppercase">Staf Ahli</span>
-                    <h4 class="text-xs font-bold text-dark">Kikan Cindy Narinti</h4>
-                    <p class="text-[10px] text-gray-500">FMIPA</p>
+                <div class="bg-white rounded-xl p-4 border border-stone-200 text-center">
+                    <img src="assets/foto-kikan.JPG" alt="Kikan Cindy Narinti" loading="lazy" decoding="async" class="w-20 h-24 object-cover object-top rounded-lg mx-auto mb-2.5">
+                    <span class="text-[10px] font-bold text-stone-400 block uppercase">Staf Ahli</span>
+                    <h4 class="text-xs font-bold text-dark mt-0.5">Kikan Cindy Narinti</h4>
+                    <p class="text-[10px] text-stone-500">FMIPA</p>
                 </div>
-                <div class="bg-white rounded-2xl p-4 border border-gray-200 text-center hover:border-primary/40 transition">
-                    <img src="assets/foto-rayan.jpg" alt="Staf Ahli 4" class="w-20 h-20 object-cover rounded-xl mx-auto mb-2">
-                    <span class="text-[10px] font-bold text-gray-400 block uppercase">Staf Ahli</span>
-                    <h4 class="text-xs font-bold text-dark">Rayyan Yoga Prasetya</h4>
-                    <p class="text-[10px] text-gray-500">FKIP</p>
+                <div class="bg-white rounded-xl p-4 border border-stone-200 text-center">
+                    <img src="assets/foto-rayan.JPG" alt="Rayyan Yoga Prasetya" loading="lazy" decoding="async" class="w-20 h-24 object-cover object-top rounded-lg mx-auto mb-2.5">
+                    <span class="text-[10px] font-bold text-stone-400 block uppercase">Staf Ahli</span>
+                    <h4 class="text-xs font-bold text-dark mt-0.5">Rayyan Yoga Prasetya</h4>
+                    <p class="text-[10px] text-stone-500">FKIP</p>
                 </div>
-                <div class="bg-white rounded-2xl p-4 border border-gray-200 text-center hover:border-primary/40 transition col-span-2 sm:col-span-1">
-                    <img src="assets/foto-fahad.jpg" alt="Staf Ahli 5" class="w-20 h-20 object-cover rounded-xl mx-auto mb-2">
-                    <span class="text-[10px] font-bold text-gray-400 block uppercase">Staf Ahli</span>
-                    <h4 class="text-xs font-bold text-dark">Fahad Daffa Athaillah</h4>
-                    <p class="text-[10px] text-gray-500">FT</p>
+                <div class="bg-white rounded-xl p-4 border border-stone-200 text-center col-span-2 sm:col-span-1">
+                    <img src="assets/foto-fahad.jpg" alt="Fahad Daffa Athaillah" loading="lazy" decoding="async" class="w-20 h-24 object-cover object-top rounded-lg mx-auto mb-2.5">
+                    <span class="text-[10px] font-bold text-stone-400 block uppercase">Staf Ahli</span>
+                    <h4 class="text-xs font-bold text-dark mt-0.5">Fahad Daffa Athaillah</h4>
+                    <p class="text-[10px] text-stone-500">FT</p>
                 </div>
             </div>
         </div>
 
     </main>
 
-    <footer class="bg-primary text-white py-8 text-center text-xs text-gray-300">
-        &copy; 2026 DEMA UNS. Hak Cipta Dilindungi.
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-8 border-t-2 border-primary">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-2 text-xs text-white/60">
+            <p>&copy; 2026 Dewan Mahasiswa Universitas Sebelas Maret.</p>
+            <p>Parlemen Berdikari</p>
+        </div>
     </footer>
 
     <script>
         function toggleMobileMenu() {
             const menu = document.getElementById('mobile-menu');
-            if (menu) menu.classList.toggle('hidden');
+            if (!menu) return;
+            menu.classList.toggle('hidden');
+            menu.classList.toggle('flex');
         }
     </script>
 </body>
