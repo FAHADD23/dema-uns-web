@@ -357,8 +357,15 @@
             </div>
             <form id="edit-sakti-form" class="p-6 space-y-4 overflow-y-auto">
                 <input type="hidden" id="edit-id">
-                <div class="bg-light p-4 rounded-xl border border-stone-200 text-xs space-y-1">
+                <div class="bg-light p-4 rounded-xl border border-stone-200 text-xs space-y-2">
                     <p><strong class="text-dark">Pelapor:</strong> <span id="edit-reporter"></span></p>
+                    <p id="edit-wa-wrap" class="hidden"><strong class="text-dark">WhatsApp:</strong> <a id="edit-wa-link" href="#" target="_blank" rel="noopener noreferrer" class="text-primary font-bold underline"></a></p>
+                    <p id="edit-bukti-wrap" class="hidden"><strong class="text-dark">Bukti Pendukung:</strong> <a id="edit-bukti-link" href="#" target="_blank" rel="noopener noreferrer" class="text-primary font-bold underline break-all">Buka Tautan Bukti</a></p>
+                    <div id="edit-ktm-wrap" class="hidden pt-1">
+                        <strong class="text-dark block mb-1.5">Berkas KTM Verifikasi:</strong>
+                        <img id="edit-ktm-img" src="" alt="Foto KTM Pelapor" class="hidden max-h-56 rounded-lg border border-stone-200 object-contain bg-white">
+                        <a id="edit-ktm-pdf" href="#" download="ktm-pelapor.pdf" class="hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-primary text-white font-bold text-xs hover:bg-dark">Unduh KTM (PDF)</a>
+                    </div>
                     <p><strong class="text-dark">Judul:</strong> <span id="edit-judul"></span></p>
                     <p class="pt-1 text-stone-600 whitespace-pre-wrap" id="edit-detail"></p>
                 </div>
@@ -630,11 +637,50 @@
         function openEditSakti(item) {
             document.getElementById('edit-id').value = item.id;
             document.getElementById('edit-token').textContent = item.token;
-            document.getElementById('edit-reporter').textContent = `${item.nama || '-'} | NIM: ${item.nim || '-'} | ${item.fakultas || '-'} | WA: ${item.kontak || '-'}`;
+            document.getElementById('edit-reporter').textContent = `${item.nama || '-'} | NIM: ${item.nim || '-'} | ${item.fakultas || '-'}`;
             document.getElementById('edit-judul').textContent = item.judul;
             document.getElementById('edit-detail').textContent = item.detail;
             document.getElementById('edit-status').value = item.status;
             document.getElementById('edit-penjelasan').value = item.penjelasan || '';
+
+            const waWrap = document.getElementById('edit-wa-wrap');
+            const waLink = document.getElementById('edit-wa-link');
+            const rawWa = String(item.kontak || '').replace(/[^0-9]/g, '');
+            if (rawWa.startsWith('08')) {
+                waLink.href = 'https://wa.me/62' + rawWa.slice(1);
+                waLink.textContent = item.kontak;
+                waWrap.classList.remove('hidden');
+            } else {
+                waWrap.classList.add('hidden');
+            }
+
+            const buktiWrap = document.getElementById('edit-bukti-wrap');
+            const buktiLink = document.getElementById('edit-bukti-link');
+            if (item.link_bukti && /^https:\/\/[^\s]+$/i.test(item.link_bukti)) {
+                buktiLink.href = item.link_bukti;
+                buktiWrap.classList.remove('hidden');
+            } else {
+                buktiWrap.classList.add('hidden');
+            }
+
+            const ktmWrap = document.getElementById('edit-ktm-wrap');
+            const ktmImg = document.getElementById('edit-ktm-img');
+            const ktmPdf = document.getElementById('edit-ktm-pdf');
+            const ktmData = String(item.ktm_data || '');
+            ktmImg.classList.add('hidden');
+            ktmPdf.classList.add('hidden');
+            if (ktmData.startsWith('data:image/')) {
+                ktmImg.src = ktmData;
+                ktmImg.classList.remove('hidden');
+                ktmWrap.classList.remove('hidden');
+            } else if (ktmData.startsWith('data:application/pdf')) {
+                ktmPdf.href = ktmData;
+                ktmPdf.download = `KTM-${item.token}.pdf`;
+                ktmPdf.classList.remove('hidden');
+                ktmWrap.classList.remove('hidden');
+            } else {
+                ktmWrap.classList.add('hidden');
+            }
 
             const modal = document.getElementById('edit-sakti-modal');
             modal.classList.remove('hidden');

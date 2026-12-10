@@ -395,11 +395,13 @@
 
             const reader = new FileReader();
             reader.onload = function(evt) {
-                const base64Data = String(evt.target.result).split(',')[1] || '';
+                const dataUrl = String(evt.target.result || '');
+                const base64Data = dataUrl.split(',')[1] || '';
                 const safeFileName = file.name.replace(/[^a-zA-Z0-9._-]/g, '_').slice(0, 80);
                 formData.append('ktmBase64', base64Data);
                 formData.append('ktmFileName', safeFileName);
                 formData.append('ktmMimeType', file.type);
+                supabasePayload.ktm_data = dataUrl;
 
                 prosesKirim(formData, supabasePayload, btnSubmit);
             };

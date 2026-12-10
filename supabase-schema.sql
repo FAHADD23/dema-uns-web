@@ -170,10 +170,14 @@ create table if not exists public.sakti_reports (
     judul text not null,
     detail text not null,
     link_bukti text,
+    ktm_data text,
     status text not null default 'Verifikasi Admin' check (status in ('Verifikasi Admin', 'Proses', 'Selesai')),
     penjelasan text default '',
     updated_at timestamptz not null default now()
 );
+
+alter table public.sakti_reports
+    add column if not exists ktm_data text;
 
 alter table public.sakti_reports enable row level security;
 
