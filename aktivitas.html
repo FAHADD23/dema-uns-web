@@ -472,7 +472,8 @@
                 const grid = document.getElementById('activity-grid');
                 if (!grid) return;
 
-                data.slice().reverse().forEach(act => {
+                grid.innerHTML = '';
+                data.forEach(act => {
                     const article = document.createElement('article');
                     article.setAttribute('data-cat', act.category);
                     article.className = 'bg-white rounded-2xl shadow-sm border border-stone-200 overflow-hidden flex flex-col hover:shadow-md transition-shadow';
@@ -511,14 +512,18 @@
                     link.className = 'inline-flex items-center justify-between text-xs font-bold text-primary hover:text-dark pt-3 border-t border-stone-100 transition-colors';
                     const linkTxt = document.createElement('span');
                     linkTxt.textContent = 'Lihat di Instagram';
-                    link.innerHTML = '';
                     link.appendChild(linkTxt);
                     link.insertAdjacentHTML('beforeend', '<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>');
 
                     body.append(top, link);
                     article.append(media, body);
-                    grid.prepend(article);
+                    grid.appendChild(article);
                 });
+
+                const filterEl = document.getElementById('filter-bidang');
+                if (filterEl && filterEl.value !== 'all') {
+                    filterEl.dispatchEvent(new Event('change'));
+                }
             } catch {}
         }
 

@@ -374,6 +374,17 @@ select * from (values
 ) as v(event_date, time_label, location, title, description)
 where not exists (select 1 from public.agendas);
 
+insert into public.activities (category, badge_label, date_label, title, summary, image_url, instagram_url)
+select * from (values
+    ('umum', 'Agenda Umum', '12 September 2026', 'Pleno Tengah DEMA UNS 2026', 'Pelaksanaan Pleno Tengah Dewan Mahasiswa Universitas Sebelas Maret sebagai forum evaluasi capaian dan pembahasan perkembangan pelaksanaan program kerja selama paruh periode kepengurusan.', 'assets/pleno-tengah.webp', 'https://www.instagram.com/p/DdiziItmKV2/'),
+    ('aspirasi', 'Komisi 2 Aspirasi', '8 September 2026', 'Serap Aspirasi Fakultas Kedokteran UNS', 'Penyelenggaraan agenda Serap Aspirasi bertempat di RK 2 Lantai 1 Fakultas Kedokteran UNS, berkolaborasi dan berkoordinasi langsung bersama DEMA FK UNS.', 'assets/serap-aspirasi-fk.webp', 'https://www.instagram.com/p/DdE6MZHk-wx/'),
+    ('pengawasan', 'Komisi 3 Pengawasan', '18 September 2026', 'Sarasehan DEMA UNS × BEM UNS 2026', 'Ruang dialog dan silaturahmi kelembagaan antara DEMA UNS dan BEM UNS untuk mempererat sinergi dalam menjalankan fungsi pengawasan serta kemitraan kritis.', 'assets/sarasehan.webp', 'https://www.instagram.com/p/Dab7kFeGH04/'),
+    ('aspirasi', 'Komisi 2 Aspirasi', '12 Juni 2026', 'Sambang Fakultas: DEMA UNS × DEMA FKIP UNS', 'Kegiatan Sambang Fakultas di Gedung E FKIP UNS Lantai 2, Ruang IE01 sebagai wadah koordinasi dan penguatan representasi mahasiswa tingkat universitas dan fakultas.', 'assets/sambangfkip.webp', 'https://www.instagram.com/p/DahQ8-vmOCR/'),
+    ('po', 'Biro PO', '3 Juni 2026', 'Studi Banding DEMA UNS × DPM UNTAR', 'Kunjungan dan pertukaran wawasan kelembagaan antara Dewan Mahasiswa Universitas Sebelas Maret dan Dewan Perwakilan Mahasiswa Universitas Tarumanagara.', 'assets/untar.webp', 'https://www.instagram.com/p/DZjl1lGmPjF/'),
+    ('legislasi', 'Komisi 1 Legislasi', '23 Mei 2026', 'Sidang Paripurna I DEMA UNS 2026', 'Forum resmi awal periode DEMA UNS 2026 untuk membahas, menetapkan, serta mengevaluasi agenda strategis demi tata kelola kelembagaan yang transparan dan aspiratif.', 'assets/paripurna1.webp', 'https://www.instagram.com/p/DZIKLTIGIBH/')
+) as v(category, badge_label, date_label, title, summary, image_url, instagram_url)
+where not exists (select 1 from public.activities);
+
 -- 8. Storage Bucket untuk Upload File PDF Produk Hukum (Komisi 1 & Super Admin)
 insert into storage.buckets (id, name, public)
 values ('legal-pdfs', 'legal-pdfs', true)

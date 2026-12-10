@@ -274,8 +274,12 @@
                         <textarea id="act-summary" rows="3" placeholder="Ringkasan kegiatan..." required class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 bg-light text-sm focus:outline-none focus:border-primary"></textarea>
                     </div>
                     <div>
-                        <label for="act-img" class="block text-xs font-bold uppercase tracking-wider mb-1.5">Path / URL Gambar</label>
-                        <input type="text" id="act-img" placeholder="assets/berita-utama.webp" required class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 bg-light text-sm focus:outline-none focus:border-primary">
+                        <label for="act-img-upload" class="block text-xs font-bold uppercase tracking-wider mb-1.5">Unggah Foto Kegiatan</label>
+                        <input type="file" id="act-img-upload" accept="image/jpeg,image/png,image/webp" class="w-full text-xs text-stone-600 file:mr-3 file:py-2 file:px-3.5 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-primary file:text-white hover:file:bg-dark cursor-pointer">
+                    </div>
+                    <div>
+                        <label for="act-img" class="block text-xs font-bold uppercase tracking-wider mb-1.5">Atau Path / URL Gambar (Opsional)</label>
+                        <input type="text" id="act-img" placeholder="assets/berita-utama.webp" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 bg-light text-sm focus:outline-none focus:border-primary">
                     </div>
                     <div>
                         <label for="act-ig" class="block text-xs font-bold uppercase tracking-wider mb-1.5">Tautan Instagram</label>
@@ -1192,6 +1196,15 @@
         });
 
         // === AKTIVITAS ===
+        const INITIAL_ACTIVITIES = [
+            { category: 'umum', badge_label: 'Agenda Umum', date_label: '12 September 2026', title: 'Pleno Tengah DEMA UNS 2026', summary: 'Pelaksanaan Pleno Tengah Dewan Mahasiswa Universitas Sebelas Maret sebagai forum evaluasi capaian dan pembahasan perkembangan pelaksanaan program kerja selama paruh periode kepengurusan.', image_url: 'assets/pleno-tengah.webp', instagram_url: 'https://www.instagram.com/p/DdiziItmKV2/' },
+            { category: 'aspirasi', badge_label: 'Komisi 2 Aspirasi', date_label: '8 September 2026', title: 'Serap Aspirasi Fakultas Kedokteran UNS', summary: 'Penyelenggaraan agenda Serap Aspirasi bertempat di RK 2 Lantai 1 Fakultas Kedokteran UNS, berkolaborasi dan berkoordinasi langsung bersama DEMA FK UNS.', image_url: 'assets/serap-aspirasi-fk.webp', instagram_url: 'https://www.instagram.com/p/DdE6MZHk-wx/' },
+            { category: 'pengawasan', badge_label: 'Komisi 3 Pengawasan', date_label: '18 September 2026', title: 'Sarasehan DEMA UNS × BEM UNS 2026', summary: 'Ruang dialog dan silaturahmi kelembagaan antara DEMA UNS dan BEM UNS untuk mempererat sinergi dalam menjalankan fungsi pengawasan serta kemitraan kritis.', image_url: 'assets/sarasehan.webp', instagram_url: 'https://www.instagram.com/p/Dab7kFeGH04/' },
+            { category: 'aspirasi', badge_label: 'Komisi 2 Aspirasi', date_label: '12 Juni 2026', title: 'Sambang Fakultas: DEMA UNS × DEMA FKIP UNS', summary: 'Kegiatan Sambang Fakultas di Gedung E FKIP UNS Lantai 2, Ruang IE01 sebagai wadah koordinasi dan penguatan representasi mahasiswa tingkat universitas dan fakultas.', image_url: 'assets/sambangfkip.webp', instagram_url: 'https://www.instagram.com/p/DahQ8-vmOCR/' },
+            { category: 'po', badge_label: 'Biro PO', date_label: '3 Juni 2026', title: 'Studi Banding DEMA UNS × DPM UNTAR', summary: 'Kunjungan dan pertukaran wawasan kelembagaan antara Dewan Mahasiswa Universitas Sebelas Maret dan Dewan Perwakilan Mahasiswa Universitas Tarumanagara.', image_url: 'assets/untar.webp', instagram_url: 'https://www.instagram.com/p/DZjl1lGmPjF/' },
+            { category: 'legislasi', badge_label: 'Komisi 1 Legislasi', date_label: '23 Mei 2026', title: 'Sidang Paripurna I DEMA UNS 2026', summary: 'Forum resmi awal periode DEMA UNS 2026 untuk membahas, menetapkan, serta mengevaluasi agenda strategis demi tata kelola kelembagaan yang transparan dan aspiratif.', image_url: 'assets/paripurna1.webp', instagram_url: 'https://www.instagram.com/p/DZIKLTIGIBH/' }
+        ];
+
         async function loadActivities() {
             const { data, error } = await sbClient
                 .from('activities')
@@ -1203,10 +1216,23 @@
             list.innerHTML = '';
 
             if (!data || data.length === 0) {
+                const wrap = document.createElement('div');
+                wrap.className = 'flex items-center justify-between gap-3 p-4 rounded-xl bg-light border border-stone-200';
                 const p = document.createElement('p');
                 p.className = 'text-xs text-stone-500';
                 p.textContent = 'Belum ada aktivitas di database.';
-                list.appendChild(p);
+                const seedBtn = document.createElement('button');
+                seedBtn.type = 'button';
+                seedBtn.className = 'px-3 py-1.5 rounded-lg bg-primary text-white text-xs font-bold hover:bg-dark shrink-0 cursor-pointer';
+                seedBtn.textContent = 'Muat 6 Aktivitas Bawaan';
+                seedBtn.addEventListener('click', async () => {
+                    const { error: seedErr } = await sbClient.from('activities').insert(INITIAL_ACTIVITIES);
+                    if (seedErr) return showToast('Gagal memuat aktivitas bawaan.', true);
+                    showToast('6 aktivitas bawaan ditambahkan.');
+                    loadActivities();
+                });
+                wrap.append(p, seedBtn);
+                list.appendChild(wrap);
                 return;
             }
 
@@ -1231,8 +1257,10 @@
                 del.className = 'text-xs font-bold text-rose-600 hover:text-rose-800 shrink-0 cursor-pointer';
                 del.textContent = 'Hapus';
                 del.addEventListener('click', async () => {
-                    const { error: delErr } = await sbClient.from('activities').delete().eq('id', act.id);
-                    if (delErr) return showToast('Gagal menghapus aktivitas.', true);
+                    const { data: delRows, error: delErr } = await sbClient.from('activities').delete().eq('id', act.id).select('id');
+                    if (delErr || !delRows || delRows.length === 0) {
+                        return showToast('Gagal menghapus aktivitas. Pastikan role & RLS sudah sesuai.', true);
+                    }
                     showToast('Aktivitas dihapus.');
                     loadActivities();
                 });
@@ -1244,13 +1272,30 @@
 
         document.getElementById('activity-form').addEventListener('submit', async (e) => {
             e.preventDefault();
+            const fileInput = document.getElementById('act-img-upload');
+            const manualImg = document.getElementById('act-img').value.trim();
+            const file = fileInput.files[0];
+
+            if (!file && !manualImg) {
+                return showToast('Pilih foto kegiatan untuk diunggah atau isi Path/URL gambar.', true);
+            }
+
+            let imageUrl = manualImg;
+            if (file) {
+                try {
+                    imageUrl = await compressImageToDataUrl(file);
+                } catch {
+                    return showToast('Gagal memproses foto kegiatan.', true);
+                }
+            }
+
             const payload = {
                 category: document.getElementById('act-cat').value,
                 badge_label: document.getElementById('act-badge').value.trim(),
                 date_label: document.getElementById('act-date').value.trim(),
                 title: document.getElementById('act-title').value.trim(),
                 summary: document.getElementById('act-summary').value.trim(),
-                image_url: document.getElementById('act-img').value.trim(),
+                image_url: imageUrl,
                 instagram_url: document.getElementById('act-ig').value.trim()
             };
             const { error } = await sbClient.from('activities').insert(payload);

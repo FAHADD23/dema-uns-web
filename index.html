@@ -928,7 +928,8 @@
 
                 const carousel = document.getElementById('newsCarousel');
                 if (carousel && Array.isArray(activities) && activities.length > 0) {
-                    activities.slice().reverse().forEach(act => {
+                    carousel.innerHTML = '';
+                    activities.forEach(act => {
                         const article = document.createElement('article');
                         article.className = 'snap-start shrink-0 w-[85%] sm:w-[360px] lg:w-[calc((100%-3rem)/3)] bg-white rounded-2xl border border-stone-200 overflow-hidden flex flex-col shadow-sm hover:shadow-md transition-shadow';
 
@@ -971,7 +972,7 @@
 
                         body.append(top, link);
                         article.append(media, body);
-                        carousel.prepend(article);
+                        carousel.appendChild(article);
                     });
                 }
             } catch {}
