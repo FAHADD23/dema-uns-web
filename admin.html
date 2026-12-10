@@ -85,6 +85,9 @@
             <button type="button" data-tab="aktivitas" class="tab-btn px-4 py-2 rounded-xl text-xs font-bold bg-white text-stone-600 border border-stone-200 hover:text-primary transition-colors cursor-pointer">
                 Dokumentasi Aktivitas
             </button>
+            <button type="button" data-tab="admins" id="tab-btn-admins" class="tab-btn hidden px-4 py-2 rounded-xl text-xs font-bold bg-white text-stone-600 border border-stone-200 hover:text-primary transition-colors cursor-pointer">
+                Kelola Admin &amp; Role
+            </button>
         </div>
 
         <!-- TAB 1: SAKTi -->
@@ -227,6 +230,52 @@
                 <div id="activity-list" class="space-y-3"></div>
             </div>
         </section>
+        <!-- TAB 4: KELOLA ADMIN (SUPER ADMIN ONLY) -->
+        <section id="panel-admins" class="hidden grid-cols-1 lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-5 bg-white rounded-2xl border border-stone-200 shadow-sm p-6 h-fit">
+                <h2 class="text-base font-bold text-dark mb-1">Undang Admin Baru</h2>
+                <p class="text-xs text-stone-500 mb-4">Daftarkan email pengurus baru. Pengurus tinggal membuka <code class="font-mono bg-stone-100 px-1 rounded">/login.html</code> → tab <strong>Aktivasi Akun Baru</strong> untuk membuat password sendiri.</p>
+                <form id="invite-admin-form" class="space-y-4">
+                    <div>
+                        <label for="inv-email" class="block text-xs font-bold uppercase tracking-wider mb-1.5">Email</label>
+                        <input type="email" id="inv-email" placeholder="pengurus@student.uns.ac.id" required class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 bg-light text-sm focus:outline-none focus:border-primary">
+                    </div>
+                    <div>
+                        <label for="inv-nama" class="block text-xs font-bold uppercase tracking-wider mb-1.5">Nama Lengkap</label>
+                        <input type="text" id="inv-nama" placeholder="Nama pengurus" required class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 bg-light text-sm focus:outline-none focus:border-primary">
+                    </div>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label for="inv-jabatan" class="block text-xs font-bold uppercase tracking-wider mb-1.5">Jabatan</label>
+                            <input type="text" id="inv-jabatan" placeholder="Komisi II / Adkes" required class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 bg-light text-sm focus:outline-none focus:border-primary">
+                        </div>
+                        <div>
+                            <label for="inv-role" class="block text-xs font-bold uppercase tracking-wider mb-1.5">Role</label>
+                            <select id="inv-role" required class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 bg-light text-sm font-medium focus:outline-none focus:border-primary">
+                                <option value="admin">Admin Umum</option>
+                                <option value="admin_sakti">Admin SAKTi</option>
+                                <option value="admin_konten">Admin Konten</option>
+                                <option value="super_admin">Super Admin</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button type="submit" class="w-full bg-primary hover:bg-dark text-white font-bold py-3 rounded-xl text-sm transition-colors cursor-pointer">
+                        Daftarkan Admin Baru
+                    </button>
+                </form>
+            </div>
+
+            <div class="lg:col-span-7 space-y-6">
+                <div class="bg-white rounded-2xl border border-stone-200 shadow-sm p-6">
+                    <h2 class="text-base font-bold text-dark mb-4">Menunggu Aktivasi Akun</h2>
+                    <div id="invites-list" class="space-y-3"></div>
+                </div>
+                <div class="bg-white rounded-2xl border border-stone-200 shadow-sm p-6">
+                    <h2 class="text-base font-bold text-dark mb-4">Daftar Admin Aktif</h2>
+                    <div id="admins-list" class="space-y-3"></div>
+                </div>
+            </div>
+        </section>
     </main>
 
     <!-- Modal Kelola Laporan SAKTi -->
@@ -267,7 +316,23 @@
 
     <script>
         let sbClient = null;
+        let currentUserId = null;
+        let currentUserRole = 'admin';
         let saktiCache = [];
+
+        const ROLE_LABELS = {
+            super_admin: 'Super Admin',
+            admin: 'Admin Umum',
+            admin_sakti: 'Admin SAKTi',
+            admin_konten: 'Admin Konten'
+        };
+
+        const ROLE_TABS = {
+            super_admin: ['sakti', 'agenda', 'aktivitas', 'admins'],
+            admin: ['sakti', 'agenda', 'aktivitas'],
+            admin_sakti: ['sakti'],
+            admin_konten: ['agenda', 'aktivitas']
+        };
 
         function showToast(msg, isError = false) {
             const box = document.getElementById('toast-box');
@@ -281,7 +346,15 @@
         }
 
         function switchTab(tabName) {
+            const allowedTabs = ROLE_TABS[currentUserRole] || ['sakti'];
+            if (!allowedTabs.includes(tabName)) tabName = allowedTabs[0];
+
             document.querySelectorAll('.tab-btn').forEach(btn => {
+                const isAllowed = allowedTabs.includes(btn.dataset.tab);
+                if (!isAllowed) {
+                    btn.classList.add('hidden');
+                    return;
+                }
                 const active = btn.dataset.tab === tabName;
                 btn.className = active
                     ? 'tab-btn px-4 py-2 rounded-xl text-xs font-bold bg-primary text-white transition-colors cursor-pointer'
@@ -291,7 +364,8 @@
             const panels = {
                 sakti: { el: document.getElementById('panel-sakti'), showClass: 'space-y-6' },
                 agenda: { el: document.getElementById('panel-agenda'), showClass: 'grid grid-cols-1 lg:grid-cols-12 gap-6' },
-                aktivitas: { el: document.getElementById('panel-aktivitas'), showClass: 'grid grid-cols-1 lg:grid-cols-12 gap-6' }
+                aktivitas: { el: document.getElementById('panel-aktivitas'), showClass: 'grid grid-cols-1 lg:grid-cols-12 gap-6' },
+                admins: { el: document.getElementById('panel-admins'), showClass: 'grid grid-cols-1 lg:grid-cols-12 gap-6' }
             };
 
             Object.entries(panels).forEach(([key, cfg]) => {
@@ -318,7 +392,7 @@
 
             const { data: adminRow, error } = await sbClient
                 .from('admin_users')
-                .select('nama, jabatan, email')
+                .select('user_id, nama, jabatan, email, role')
                 .eq('user_id', data.session.user.id)
                 .maybeSingle();
 
@@ -328,11 +402,23 @@
                 return;
             }
 
-            document.getElementById('admin-identity').textContent = `${adminRow.nama} — ${adminRow.jabatan}`;
+            currentUserId = adminRow.user_id;
+            currentUserRole = adminRow.role || 'admin';
+            const roleLabel = ROLE_LABELS[currentUserRole] || currentUserRole;
+
+            document.getElementById('admin-identity').textContent = `${adminRow.nama} — ${adminRow.jabatan} (${roleLabel})`;
             document.getElementById('auth-loading').classList.add('hidden');
             document.getElementById('dashboard-main').classList.remove('hidden');
 
-            await Promise.all([loadSakti(), loadAgendas(), loadActivities()]);
+            const allowedTabs = ROLE_TABS[currentUserRole] || ['sakti'];
+            switchTab(allowedTabs[0]);
+
+            const tasks = [];
+            if (allowedTabs.includes('sakti')) tasks.push(loadSakti());
+            if (allowedTabs.includes('agenda')) tasks.push(loadAgendas());
+            if (allowedTabs.includes('aktivitas')) tasks.push(loadActivities());
+            if (allowedTabs.includes('admins')) tasks.push(loadAdminManagement());
+            await Promise.all(tasks);
         }
 
         document.getElementById('btn-logout').addEventListener('click', async () => {
@@ -601,6 +687,144 @@
             e.target.reset();
             showToast('Aktivitas berhasil ditambahkan.');
             loadActivities();
+        });
+
+        // === KELOLA ADMIN (SUPER ADMIN) ===
+        async function loadAdminManagement() {
+            await Promise.all([loadInvites(), loadActiveAdmins()]);
+        }
+
+        async function loadInvites() {
+            const { data, error } = await sbClient
+                .from('admin_invites')
+                .select('*')
+                .order('created_at', { ascending: false });
+
+            if (error) return;
+            const list = document.getElementById('invites-list');
+            list.innerHTML = '';
+
+            if (!data || data.length === 0) {
+                const p = document.createElement('p');
+                p.className = 'text-xs text-stone-500';
+                p.textContent = 'Tidak ada undangan yang menunggu aktivasi.';
+                list.appendChild(p);
+                return;
+            }
+
+            data.forEach(inv => {
+                const card = document.createElement('div');
+                card.className = 'p-4 rounded-xl bg-light border border-stone-200 flex items-center justify-between gap-4';
+
+                const info = document.createElement('div');
+                const title = document.createElement('h4');
+                title.className = 'text-sm font-bold text-dark';
+                title.textContent = `${inv.nama} (${inv.email})`;
+                const meta = document.createElement('p');
+                meta.className = 'text-xs text-stone-600 mt-0.5';
+                meta.textContent = `${inv.jabatan} • Role: ${ROLE_LABELS[inv.role] || inv.role}`;
+                info.append(title, meta);
+
+                const del = document.createElement('button');
+                del.type = 'button';
+                del.className = 'text-xs font-bold text-rose-600 hover:text-rose-800 shrink-0 cursor-pointer';
+                del.textContent = 'Batalkan';
+                del.addEventListener('click', async () => {
+                    const { error: delErr } = await sbClient.from('admin_invites').delete().eq('email', inv.email);
+                    if (delErr) return showToast('Gagal membatalkan undangan.', true);
+                    showToast('Undangan dibatalkan.');
+                    loadInvites();
+                });
+
+                card.append(info, del);
+                list.appendChild(card);
+            });
+        }
+
+        async function loadActiveAdmins() {
+            const { data, error } = await sbClient
+                .from('admin_users')
+                .select('*')
+                .order('created_at', { ascending: true });
+
+            if (error) return;
+            const list = document.getElementById('admins-list');
+            list.innerHTML = '';
+
+            (data || []).forEach(adm => {
+                const isSelf = adm.user_id === currentUserId;
+                const card = document.createElement('div');
+                card.className = 'p-4 rounded-xl bg-light border border-stone-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3';
+
+                const info = document.createElement('div');
+                const title = document.createElement('h4');
+                title.className = 'text-sm font-bold text-dark';
+                title.textContent = adm.nama + (isSelf ? ' (Anda)' : '');
+                const meta = document.createElement('p');
+                meta.className = 'text-xs text-stone-600 mt-0.5';
+                meta.textContent = `${adm.email} • ${adm.jabatan}`;
+                info.append(title, meta);
+
+                const actions = document.createElement('div');
+                actions.className = 'flex items-center gap-2 shrink-0';
+
+                const sel = document.createElement('select');
+                sel.className = 'px-2.5 py-1.5 rounded-lg border border-stone-200 bg-white text-xs font-semibold';
+                Object.entries(ROLE_LABELS).forEach(([val, label]) => {
+                    const opt = document.createElement('option');
+                    opt.value = val;
+                    opt.textContent = label;
+                    if (adm.role === val) opt.selected = true;
+                    sel.appendChild(opt);
+                });
+                sel.disabled = isSelf;
+                sel.addEventListener('change', async () => {
+                    const { error: updErr } = await sbClient
+                        .from('admin_users')
+                        .update({ role: sel.value })
+                        .eq('user_id', adm.user_id);
+                    if (updErr) {
+                        showToast('Gagal mengubah role admin.', true);
+                        loadActiveAdmins();
+                        return;
+                    }
+                    showToast(`Role ${adm.nama} diperbarui ke ${ROLE_LABELS[sel.value]}.`);
+                });
+                actions.appendChild(sel);
+
+                if (!isSelf) {
+                    const del = document.createElement('button');
+                    del.type = 'button';
+                    del.className = 'text-xs font-bold text-rose-600 hover:text-rose-800 px-2 cursor-pointer';
+                    del.textContent = 'Hapus';
+                    del.addEventListener('click', async () => {
+                        const { error: delErr } = await sbClient.from('admin_users').delete().eq('user_id', adm.user_id);
+                        if (delErr) return showToast('Gagal menghapus akses admin.', true);
+                        showToast(`Akses admin ${adm.nama} dihapus.`);
+                        loadActiveAdmins();
+                    });
+                    actions.appendChild(del);
+                }
+
+                card.append(info, actions);
+                list.appendChild(card);
+            });
+        }
+
+        document.getElementById('invite-admin-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const payload = {
+                email: document.getElementById('inv-email').value.trim().toLowerCase(),
+                nama: document.getElementById('inv-nama').value.trim(),
+                jabatan: document.getElementById('inv-jabatan').value.trim(),
+                role: document.getElementById('inv-role').value,
+                invited_by: currentUserId
+            };
+            const { error } = await sbClient.from('admin_invites').upsert(payload, { onConflict: 'email' });
+            if (error) return showToast('Gagal menyimpan undangan admin.', true);
+            e.target.reset();
+            showToast('Admin baru berhasil didaftarkan! Minta ybs membuka /login.html → Aktivasi Akun Baru.');
+            loadInvites();
         });
 
         document.addEventListener('DOMContentLoaded', initDashboard);

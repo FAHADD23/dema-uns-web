@@ -1,6 +1,6 @@
 -- ============================================================================
 -- Skema Database & Row Level Security (RLS) Supabase untuk Web DEMA UNS 2026
--- Jalankan seluruh script ini di SQL Editor pada dashboard proyek Supabase Anda.
+-- Aman dijalankan ulang (idempotent) di SQL Editor Supabase.
 -- ============================================================================
 
 -- 1. Tabel Daftar Admin Resmi (mengacu pada auth.users)
@@ -9,12 +9,23 @@ create table if not exists public.admin_users (
     email text not null unique,
     nama text not null,
     jabatan text default 'Admin DEMA UNS',
+    role text not null default 'admin',
     created_at timestamptz not null default now()
 );
 
+-- Pastikan kolom role tersedia jika tabel sudah dibuat sebelumnya
+alter table public.admin_users
+    add column if not exists role text not null default 'admin';
+
+alter table public.admin_users
+    drop constraint if exists admin_users_role_check;
+alter table public.admin_users
+    add constraint admin_users_role_check
+    check (role in ('super_admin', 'admin', 'admin_sakti', 'admin_konten'));
+
 alter table public.admin_users enable row level security;
 
--- Helper function: cek apakah user yang sedang login adalah admin terdaftar
+-- Helper functions
 create or replace function public.is_admin()
 returns boolean
 language sql
@@ -26,13 +37,108 @@ as $$
     );
 $$;
 
--- Admin dapat melihat daftar admin; user biasa tidak bisa melihat
+create or replace function public.is_super_admin()
+returns boolean
+language sql
+security definer
+stable
+as $$
+    select exists (
+        select 1 from public.admin_users
+        where user_id = auth.uid() and role = 'super_admin'
+    );
+$$;
+
+drop policy if exists "Admin dapat membaca data admin" on public.admin_users;
 create policy "Admin dapat membaca data admin"
     on public.admin_users for select
     to authenticated
     using (auth.uid() = user_id or public.is_admin());
 
--- 2. Tabel Laporan SAKTi
+drop policy if exists "Super admin dapat mengubah role admin" on public.admin_users;
+create policy "Super admin dapat mengubah role admin"
+    on public.admin_users for update
+    to authenticated
+    using (public.is_super_admin())
+    with check (public.is_super_admin());
+
+drop policy if exists "Super admin dapat menghapus admin" on public.admin_users;
+create policy "Super admin dapat menghapus admin"
+    on public.admin_users for delete
+    to authenticated
+    using (public.is_super_admin() and user_id <> auth.uid());
+
+-- 2. Tabel Undangan / Whitelist Admin Baru (dikelola Super Admin dari admin.html)
+create table if not exists public.admin_invites (
+    email text primary key,
+    nama text not null,
+    jabatan text not null default 'Pengurus DEMA UNS',
+    role text not null default 'admin' check (role in ('super_admin', 'admin', 'admin_sakti', 'admin_konten')),
+    invited_by uuid references auth.users(id) on delete set null,
+    created_at timestamptz not null default now()
+);
+
+alter table public.admin_invites enable row level security;
+
+drop policy if exists "Super admin dapat mengelola undangan admin" on public.admin_invites;
+create policy "Super admin dapat mengelola undangan admin"
+    on public.admin_invites for all
+    to authenticated
+    using (public.is_super_admin())
+    with check (public.is_super_admin());
+
+-- RPC untuk mengecek apakah email sudah diundang (tanpa membuka daftar undangan ke publik)
+create or replace function public.check_email_invited(check_email text)
+returns boolean
+language sql
+security definer
+stable
+as $$
+    select exists (
+        select 1 from public.admin_invites
+        where lower(email) = lower(trim(check_email))
+    );
+$$;
+
+grant execute on function public.check_email_invited(text) to anon, authenticated;
+
+-- Trigger otomatis: saat user mendaftar dengan email yang ada di admin_invites,
+-- langsung masukkan ke admin_users dengan role yang sudah ditentukan Super Admin.
+create or replace function public.handle_invited_admin_signup()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+    inv record;
+begin
+    select * into inv
+    from public.admin_invites
+    where lower(email) = lower(new.email)
+    limit 1;
+
+    if found then
+        insert into public.admin_users (user_id, email, nama, jabatan, role)
+        values (new.id, lower(new.email), inv.nama, inv.jabatan, inv.role)
+        on conflict (user_id) do update
+            set role = excluded.role,
+                nama = excluded.nama,
+                jabatan = excluded.jabatan;
+
+        delete from public.admin_invites where lower(email) = lower(new.email);
+    end if;
+
+    return new;
+end;
+$$;
+
+drop trigger if exists on_auth_user_created_admin on auth.users;
+create trigger on_auth_user_created_admin
+    after insert on auth.users
+    for each row execute function public.handle_invited_admin_signup();
+
+-- 3. Tabel Laporan SAKTi
 create table if not exists public.sakti_reports (
     id bigint generated by default as identity primary key,
     token text not null unique,
@@ -52,7 +158,6 @@ create table if not exists public.sakti_reports (
 
 alter table public.sakti_reports enable row level security;
 
--- View publik agar kolom pribadi pelapor (nama, nim, kontak) tidak terekspos ke publik
 create or replace view public.sakti_public_reports as
 select id, token, tanggal, jenis, judul, detail, status, penjelasan
 from public.sakti_reports
@@ -60,30 +165,32 @@ order by tanggal desc;
 
 grant select on public.sakti_public_reports to anon, authenticated;
 
--- Publik boleh mengirim laporan baru
+drop policy if exists "Publik dapat mengirim laporan SAKTi" on public.sakti_reports;
 create policy "Publik dapat mengirim laporan SAKTi"
     on public.sakti_reports for insert
     to anon, authenticated
     with check (true);
 
--- Hanya admin yang boleh melihat seluruh kolom (termasuk data pelapor) & mengubah status/tanggapan
+drop policy if exists "Admin dapat membaca semua laporan SAKTi" on public.sakti_reports;
 create policy "Admin dapat membaca semua laporan SAKTi"
     on public.sakti_reports for select
     to authenticated
     using (public.is_admin());
 
+drop policy if exists "Admin dapat memperbarui laporan SAKTi" on public.sakti_reports;
 create policy "Admin dapat memperbarui laporan SAKTi"
     on public.sakti_reports for update
     to authenticated
     using (public.is_admin())
     with check (public.is_admin());
 
+drop policy if exists "Admin dapat menghapus laporan SAKTi" on public.sakti_reports;
 create policy "Admin dapat menghapus laporan SAKTi"
     on public.sakti_reports for delete
     to authenticated
     using (public.is_admin());
 
--- 3. Tabel Agenda Kalender Kegiatan
+-- 4. Tabel Agenda Kalender Kegiatan
 create table if not exists public.agendas (
     id bigint generated by default as identity primary key,
     event_date date not null,
@@ -96,18 +203,20 @@ create table if not exists public.agendas (
 
 alter table public.agendas enable row level security;
 
+drop policy if exists "Publik dapat melihat agenda" on public.agendas;
 create policy "Publik dapat melihat agenda"
     on public.agendas for select
     to anon, authenticated
     using (true);
 
+drop policy if exists "Admin dapat mengelola agenda" on public.agendas;
 create policy "Admin dapat mengelola agenda"
     on public.agendas for all
     to authenticated
     using (public.is_admin())
     with check (public.is_admin());
 
--- 4. Tabel Dokumentasi Aktivitas
+-- 5. Tabel Dokumentasi Aktivitas
 create table if not exists public.activities (
     id bigint generated by default as identity primary key,
     category text not null check (category in ('legislasi', 'aspirasi', 'pengawasan', 'po', 'umum')),
@@ -122,11 +231,13 @@ create table if not exists public.activities (
 
 alter table public.activities enable row level security;
 
+drop policy if exists "Publik dapat melihat aktivitas" on public.activities;
 create policy "Publik dapat melihat aktivitas"
     on public.activities for select
     to anon, authenticated
     using (true);
 
+drop policy if exists "Admin dapat mengelola aktivitas" on public.activities;
 create policy "Admin dapat mengelola aktivitas"
     on public.activities for all
     to authenticated
@@ -134,9 +245,8 @@ create policy "Admin dapat mengelola aktivitas"
     with check (public.is_admin());
 
 -- ============================================================================
--- LANGKAH SETELAH MENJALANKAN SQL INI:
--- 1. Buat akun admin di Authentication -> Users -> Add User (email & password).
--- 2. Salin User UID akun tersebut, lalu daftarkan sebagai admin:
---    insert into public.admin_users (user_id, email, nama, jabatan)
---    values ('PASTE-UUID-USER-DI-SINI', 'admin@dema.uns.ac.id', 'Admin DEMA', 'Komisi II / Adkes');
+-- JADIKAN AKUN ANDA SEBAGAI SUPER ADMIN (jalankan sekali dengan UID Anda):
+-- insert into public.admin_users (user_id, email, nama, jabatan, role)
+-- values ('PASTE-UID-ANDA', 'email@anda.com', 'Nama Anda', 'Super Admin DEMA', 'super_admin')
+-- on conflict (user_id) do update set role = 'super_admin';
 -- ============================================================================

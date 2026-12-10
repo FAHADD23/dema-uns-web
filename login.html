@@ -60,11 +60,22 @@
                     </div>
                     <div>
                         <span class="text-accent text-[11px] font-bold uppercase tracking-wider block">DEMA UNS 2026</span>
-                        <h1 class="text-xl font-extrabold tracking-tight mt-0.5">Masuk Dashboard Admin</h1>
+                        <h1 class="text-xl font-extrabold tracking-tight mt-0.5">Portal Admin</h1>
                     </div>
                 </div>
             </div>
 
+            <!-- Mode Switch -->
+            <div class="grid grid-cols-2 border-b border-stone-200 bg-stone-50 text-xs font-bold">
+                <button type="button" id="mode-login" class="py-3 text-primary border-b-2 border-primary bg-white cursor-pointer">
+                    Masuk
+                </button>
+                <button type="button" id="mode-activate" class="py-3 text-stone-500 hover:text-dark cursor-pointer">
+                    Aktivasi Akun Baru
+                </button>
+            </div>
+
+            <!-- Form Login -->
             <form id="login-form" class="p-6 sm:p-8 space-y-5" novalidate>
                 <div id="config-warning" class="hidden p-4 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-800 leading-relaxed">
                     <strong>Konfigurasi Supabase belum diisi.</strong> Buka <code class="font-mono bg-amber-100 px-1 rounded">assets/supabase-config.js</code> lalu isi <code class="font-mono bg-amber-100 px-1 rounded">url</code> dan <code class="font-mono bg-amber-100 px-1 rounded">anonKey</code> proyek Supabase Anda.
@@ -98,6 +109,38 @@
                     <span>Masuk ke Dashboard</span>
                 </button>
             </form>
+
+            <!-- Form Aktivasi Akun Undangan -->
+            <form id="activate-form" class="hidden p-6 sm:p-8 space-y-5" novalidate>
+                <p class="text-xs text-stone-600 leading-relaxed bg-stone-50 p-3.5 rounded-xl border border-stone-200">
+                    Khusus pengurus yang emailnya sudah didaftarkan oleh <strong>Super Admin</strong>. Masukkan email tersebut dan buat kata sandi Anda sendiri.
+                </p>
+
+                <div id="activate-msg" class="hidden p-4 rounded-xl border text-xs font-semibold"></div>
+
+                <div>
+                    <label for="act-email" class="block text-xs font-bold text-dark uppercase tracking-wider mb-2">Email Terdaftar</label>
+                    <input type="email" id="act-email" autocomplete="email" placeholder="nama@student.uns.ac.id" required
+                        class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 focus:outline-none focus:border-primary bg-light text-sm">
+                </div>
+
+                <div>
+                    <label for="act-password" class="block text-xs font-bold text-dark uppercase tracking-wider mb-2">Buat Kata Sandi</label>
+                    <input type="password" id="act-password" autocomplete="new-password" placeholder="Minimal 8 karakter" required
+                        class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 focus:outline-none focus:border-primary bg-light text-sm">
+                </div>
+
+                <div>
+                    <label for="act-password-confirm" class="block text-xs font-bold text-dark uppercase tracking-wider mb-2">Ulangi Kata Sandi</label>
+                    <input type="password" id="act-password-confirm" autocomplete="new-password" placeholder="Ulangi kata sandi" required
+                        class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 focus:outline-none focus:border-primary bg-light text-sm">
+                </div>
+
+                <button type="submit" id="btn-activate"
+                    class="w-full bg-primary text-white font-bold py-3.5 rounded-xl hover:bg-dark transition-colors text-sm flex justify-center items-center gap-2 cursor-pointer">
+                    <span>Aktifkan Akun Admin</span>
+                </button>
+            </form>
         </div>
 
         <p class="text-center text-xs text-stone-400 mt-5">
@@ -110,6 +153,27 @@
         const configWarning = document.getElementById('config-warning');
         const btnLogin = document.getElementById('btn-login');
         const pwInput = document.getElementById('password');
+        const loginForm = document.getElementById('login-form');
+        const activateForm = document.getElementById('activate-form');
+        const modeLoginBtn = document.getElementById('mode-login');
+        const modeActivateBtn = document.getElementById('mode-activate');
+        const activateMsg = document.getElementById('activate-msg');
+        const btnActivate = document.getElementById('btn-activate');
+
+        function setMode(mode) {
+            const isLogin = mode === 'login';
+            loginForm.classList.toggle('hidden', !isLogin);
+            activateForm.classList.toggle('hidden', isLogin);
+            modeLoginBtn.className = isLogin
+                ? 'py-3 text-primary border-b-2 border-primary bg-white cursor-pointer'
+                : 'py-3 text-stone-500 hover:text-dark cursor-pointer';
+            modeActivateBtn.className = !isLogin
+                ? 'py-3 text-primary border-b-2 border-primary bg-white cursor-pointer'
+                : 'py-3 text-stone-500 hover:text-dark cursor-pointer';
+        }
+
+        modeLoginBtn.addEventListener('click', () => setMode('login'));
+        modeActivateBtn.addEventListener('click', () => setMode('activate'));
 
         function showError(msg) {
             errorBox.textContent = msg;
@@ -119,6 +183,13 @@
         function hideError() {
             errorBox.classList.add('hidden');
             errorBox.textContent = '';
+        }
+
+        function showActivateMsg(msg, isError = true) {
+            activateMsg.textContent = msg;
+            activateMsg.className = isError
+                ? 'p-4 rounded-xl border text-xs font-semibold bg-rose-50 border-rose-200 text-rose-700'
+                : 'p-4 rounded-xl border text-xs font-semibold bg-emerald-50 border-emerald-200 text-emerald-700';
         }
 
         document.getElementById('toggle-pw').addEventListener('click', () => {
@@ -144,7 +215,7 @@
             }
         }
 
-        document.getElementById('login-form').addEventListener('submit', async (e) => {
+        loginForm.addEventListener('submit', async (e) => {
             e.preventDefault();
             hideError();
 
@@ -191,6 +262,67 @@
             } finally {
                 btnLogin.disabled = false;
                 btnLogin.textContent = 'Masuk ke Dashboard';
+            }
+        });
+
+        activateForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            activateMsg.classList.add('hidden');
+
+            const client = window.getSupabaseClient();
+            if (!client) {
+                showActivateMsg('Koneksi Supabase belum dikonfigurasi.');
+                return;
+            }
+
+            const email = document.getElementById('act-email').value.trim().toLowerCase();
+            const password = document.getElementById('act-password').value;
+            const confirmPw = document.getElementById('act-password-confirm').value;
+
+            if (!email) {
+                showActivateMsg('Email wajib diisi.');
+                return;
+            }
+            if (password.length < 8) {
+                showActivateMsg('Kata sandi minimal 8 karakter.');
+                return;
+            }
+            if (password !== confirmPw) {
+                showActivateMsg('Konfirmasi kata sandi tidak cocok.');
+                return;
+            }
+
+            btnActivate.disabled = true;
+            btnActivate.textContent = 'Memeriksa undangan...';
+
+            try {
+                const { data: isInvited, error: rpcErr } = await client.rpc('check_email_invited', {
+                    check_email: email
+                });
+
+                if (rpcErr || !isInvited) {
+                    showActivateMsg('Email ini belum didaftarkan oleh Super Admin. Hubungi Super Admin terlebih dahulu.');
+                    return;
+                }
+
+                const { data, error } = await client.auth.signUp({ email, password });
+                if (error) {
+                    showActivateMsg(error.message || 'Gagal mengaktifkan akun.');
+                    return;
+                }
+
+                if (data.session) {
+                    window.location.href = 'admin.html';
+                    return;
+                }
+
+                showActivateMsg('Akun berhasil dibuat! Silakan cek kotak masuk email Anda untuk konfirmasi, lalu masuk melalui tab Masuk.', false);
+                activateForm.reset();
+            } catch {
+                showActivateMsg('Terjadi gangguan koneksi. Silakan coba kembali.');
+            } finally {
+                btnActivate.disabled = false;
+                btnActivate.textContent = 'Aktifkan Akun Admin';
             }
         });
 
