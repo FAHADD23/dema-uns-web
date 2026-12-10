@@ -123,7 +123,7 @@
     <main id="dashboard-main" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
 
         <!-- Toast Status -->
-        <div id="toast-box" class="hidden p-4 rounded-xl border text-xs font-semibold"></div>
+        <div id="toast-box" class="hidden fixed top-20 right-5 z-[70] max-w-sm p-4 rounded-xl border text-xs font-semibold shadow-lg"></div>
 
         <!-- Tabs -->
         <div class="flex flex-wrap gap-2 border-b border-stone-200 pb-3">
@@ -415,6 +415,7 @@
             </div>
             <form id="edit-sakti-form" class="p-6 space-y-4 overflow-y-auto">
                 <input type="hidden" id="edit-id">
+                <div id="edit-sakti-error" class="hidden p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-700 font-semibold"></div>
                 <div class="bg-light p-4 rounded-xl border border-stone-200 text-xs space-y-2">
                     <p><strong class="text-dark">Pelapor:</strong> <span id="edit-reporter"></span></p>
                     <p id="edit-wa-wrap" class="hidden"><strong class="text-dark">WhatsApp:</strong> <a id="edit-wa-link" href="#" target="_blank" rel="noopener noreferrer" class="text-primary font-bold underline"></a></p>
@@ -441,7 +442,7 @@
                 </div>
                 <div class="flex justify-end gap-2.5 pt-2">
                     <button type="button" id="cancel-edit-modal" class="px-5 py-2.5 rounded-xl border border-stone-200 text-xs font-bold hover:bg-stone-100 cursor-pointer">Batal</button>
-                    <button type="submit" class="px-5 py-2.5 rounded-xl bg-primary text-white text-xs font-bold hover:bg-dark cursor-pointer">Simpan Perubahan</button>
+                    <button type="submit" id="edit-submit-btn" class="px-5 py-2.5 rounded-xl bg-primary text-white text-xs font-bold hover:bg-dark cursor-pointer">Simpan Perubahan</button>
                 </div>
             </form>
         </div>
@@ -529,8 +530,8 @@
             const box = document.getElementById('toast-box');
             box.textContent = msg;
             box.className = isError
-                ? 'p-4 rounded-xl border text-xs font-semibold bg-rose-50 border-rose-200 text-rose-700'
-                : 'p-4 rounded-xl border text-xs font-semibold bg-emerald-50 border-emerald-200 text-emerald-700';
+                ? 'fixed top-20 right-5 z-[70] max-w-sm p-4 rounded-xl border text-xs font-semibold shadow-lg bg-rose-50 border-rose-200 text-rose-700'
+                : 'fixed top-20 right-5 z-[70] max-w-sm p-4 rounded-xl border text-xs font-semibold shadow-lg bg-emerald-50 border-emerald-200 text-emerald-700';
             setTimeout(() => {
                 box.classList.add('hidden');
             }, 4000);
@@ -723,6 +724,8 @@
         }
 
         function openEditSakti(item) {
+            const errBox = document.getElementById('edit-sakti-error');
+            if (errBox) errBox.classList.add('hidden');
             document.getElementById('edit-id').value = item.id;
             document.getElementById('edit-token').textContent = item.token;
             document.getElementById('edit-reporter').textContent = `${item.nama || '-'} | NIM: ${item.nim || '-'} | ${item.fakultas || '-'}`;
@@ -976,22 +979,45 @@
 
         document.getElementById('edit-sakti-form').addEventListener('submit', async (e) => {
             e.preventDefault();
+            const errBox = document.getElementById('edit-sakti-error');
+            const submitBtn = document.getElementById('edit-submit-btn');
+            errBox.classList.add('hidden');
+
             const id = document.getElementById('edit-id').value;
             const status = document.getElementById('edit-status').value;
             const penjelasan = document.getElementById('edit-penjelasan').value.trim();
 
-            const { error } = await sbClient
-                .from('sakti_reports')
-                .update({ status, penjelasan, updated_at: new Date().toISOString() })
-                .eq('id', id);
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Menyimpan...';
 
-            if (error) {
-                showToast('Gagal menyimpan perubahan laporan.', true);
-                return;
+            try {
+                const { data: updatedRows, error } = await sbClient
+                    .from('sakti_reports')
+                    .update({ status, penjelasan, updated_at: new Date().toISOString() })
+                    .eq('id', id)
+                    .select('id, status');
+
+                if (error) {
+                    errBox.textContent = `Gagal menyimpan: ${error.message}`;
+                    errBox.classList.remove('hidden');
+                    return;
+                }
+                if (!updatedRows || updatedRows.length === 0) {
+                    errBox.textContent = 'Perubahan ditolak oleh database (RLS) atau laporan tidak ditemukan. Pastikan SQL schema terbaru sudah dijalankan dan role akun Anda sesuai.';
+                    errBox.classList.remove('hidden');
+                    return;
+                }
+
+                closeEditModal();
+                showToast('Status dan tanggapan laporan berhasil diperbarui.');
+                await loadSakti();
+            } catch {
+                errBox.textContent = 'Terjadi gangguan jaringan saat menyimpan perubahan.';
+                errBox.classList.remove('hidden');
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Simpan Perubahan';
             }
-            closeEditModal();
-            showToast('Status dan tanggapan laporan berhasil diperbarui.');
-            await loadSakti();
         });
 
         // === AGENDA ===
