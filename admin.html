@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests;">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <title>Dashboard Admin — DEMA UNS 2026</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                fontFamily: {
+                    sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    serif: ['Playfair Display', 'serif']
+                },
+                extend: {
+                    colors: {
+                        primary: '#7F011F',
+                        accent: '#F5EBD0',
+                        dark: '#22030A',
+                        light: '#FAF8F5'
+                    }
+                }
+            }
+        };
+        if (window.top !== window.self) {
+            window.top.location = window.self.location;
+        }
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="assets/supabase-config.js"></script>
+</head>
+
+<body class="bg-light text-dark font-sans antialiased min-h-screen flex flex-col selection:bg-primary selection:text-accent">
+
+    <!-- Loading / Auth Guard Overlay -->
+    <div id="auth-loading" class="fixed inset-0 z-50 bg-light flex flex-col items-center justify-center p-6 text-center">
+        <div class="w-10 h-10 border-4 border-primary/20 border-t-primary rounded-full animate-spin mb-4"></div>
+        <p class="text-sm font-semibold text-dark">Memverifikasi sesi admin...</p>
+    </div>
+
+    <!-- Topbar -->
+    <header class="bg-primary text-white border-b border-white/10 sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <img src="assets/logo-dema.png" alt="Logo DEMA UNS" class="w-9 h-9 object-contain">
+                <div>
+                    <span class="block font-bold text-sm tracking-wide">Dashboard Admin DEMA UNS</span>
+                    <span id="admin-identity" class="block text-accent/80 text-[11px]">Memuat akun...</span>
+                </div>
+            </div>
+            <div class="flex items-center gap-2.5">
+                <a href="index.html" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-semibold transition-colors">
+                    Lihat Website
+                </a>
+                <button type="button" id="btn-logout" class="px-3.5 py-2 rounded-xl bg-accent text-primary hover:bg-white text-xs font-bold transition-colors cursor-pointer">
+                    Keluar
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main id="dashboard-main" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+
+        <!-- Toast Status -->
+        <div id="toast-box" class="hidden p-4 rounded-xl border text-xs font-semibold"></div>
+
+        <!-- Tabs -->
+        <div class="flex flex-wrap gap-2 border-b border-stone-200 pb-3">
+            <button type="button" data-tab="sakti" class="tab-btn px-4 py-2 rounded-xl text-xs font-bold bg-primary text-white transition-colors cursor-pointer">
+                Kelola Laporan SAKTi
+            </button>
+            <button type="button" data-tab="agenda" class="tab-btn px-4 py-2 rounded-xl text-xs font-bold bg-white text-stone-600 border border-stone-200 hover:text-primary transition-colors cursor-pointer">
+                Kalender Agenda
+            </button>
+            <button type="button" data-tab="aktivitas" class="tab-btn px-4 py-2 rounded-xl text-xs font-bold bg-white text-stone-600 border border-stone-200 hover:text-primary transition-colors cursor-pointer">
+                Dokumentasi Aktivitas
+            </button>
+        </div>
+
+        <!-- TAB 1: SAKTi -->
+        <section id="panel-sakti" class="space-y-6">
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="bg-white rounded-2xl p-5 border border-stone-200 shadow-sm">
+                    <p class="text-[11px] text-stone-500 font-bold uppercase tracking-wider">Total Laporan</p>
+                    <p id="adm-stat-total" class="text-3xl font-extrabold text-primary mt-1">0</p>
+                </div>
+                <div class="bg-white rounded-2xl p-5 border border-stone-200 shadow-sm">
+                    <p class="text-[11px] text-stone-500 font-bold uppercase tracking-wider">Verifikasi Admin</p>
+                    <p id="adm-stat-verif" class="text-3xl font-extrabold text-blue-600 mt-1">0</p>
+                </div>
+                <div class="bg-white rounded-2xl p-5 border border-stone-200 shadow-sm">
+                    <p class="text-[11px] text-stone-500 font-bold uppercase tracking-wider">Dalam Proses</p>
+                    <p id="adm-stat-proses" class="text-3xl font-extrabold text-amber-600 mt-1">0</p>
+                </div>
+                <div class="bg-white rounded-2xl p-5 border border-stone-200 shadow-sm">
+                    <p class="text-[11px] text-stone-500 font-bold uppercase tracking-wider">Selesai</p>
+                    <p id="adm-stat-selesai" class="text-3xl font-extrabold text-emerald-600 mt-1">0</p>
+                </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-3 justify-between">
+                <input type="text" id="sakti-search" placeholder="Cari token, nama, atau judul laporan..."
+                    class="w-full sm:max-w-sm px-4 py-2.5 bg-white border border-stone-200 rounded-xl text-sm focus:outline-none focus:border-primary">
+                <select id="sakti-filter" class="px-4 py-2.5 bg-white border border-stone-200 rounded-xl text-sm font-medium text-stone-700 focus:outline-none focus:border-primary cursor-pointer">
+                    <option value="all">Semua Status</option>
+                    <option value="Verifikasi Admin">Verifikasi Admin</option>
+                    <option value="Proses">Proses</option>
+                    <option value="Selesai">Selesai</option>
+                </select>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-stone-200 shadow-sm overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse text-sm min-w-[780px]">
+                        <thead>
+                            <tr class="bg-primary text-white text-xs uppercase tracking-wider">
+                                <th class="p-4">Token</th>
+                                <th class="p-4">Pelapor</th>
+                                <th class="p-4">Kategori</th>
+                                <th class="p-4">Pokok Masalah</th>
+                                <th class="p-4">Status</th>
+                                <th class="p-4 text-center">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="sakti-tbody" class="divide-y divide-stone-100"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 2: AGENDA -->
+        <section id="panel-agenda" class="hidden grid-cols-1 lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-5 bg-white rounded-2xl border border-stone-200 shadow-sm p-6">
+                <h2 class="text-base font-bold text-dark mb-4">Tambah Agenda Baru</h2>
+                <form id="agenda-form" class="space-y-4">
+                    <div>
+                        <label for="ag-date" class="block text-xs font-bold uppercase tracking-wider mb-1.5">Tanggal</label>
+                        <input type="date" id="ag-date" required class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 bg-light text-sm focus:outline-none focus:border-primary">
+                    </div>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label for="ag-time" class="block text-xs font-bold uppercase tracking-wider mb-1.5">Waktu</label>
+                            <input type="text" id="ag-time" placeholder="09.00 WIB" required class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 bg-light text-sm focus:outline-none focus:border-primary">
+                        </div>
+                        <div>
+                            <label for="ag-loc" class="block text-xs font-bold uppercase tracking-wider mb-1.5">Lokasi</label>
+                            <input type="text" id="ag-loc" placeholder="Gedung Graha Ormawa" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 bg-light text-sm focus:outline-none focus:border-primary">
+                        </div>
+                    </div>
+                    <div>
+                        <label for="ag-title" class="block text-xs font-bold uppercase tracking-wider mb-1.5">Judul Agenda</label>
+                        <input type="text" id="ag-title" placeholder="Sidang Paripurna III DEMA UNS" required class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 bg-light text-sm focus:outline-none focus:border-primary">
+                    </div>
+                    <div>
+                        <label for="ag-desc" class="block text-xs font-bold uppercase tracking-wider mb-1.5">Deskripsi</label>
+                        <textarea id="ag-desc" rows="3" placeholder="Keterangan singkat agenda..." class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 bg-light text-sm focus:outline-none focus:border-primary"></textarea>
+                    </div>
+                    <button type="submit" class="w-full bg-primary hover:bg-dark text-white font-bold py-3 rounded-xl text-sm transition-colors cursor-pointer">
+                        Simpan Agenda
+                    </button>
+                </form>
+            </div>
+            <div class="lg:col-span-7 bg-white rounded-2xl border border-stone-200 shadow-sm p-6">
+                <h2 class="text-base font-bold text-dark mb-4">Daftar Agenda Tersimpan</h2>
+                <div id="agenda-list" class="space-y-3"></div>
+            </div>
+        </section>
+
+        <!-- TAB 3: AKTIVITAS -->
+        <section id="panel-aktivitas" class="hidden grid-cols-1 lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-5 bg-white rounded-2xl border border-stone-200 shadow-sm p-6">
+                <h2 class="text-base font-bold text-dark mb-4">Tambah Dokumentasi Aktivitas</h2>
+                <form id="activity-form" class="space-y-4">
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label for="act-cat" class="block text-xs font-bold uppercase tracking-wider mb-1.5">Kategori</label>
+                            <select id="act-cat" required class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 bg-light text-sm focus:outline-none focus:border-primary">
+                                <option value="legislasi">Legislasi</option>
+                                <option value="aspirasi">Aspirasi</option>
+                                <option value="pengawasan">Pengawasan</option>
+                                <option value="po">Pengembangan Organisasi</option>
+                                <option value="umum">Umum</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="act-badge" class="block text-xs font-bold uppercase tracking-wider mb-1.5">Label Badge</label>
+                            <input type="text" id="act-badge" placeholder="Komisi 1 Legislasi" required class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 bg-light text-sm focus:outline-none focus:border-primary">
+                        </div>
+                    </div>
+                    <div>
+                        <label for="act-date" class="block text-xs font-bold uppercase tracking-wider mb-1.5">Tanggal Tampil</label>
+                        <input type="text" id="act-date" placeholder="15 Oktober 2026" required class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 bg-light text-sm focus:outline-none focus:border-primary">
+                    </div>
+                    <div>
+                        <label for="act-title" class="block text-xs font-bold uppercase tracking-wider mb-1.5">Judul Aktivitas</label>
+                        <input type="text" id="act-title" placeholder="Judul kegiatan..." required class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 bg-light text-sm focus:outline-none focus:border-primary">
+                    </div>
+                    <div>
+                        <label for="act-summary" class="block text-xs font-bold uppercase tracking-wider mb-1.5">Ringkasan</label>
+                        <textarea id="act-summary" rows="3" placeholder="Ringkasan kegiatan..." required class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 bg-light text-sm focus:outline-none focus:border-primary"></textarea>
+                    </div>
+                    <div>
+                        <label for="act-img" class="block text-xs font-bold uppercase tracking-wider mb-1.5">Path / URL Gambar</label>
+                        <input type="text" id="act-img" placeholder="assets/berita-utama.webp" required class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 bg-light text-sm focus:outline-none focus:border-primary">
+                    </div>
+                    <div>
+                        <label for="act-ig" class="block text-xs font-bold uppercase tracking-wider mb-1.5">Tautan Instagram</label>
+                        <input type="url" id="act-ig" placeholder="https://www.instagram.com/p/..." required class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 bg-light text-sm focus:outline-none focus:border-primary">
+                    </div>
+                    <button type="submit" class="w-full bg-primary hover:bg-dark text-white font-bold py-3 rounded-xl text-sm transition-colors cursor-pointer">
+                        Simpan Aktivitas
+                    </button>
+                </form>
+            </div>
+            <div class="lg:col-span-7 bg-white rounded-2xl border border-stone-200 shadow-sm p-6">
+                <h2 class="text-base font-bold text-dark mb-4">Daftar Aktivitas Tersimpan</h2>
+                <div id="activity-list" class="space-y-3"></div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal Kelola Laporan SAKTi -->
+    <div id="edit-sakti-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/65 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-labelledby="edit-token">
+        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-2xl overflow-hidden flex flex-col max-h-[90vh] border border-stone-200">
+            <div class="bg-primary px-6 py-4 flex justify-between items-center text-white">
+                <h3 id="edit-token" class="font-mono font-bold text-base">#SKT-XXXX</h3>
+                <button type="button" id="close-edit-modal" aria-label="Tutup" class="text-white/70 hover:text-white p-1">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+            <form id="edit-sakti-form" class="p-6 space-y-4 overflow-y-auto">
+                <input type="hidden" id="edit-id">
+                <div class="bg-light p-4 rounded-xl border border-stone-200 text-xs space-y-1">
+                    <p><strong class="text-dark">Pelapor:</strong> <span id="edit-reporter"></span></p>
+                    <p><strong class="text-dark">Judul:</strong> <span id="edit-judul"></span></p>
+                    <p class="pt-1 text-stone-600 whitespace-pre-wrap" id="edit-detail"></p>
+                </div>
+                <div>
+                    <label for="edit-status" class="block text-xs font-bold uppercase tracking-wider mb-1.5">Status Tindak Lanjut</label>
+                    <select id="edit-status" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 bg-light text-sm font-semibold focus:outline-none focus:border-primary">
+                        <option value="Verifikasi Admin">Verifikasi Admin</option>
+                        <option value="Proses">Proses</option>
+                        <option value="Selesai">Selesai</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="edit-penjelasan" class="block text-xs font-bold uppercase tracking-wider mb-1.5">Tindak Lanjut &amp; Penjelasan Resmi</label>
+                    <textarea id="edit-penjelasan" rows="4" placeholder="Tuliskan tanggapan atau hasil tindak lanjut..." class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 bg-light text-sm focus:outline-none focus:border-primary"></textarea>
+                </div>
+                <div class="flex justify-end gap-2.5 pt-2">
+                    <button type="button" id="cancel-edit-modal" class="px-5 py-2.5 rounded-xl border border-stone-200 text-xs font-bold hover:bg-stone-100 cursor-pointer">Batal</button>
+                    <button type="submit" class="px-5 py-2.5 rounded-xl bg-primary text-white text-xs font-bold hover:bg-dark cursor-pointer">Simpan Perubahan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        let sbClient = null;
+        let saktiCache = [];
+
+        function showToast(msg, isError = false) {
+            const box = document.getElementById('toast-box');
+            box.textContent = msg;
+            box.className = isError
+                ? 'p-4 rounded-xl border text-xs font-semibold bg-rose-50 border-rose-200 text-rose-700'
+                : 'p-4 rounded-xl border text-xs font-semibold bg-emerald-50 border-emerald-200 text-emerald-700';
+            setTimeout(() => {
+                box.classList.add('hidden');
+            }, 4000);
+        }
+
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                const active = btn.dataset.tab === tabName;
+                btn.className = active
+                    ? 'tab-btn px-4 py-2 rounded-xl text-xs font-bold bg-primary text-white transition-colors cursor-pointer'
+                    : 'tab-btn px-4 py-2 rounded-xl text-xs font-bold bg-white text-stone-600 border border-stone-200 hover:text-primary transition-colors cursor-pointer';
+            });
+
+            const panels = {
+                sakti: { el: document.getElementById('panel-sakti'), showClass: 'space-y-6' },
+                agenda: { el: document.getElementById('panel-agenda'), showClass: 'grid grid-cols-1 lg:grid-cols-12 gap-6' },
+                aktivitas: { el: document.getElementById('panel-aktivitas'), showClass: 'grid grid-cols-1 lg:grid-cols-12 gap-6' }
+            };
+
+            Object.entries(panels).forEach(([key, cfg]) => {
+                cfg.el.className = key === tabName ? cfg.showClass : 'hidden';
+            });
+        }
+
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+        });
+
+        async function initDashboard() {
+            sbClient = window.getSupabaseClient();
+            if (!sbClient) {
+                window.location.href = 'login.html';
+                return;
+            }
+
+            const { data } = await sbClient.auth.getSession();
+            if (!data || !data.session) {
+                window.location.href = 'login.html';
+                return;
+            }
+
+            const { data: adminRow, error } = await sbClient
+                .from('admin_users')
+                .select('nama, jabatan, email')
+                .eq('user_id', data.session.user.id)
+                .maybeSingle();
+
+            if (error || !adminRow) {
+                await sbClient.auth.signOut();
+                window.location.href = 'login.html';
+                return;
+            }
+
+            document.getElementById('admin-identity').textContent = `${adminRow.nama} — ${adminRow.jabatan}`;
+            document.getElementById('auth-loading').classList.add('hidden');
+            document.getElementById('dashboard-main').classList.remove('hidden');
+
+            await Promise.all([loadSakti(), loadAgendas(), loadActivities()]);
+        }
+
+        document.getElementById('btn-logout').addEventListener('click', async () => {
+            if (sbClient) await sbClient.auth.signOut();
+            window.location.href = 'login.html';
+        });
+
+        // === SAKTi ===
+        async function loadSakti() {
+            const { data, error } = await sbClient
+                .from('sakti_reports')
+                .select('*')
+                .order('tanggal', { ascending: false });
+
+            if (error) {
+                showToast('Gagal memuat data laporan SAKTi.', true);
+                return;
+            }
+            saktiCache = data || [];
+            renderSaktiTable();
+        }
+
+        function renderSaktiTable() {
+            const q = document.getElementById('sakti-search').value.trim().toLowerCase();
+            const statusF = document.getElementById('sakti-filter').value;
+
+            document.getElementById('adm-stat-total').textContent = String(saktiCache.length);
+            document.getElementById('adm-stat-verif').textContent = String(saktiCache.filter(x => x.status === 'Verifikasi Admin').length);
+            document.getElementById('adm-stat-proses').textContent = String(saktiCache.filter(x => x.status === 'Proses').length);
+            document.getElementById('adm-stat-selesai').textContent = String(saktiCache.filter(x => x.status === 'Selesai').length);
+
+            const filtered = saktiCache.filter(item => {
+                const matchQ = !q || [item.token, item.nama, item.judul].some(v => String(v || '').toLowerCase().includes(q));
+                const matchS = statusF === 'all' || item.status === statusF;
+                return matchQ && matchS;
+            });
+
+            const tbody = document.getElementById('sakti-tbody');
+            tbody.innerHTML = '';
+
+            if (filtered.length === 0) {
+                const tr = document.createElement('tr');
+                const td = document.createElement('td');
+                td.colSpan = 6;
+                td.className = 'p-8 text-center text-stone-500 text-xs';
+                td.textContent = 'Belum ada laporan yang sesuai.';
+                tr.appendChild(td);
+                tbody.appendChild(tr);
+                return;
+            }
+
+            filtered.forEach(item => {
+                const tr = document.createElement('tr');
+                tr.className = 'hover:bg-stone-50';
+
+                const tdToken = document.createElement('td');
+                tdToken.className = 'p-4 font-mono font-bold text-primary text-xs';
+                tdToken.textContent = item.token;
+
+                const tdPelapor = document.createElement('td');
+                tdPelapor.className = 'p-4 text-xs text-stone-600';
+                tdPelapor.textContent = `${item.nama || '-'} (${item.fakultas || '-'})`;
+
+                const tdJenis = document.createElement('td');
+                tdJenis.className = 'p-4 text-xs font-semibold';
+                tdJenis.textContent = item.jenis;
+
+                const tdJudul = document.createElement('td');
+                tdJudul.className = 'p-4 font-semibold text-dark text-sm max-w-xs truncate';
+                tdJudul.textContent = item.judul;
+
+                const tdStatus = document.createElement('td');
+                tdStatus.className = 'p-4 text-xs font-bold';
+                tdStatus.textContent = item.status;
+
+                const tdAksi = document.createElement('td');
+                tdAksi.className = 'p-4 text-center';
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'px-3 py-1.5 rounded-lg bg-primary text-white text-xs font-bold hover:bg-dark cursor-pointer';
+                btn.textContent = 'Kelola';
+                btn.addEventListener('click', () => openEditSakti(item));
+                tdAksi.appendChild(btn);
+
+                tr.append(tdToken, tdPelapor, tdJenis, tdJudul, tdStatus, tdAksi);
+                tbody.appendChild(tr);
+            });
+        }
+
+        function openEditSakti(item) {
+            document.getElementById('edit-id').value = item.id;
+            document.getElementById('edit-token').textContent = item.token;
+            document.getElementById('edit-reporter').textContent = `${item.nama || '-'} | NIM: ${item.nim || '-'} | ${item.fakultas || '-'} | WA: ${item.kontak || '-'}`;
+            document.getElementById('edit-judul').textContent = item.judul;
+            document.getElementById('edit-detail').textContent = item.detail;
+            document.getElementById('edit-status').value = item.status;
+            document.getElementById('edit-penjelasan').value = item.penjelasan || '';
+
+            const modal = document.getElementById('edit-sakti-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeEditModal() {
+            const modal = document.getElementById('edit-sakti-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        document.getElementById('close-edit-modal').addEventListener('click', closeEditModal);
+        document.getElementById('cancel-edit-modal').addEventListener('click', closeEditModal);
+        document.getElementById('sakti-search').addEventListener('input', renderSaktiTable);
+        document.getElementById('sakti-filter').addEventListener('change', renderSaktiTable);
+
+        document.getElementById('edit-sakti-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const id = document.getElementById('edit-id').value;
+            const status = document.getElementById('edit-status').value;
+            const penjelasan = document.getElementById('edit-penjelasan').value.trim();
+
+            const { error } = await sbClient
+                .from('sakti_reports')
+                .update({ status, penjelasan, updated_at: new Date().toISOString() })
+                .eq('id', id);
+
+            if (error) {
+                showToast('Gagal menyimpan perubahan laporan.', true);
+                return;
+            }
+            closeEditModal();
+            showToast('Status dan tanggapan laporan berhasil diperbarui.');
+            await loadSakti();
+        });
+
+        // === AGENDA ===
+        async function loadAgendas() {
+            const { data, error } = await sbClient
+                .from('agendas')
+                .select('*')
+                .order('event_date', { ascending: true });
+
+            if (error) return;
+            const list = document.getElementById('agenda-list');
+            list.innerHTML = '';
+
+            if (!data || data.length === 0) {
+                const p = document.createElement('p');
+                p.className = 'text-xs text-stone-500';
+                p.textContent = 'Belum ada agenda di database.';
+                list.appendChild(p);
+                return;
+            }
+
+            data.forEach(ev => {
+                const card = document.createElement('div');
+                card.className = 'p-4 rounded-xl bg-light border border-stone-200 flex items-start justify-between gap-4';
+
+                const info = document.createElement('div');
+                const meta = document.createElement('p');
+                meta.className = 'text-[11px] font-bold text-primary';
+                meta.textContent = `${ev.event_date} • ${ev.time_label}${ev.location ? ' • ' + ev.location : ''}`;
+                const title = document.createElement('h4');
+                title.className = 'text-sm font-bold text-dark mt-0.5';
+                title.textContent = ev.title;
+                const desc = document.createElement('p');
+                desc.className = 'text-xs text-stone-600 mt-1';
+                desc.textContent = ev.description || '';
+                info.append(meta, title, desc);
+
+                const del = document.createElement('button');
+                del.type = 'button';
+                del.className = 'text-xs font-bold text-rose-600 hover:text-rose-800 shrink-0 cursor-pointer';
+                del.textContent = 'Hapus';
+                del.addEventListener('click', async () => {
+                    const { error: delErr } = await sbClient.from('agendas').delete().eq('id', ev.id);
+                    if (delErr) return showToast('Gagal menghapus agenda.', true);
+                    showToast('Agenda dihapus.');
+                    loadAgendas();
+                });
+
+                card.append(info, del);
+                list.appendChild(card);
+            });
+        }
+
+        document.getElementById('agenda-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const payload = {
+                event_date: document.getElementById('ag-date').value,
+                time_label: document.getElementById('ag-time').value.trim(),
+                location: document.getElementById('ag-loc').value.trim(),
+                title: document.getElementById('ag-title').value.trim(),
+                description: document.getElementById('ag-desc').value.trim()
+            };
+            const { error } = await sbClient.from('agendas').insert(payload);
+            if (error) return showToast('Gagal menambahkan agenda.', true);
+            e.target.reset();
+            showToast('Agenda berhasil ditambahkan.');
+            loadAgendas();
+        });
+
+        // === AKTIVITAS ===
+        async function loadActivities() {
+            const { data, error } = await sbClient
+                .from('activities')
+                .select('*')
+                .order('created_at', { ascending: false });
+
+            if (error) return;
+            const list = document.getElementById('activity-list');
+            list.innerHTML = '';
+
+            if (!data || data.length === 0) {
+                const p = document.createElement('p');
+                p.className = 'text-xs text-stone-500';
+                p.textContent = 'Belum ada aktivitas di database.';
+                list.appendChild(p);
+                return;
+            }
+
+            data.forEach(act => {
+                const card = document.createElement('div');
+                card.className = 'p-4 rounded-xl bg-light border border-stone-200 flex items-start justify-between gap-4';
+
+                const info = document.createElement('div');
+                const meta = document.createElement('p');
+                meta.className = 'text-[11px] font-bold text-primary';
+                meta.textContent = `${act.badge_label} • ${act.date_label}`;
+                const title = document.createElement('h4');
+                title.className = 'text-sm font-bold text-dark mt-0.5';
+                title.textContent = act.title;
+                const desc = document.createElement('p');
+                desc.className = 'text-xs text-stone-600 mt-1';
+                desc.textContent = act.summary;
+                info.append(meta, title, desc);
+
+                const del = document.createElement('button');
+                del.type = 'button';
+                del.className = 'text-xs font-bold text-rose-600 hover:text-rose-800 shrink-0 cursor-pointer';
+                del.textContent = 'Hapus';
+                del.addEventListener('click', async () => {
+                    const { error: delErr } = await sbClient.from('activities').delete().eq('id', act.id);
+                    if (delErr) return showToast('Gagal menghapus aktivitas.', true);
+                    showToast('Aktivitas dihapus.');
+                    loadActivities();
+                });
+
+                card.append(info, del);
+                list.appendChild(card);
+            });
+        }
+
+        document.getElementById('activity-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const payload = {
+                category: document.getElementById('act-cat').value,
+                badge_label: document.getElementById('act-badge').value.trim(),
+                date_label: document.getElementById('act-date').value.trim(),
+                title: document.getElementById('act-title').value.trim(),
+                summary: document.getElementById('act-summary').value.trim(),
+                image_url: document.getElementById('act-img').value.trim(),
+                instagram_url: document.getElementById('act-ig').value.trim()
+            };
+            const { error } = await sbClient.from('activities').insert(payload);
+            if (error) return showToast('Gagal menambahkan aktivitas.', true);
+            e.target.reset();
+            showToast('Aktivitas berhasil ditambahkan.');
+            loadActivities();
+        });
+
+        document.addEventListener('DOMContentLoaded', initDashboard);
+    </script>
+</body>
+
+</html>
