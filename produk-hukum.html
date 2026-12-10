@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; frame-src 'self'; object-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests;">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; frame-src 'self' https:; object-src 'self'; connect-src 'self' https://*.supabase.co; base-uri 'self'; form-action 'self'; upgrade-insecure-requests;">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <title>JDIH Produk Hukum — DEMA UNS 2026</title>
 
@@ -33,6 +33,8 @@
             window.top.location = window.self.location;
         }
     </script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="assets/supabase-config.js"></script>
 </head>
 <body class="bg-light text-dark font-sans antialiased selection:bg-primary selection:text-accent flex flex-col min-h-screen">
 
@@ -322,7 +324,7 @@
         }
 
         function isSafePdfPath(path) {
-            return /^assets\/[A-Za-z0-9_\-]+\.pdf$/.test(path);
+            return /^assets\/[A-Za-z0-9_\-]+\.pdf$/.test(path) || /^https:\/\/[^\s]+$/i.test(path);
         }
 
         const DOCS = [
@@ -565,6 +567,43 @@
         el('stat-total').textContent = String(DOCS.length);
         el('stat-berlaku').textContent = String(DOCS.length);
         applyFilter();
+
+        async function loadRemoteLegalProducts() {
+            try {
+                const sbClient = typeof window.getSupabaseClient === 'function' ? window.getSupabaseClient() : null;
+                if (!sbClient) return;
+                const { data, error } = await sbClient
+                    .from('legal_products')
+                    .select('*')
+                    .order('created_at', { ascending: false });
+                if (error || !Array.isArray(data) || data.length === 0) return;
+
+                data.forEach(row => {
+                    if (DOCS.some(d => d.title.toLowerCase() === String(row.title || '').toLowerCase())) return;
+                    DOCS.unshift({
+                        id: 'sb-' + row.id,
+                        cat: row.cat,
+                        catLabel: row.cat_label,
+                        title: row.title,
+                        subtitle: row.subtitle,
+                        desc: row.description,
+                        tanggalCard: row.tanggal_card,
+                        jenis: row.jenis,
+                        tanggal: row.tanggal,
+                        ttd: row.ttd,
+                        cabut: row.cabut || '-',
+                        file: row.file_url,
+                        keywords: row.keywords || ''
+                    });
+                });
+
+                el('stat-total').textContent = String(DOCS.length);
+                el('stat-berlaku').textContent = String(DOCS.length);
+                applyFilter();
+            } catch {}
+        }
+
+        document.addEventListener('DOMContentLoaded', loadRemoteLegalProducts);
     </script>
 </body>
 </html>

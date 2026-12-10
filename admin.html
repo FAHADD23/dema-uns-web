@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="Content-Security-Policy"
-        content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests;">
+        content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests;">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <title>Dashboard Admin — DEMA UNS 2026</title>
 
@@ -501,6 +501,39 @@
         });
 
         // === SAKTi ===
+        const LEGACY_SAKTI_URL = "https://script.google.com/macros/s/AKfycbwTKFWCLBa4DEetFZMvJoId3FhVSZfBRXbpHjqrdPSQls3LZL4Y1MxgPfE8ndSjm_hn/exec";
+
+        async function syncLegacySakti(existingTokens) {
+            try {
+                const res = await fetch(LEGACY_SAKTI_URL, { method: 'GET', credentials: 'omit' });
+                if (!res.ok) return false;
+                const rows = await res.json();
+                if (!Array.isArray(rows) || rows.length === 0) return false;
+
+                const allowedJenis = new Set(['Akademik', 'Fasilitas', 'Laporan Umum']);
+                const allowedStatus = new Set(['Verifikasi Admin', 'Proses', 'Selesai']);
+                const toInsert = rows
+                    .filter(r => r && r.token && !existingTokens.has(r.token))
+                    .map(r => ({
+                        token: String(r.token).trim(),
+                        tanggal: r.tanggal && !isNaN(new Date(r.tanggal).getTime()) ? new Date(r.tanggal).toISOString() : new Date().toISOString(),
+                        jenis: allowedJenis.has(r.jenis) ? r.jenis : 'Laporan Umum',
+                        judul: String(r.judul || '-').trim(),
+                        detail: String(r.detail || '-').trim(),
+                        status: allowedStatus.has(r.status) ? r.status : 'Verifikasi Admin',
+                        penjelasan: String(r.penjelasan || '').trim()
+                    }));
+
+                if (toInsert.length === 0) return false;
+                const { error } = await sbClient
+                    .from('sakti_reports')
+                    .upsert(toInsert, { onConflict: 'token', ignoreDuplicates: true });
+                return !error;
+            } catch {
+                return false;
+            }
+        }
+
         async function loadSakti() {
             const { data, error } = await sbClient
                 .from('sakti_reports')
@@ -511,7 +544,19 @@
                 showToast('Gagal memuat data laporan SAKTi.', true);
                 return;
             }
-            saktiCache = data || [];
+
+            let rows = data || [];
+            const existingTokens = new Set(rows.map(r => r.token));
+            const synced = await syncLegacySakti(existingTokens);
+            if (synced) {
+                const { data: refreshed } = await sbClient
+                    .from('sakti_reports')
+                    .select('*')
+                    .order('tanggal', { ascending: false });
+                if (refreshed) rows = refreshed;
+            }
+
+            saktiCache = rows;
             renderSaktiTable();
         }
 

@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests;">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://*.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests;">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <title>SAKTi — Saluran Aspirasi &amp; Pengaduan | DEMA UNS 2026</title>
 
@@ -33,6 +33,8 @@
             window.top.location = window.self.location;
         }
     </script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="assets/supabase-config.js"></script>
 </head>
 <body class="bg-light text-dark font-sans antialiased selection:bg-primary selection:text-accent">
 
@@ -549,66 +551,81 @@
             return tr;
         }
 
-        function loadData() {
+        async function loadData() {
             tabelBody.innerHTML = '<tr><td colspan="6" class="px-6 py-12 text-center text-stone-500 font-medium">Menghubungkan ke server data SAKTi...</td></tr>';
 
-            fetch(SCRIPT_URL, { method: 'GET', credentials: 'omit' })
-                .then(response => {
-                    if (!response.ok) throw new Error('HTTP error ' + response.status);
-                    return response.json();
-                })
-                .then(rawData => {
-                    tabelBody.innerHTML = '';
-                    if (!Array.isArray(rawData) || rawData.length === 0) {
-                        tabelBody.innerHTML = '<tr><td colspan="6" class="px-6 py-12 text-center text-stone-500 font-medium">Belum ada laporan yang tercatat saat ini.</td></tr>';
-                        infoJumlah.textContent = '0 laporan';
-                        return;
-                    }
+            try {
+                const sbClient = typeof window.getSupabaseClient === 'function' ? window.getSupabaseClient() : null;
+                const sbPromise = sbClient
+                    ? sbClient.from('sakti_public_reports').select('token, tanggal, jenis, judul, status, detail, penjelasan')
+                    : Promise.resolve({ data: [] });
+                const gasPromise = fetch(SCRIPT_URL, { method: 'GET', credentials: 'omit' })
+                    .then(r => r.ok ? r.json() : [])
+                    .catch(() => []);
 
-                    // Filter hanya properti publik di sisi klien untuk mencegah eksposur properti berlebih
-                    const safeData = rawData.slice().reverse().map(d => ({
-                        token: d.token,
-                        tanggal: d.tanggal,
-                        jenis: d.jenis,
-                        judul: d.judul,
-                        status: d.status,
-                        detail: d.detail,
-                        penjelasan: d.penjelasan
-                    }));
+                const [sbRes, gasRes] = await Promise.all([sbPromise, gasPromise]);
+                const sbRows = Array.isArray(sbRes?.data) ? sbRes.data : [];
+                const gasRows = Array.isArray(gasRes) ? gasRes.slice().reverse() : [];
 
-                    globalDataLaporan = safeData;
-
-                    const totalLaporan = safeData.length;
-                    let jumlahSelesai = 0;
-                    let jumlahProses = 0;
-
-                    safeData.forEach(item => {
-                        if (item.status === 'Selesai') {
-                            jumlahSelesai++;
-                        } else {
-                            jumlahProses++;
-                        }
-                    });
-
-                    const persenSelesai = totalLaporan > 0 ? Math.round((jumlahSelesai / totalLaporan) * 100) : 0;
-
-                    animateValue('stat-total', 0, totalLaporan, 800);
-                    animateValue('stat-proses', 0, jumlahProses, 800);
-                    animateValue('stat-selesai', 0, jumlahSelesai, 800);
-                    animateValue('stat-persen', 0, persenSelesai, 800);
-
-                    const fragment = document.createDocumentFragment();
-                    safeData.forEach((item, index) => {
-                        fragment.appendChild(createSafeRow(item, index));
-                    });
-                    tabelBody.appendChild(fragment);
-
-                    filterTabel();
-                })
-                .catch(() => {
-                    tabelBody.innerHTML = '<tr><td colspan="6" class="px-6 py-12 text-center text-rose-600 font-medium">Gagal memuat data laporan dari server. Silakan muat ulang halaman.</td></tr>';
-                    infoJumlah.textContent = 'Koneksi terputus';
+                const byToken = new Map();
+                gasRows.forEach(d => {
+                    if (d && d.token) byToken.set(d.token, d);
                 });
+                sbRows.forEach(d => {
+                    if (d && d.token) byToken.set(d.token, d);
+                });
+
+                const merged = Array.from(byToken.values()).sort((a, b) => new Date(b.tanggal) - new Date(a.tanggal));
+                tabelBody.innerHTML = '';
+
+                if (merged.length === 0) {
+                    tabelBody.innerHTML = '<tr><td colspan="6" class="px-6 py-12 text-center text-stone-500 font-medium">Belum ada laporan yang tercatat saat ini.</td></tr>';
+                    infoJumlah.textContent = '0 laporan';
+                    return;
+                }
+
+                const safeData = merged.map(d => ({
+                    token: d.token,
+                    tanggal: d.tanggal,
+                    jenis: d.jenis,
+                    judul: d.judul,
+                    status: d.status,
+                    detail: d.detail,
+                    penjelasan: d.penjelasan
+                }));
+
+                globalDataLaporan = safeData;
+
+                const totalLaporan = safeData.length;
+                let jumlahSelesai = 0;
+                let jumlahProses = 0;
+
+                safeData.forEach(item => {
+                    if (item.status === 'Selesai') {
+                        jumlahSelesai++;
+                    } else {
+                        jumlahProses++;
+                    }
+                });
+
+                const persenSelesai = totalLaporan > 0 ? Math.round((jumlahSelesai / totalLaporan) * 100) : 0;
+
+                animateValue('stat-total', 0, totalLaporan, 800);
+                animateValue('stat-proses', 0, jumlahProses, 800);
+                animateValue('stat-selesai', 0, jumlahSelesai, 800);
+                animateValue('stat-persen', 0, persenSelesai, 800);
+
+                const fragment = document.createDocumentFragment();
+                safeData.forEach((item, index) => {
+                    fragment.appendChild(createSafeRow(item, index));
+                });
+                tabelBody.appendChild(fragment);
+
+                filterTabel();
+            } catch {
+                tabelBody.innerHTML = '<tr><td colspan="6" class="px-6 py-12 text-center text-rose-600 font-medium">Gagal memuat data laporan dari server. Silakan muat ulang halaman.</td></tr>';
+                infoJumlah.textContent = 'Koneksi terputus';
+            }
         }
 
         inputSearch.addEventListener('input', filterTabel);
