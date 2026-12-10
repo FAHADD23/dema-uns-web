@@ -34,6 +34,10 @@
         if (window.top !== window.self) {
             window.top.location = window.self.location;
         }
+        if (window.location.protocol !== 'file:' && window.location.pathname.endsWith('.html')) {
+            const cleanPath = window.location.pathname.replace(/\/index\.html$/, '/').replace(/\.html$/, '');
+            window.history.replaceState(null, '', cleanPath + window.location.search + window.location.hash);
+        }
     </script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="assets/supabase-config.js"></script>
@@ -43,7 +47,7 @@
 
     <div class="max-w-md w-full mx-auto">
         <div class="mb-5 flex items-center justify-between">
-            <a href="index.html" class="inline-flex items-center gap-2 text-xs font-bold text-primary hover:text-dark transition-colors">
+            <a href="/" class="inline-flex items-center gap-2 text-xs font-bold text-primary hover:text-dark transition-colors">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
                 </svg>
@@ -210,7 +214,7 @@
                     .eq('user_id', data.session.user.id)
                     .maybeSingle();
                 if (adminRow) {
-                    window.location.href = 'admin.html';
+                    window.location.href = '/admin';
                 }
             }
         }
@@ -256,7 +260,7 @@
                     return;
                 }
 
-                window.location.href = 'admin.html';
+                window.location.href = '/admin';
             } catch {
                 showError('Terjadi gangguan koneksi. Silakan coba kembali.');
             } finally {
@@ -312,7 +316,7 @@
                 }
 
                 if (data.session) {
-                    window.location.href = 'admin.html';
+                    window.location.href = '/admin';
                     return;
                 }
 

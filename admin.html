@@ -85,6 +85,10 @@
         if (window.top !== window.self) {
             window.top.location = window.self.location;
         }
+        if (window.location.protocol !== 'file:' && window.location.pathname.endsWith('.html')) {
+            const cleanPath = window.location.pathname.replace(/\/index\.html$/, '/').replace(/\.html$/, '');
+            window.history.replaceState(null, '', cleanPath + window.location.search + window.location.hash);
+        }
     </script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="assets/supabase-config.js"></script>
@@ -109,7 +113,7 @@
                 </div>
             </div>
             <div class="flex items-center gap-2.5">
-                <a href="index.html" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-semibold transition-colors">
+                <a href="/" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-semibold transition-colors">
                     Lihat Website
                 </a>
                 <button type="button" id="btn-logout" class="px-3.5 py-2 rounded-xl bg-accent text-primary hover:bg-white text-xs font-bold transition-colors cursor-pointer">
@@ -591,13 +595,13 @@
         async function initDashboard() {
             sbClient = window.getSupabaseClient();
             if (!sbClient) {
-                window.location.href = 'login.html';
+                window.location.href = '/login';
                 return;
             }
 
             const { data } = await sbClient.auth.getSession();
             if (!data || !data.session) {
-                window.location.href = 'login.html';
+                window.location.href = '/login';
                 return;
             }
 
@@ -609,7 +613,7 @@
 
             if (error || !adminRow) {
                 await sbClient.auth.signOut();
-                window.location.href = 'login.html';
+                window.location.href = '/login';
                 return;
             }
 
@@ -637,7 +641,7 @@
 
         document.getElementById('btn-logout').addEventListener('click', async () => {
             if (sbClient) await sbClient.auth.signOut();
-            window.location.href = 'login.html';
+            window.location.href = '/login';
         });
 
         // === SAKTi ===

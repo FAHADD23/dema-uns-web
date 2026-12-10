@@ -32,6 +32,10 @@
         if (window.top !== window.self) {
             window.top.location = window.self.location;
         }
+        if (window.location.protocol !== 'file:' && window.location.pathname.endsWith('.html')) {
+            const cleanPath = window.location.pathname.replace(/\/index\.html$/, '/').replace(/\.html$/, '');
+            window.history.replaceState(null, '', cleanPath + window.location.search + window.location.hash);
+        }
     </script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="assets/supabase-config.js"></script>
@@ -41,7 +45,7 @@
     <!-- Navbar -->
     <header id="navbar" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[94%] max-w-7xl transition-all duration-300">
         <nav class="bg-primary/95 backdrop-blur-md border border-white/15 shadow-lg rounded-2xl px-5 md:px-7 py-3 flex items-center justify-between">
-            <a href="index.html" class="flex items-center gap-3 shrink-0">
+            <a href="/" class="flex items-center gap-3 shrink-0">
                 <img src="assets/logo-dema.png" alt="Logo DEMA UNS" class="w-9 h-9 object-contain">
                 <div class="hidden sm:block leading-tight">
                     <span class="block text-white font-bold text-sm tracking-wide">DEMA UNS</span>
@@ -50,7 +54,7 @@
             </a>
 
             <div class="hidden md:flex items-center space-x-7 text-sm font-semibold text-white/90">
-                <a href="index.html" class="hover:text-accent transition-colors pb-0.5">Beranda</a>
+                <a href="/" class="hover:text-accent transition-colors pb-0.5">Beranda</a>
 
                 <div class="relative group">
                     <button type="button" class="hover:text-accent transition-colors pb-0.5 flex items-center gap-1.5 focus:outline-none">
@@ -65,9 +69,9 @@
                     </div>
                 </div>
 
-                <a href="sakti.html" class="hover:text-accent transition-colors pb-0.5">SAKTi</a>
-                <a href="aktivitas.html" class="hover:text-accent transition-colors pb-0.5">Aktivitas</a>
-                <a href="produk-hukum.html" class="text-accent border-b-2 border-accent pb-0.5">Produk Hukum</a>
+                <a href="/sakti" class="hover:text-accent transition-colors pb-0.5">SAKTi</a>
+                <a href="/aktivitas" class="hover:text-accent transition-colors pb-0.5">Aktivitas</a>
+                <a href="/produk-hukum" class="text-accent border-b-2 border-accent pb-0.5">Produk Hukum</a>
             </div>
 
             <button type="button" onclick="toggleMobileMenu()" aria-label="Buka menu navigasi" class="md:hidden text-white hover:text-accent p-1.5 focus:outline-none">
@@ -78,19 +82,19 @@
         </nav>
 
         <div id="mobile-menu" class="hidden md:hidden mt-2 bg-primary/95 backdrop-blur-xl border border-white/15 rounded-2xl p-4 shadow-xl flex-col gap-1.5 text-white text-sm font-medium">
-            <a href="index.html" class="px-3 py-2 rounded-lg hover:bg-white/10">Beranda</a>
+            <a href="/" class="px-3 py-2 rounded-lg hover:bg-white/10">Beranda</a>
             <div class="px-3 pt-2 pb-1 text-[11px] text-accent/70 font-semibold uppercase tracking-wider border-t border-white/10 mt-1">Struktur &amp; Anggota</div>
-            <a href="ketua-umum.html" class="px-3 py-1.5 text-xs text-white/90 hover:text-accent">Ketua Umum</a>
-            <a href="sekjen.html" class="px-3 py-1.5 text-xs text-white/90 hover:text-accent">Sekretaris Jenderal</a>
-            <a href="komisi-1.html" class="px-3 py-1.5 text-xs text-white/90 hover:text-accent">Komisi 1 (Legislasi)</a>
-            <a href="komisi-2.html" class="px-3 py-1.5 text-xs text-white/90 hover:text-accent">Komisi 2 (Aspirasi &amp; Kelembagaan)</a>
-            <a href="komisi-3.html" class="px-3 py-1.5 text-xs text-white/90 hover:text-accent">Komisi 3 (Pengawasan)</a>
-            <a href="biro-po.html" class="px-3 py-1.5 text-xs text-white/90 hover:text-accent">Biro PO</a>
-            <a href="biro-adkes.html" class="px-3 py-1.5 text-xs text-white/90 hover:text-accent">Biro Adkes</a>
+            <a href="/ketua-umum" class="px-3 py-1.5 text-xs text-white/90 hover:text-accent">Ketua Umum</a>
+            <a href="/sekjen" class="px-3 py-1.5 text-xs text-white/90 hover:text-accent">Sekretaris Jenderal</a>
+            <a href="/komisi-1" class="px-3 py-1.5 text-xs text-white/90 hover:text-accent">Komisi 1 (Legislasi)</a>
+            <a href="/komisi-2" class="px-3 py-1.5 text-xs text-white/90 hover:text-accent">Komisi 2 (Aspirasi &amp; Kelembagaan)</a>
+            <a href="/komisi-3" class="px-3 py-1.5 text-xs text-white/90 hover:text-accent">Komisi 3 (Pengawasan)</a>
+            <a href="/biro-po" class="px-3 py-1.5 text-xs text-white/90 hover:text-accent">Biro PO</a>
+            <a href="/biro-adkes" class="px-3 py-1.5 text-xs text-white/90 hover:text-accent">Biro Adkes</a>
             <div class="border-t border-white/10 my-1"></div>
-            <a href="sakti.html" class="px-3 py-2 rounded-lg hover:bg-white/10">SAKTi</a>
-            <a href="aktivitas.html" class="px-3 py-2 rounded-lg hover:bg-white/10">Aktivitas</a>
-            <a href="produk-hukum.html" class="px-3 py-2 rounded-lg bg-white/10 text-accent font-semibold">Produk Hukum</a>
+            <a href="/sakti" class="px-3 py-2 rounded-lg hover:bg-white/10">SAKTi</a>
+            <a href="/aktivitas" class="px-3 py-2 rounded-lg hover:bg-white/10">Aktivitas</a>
+            <a href="/produk-hukum" class="px-3 py-2 rounded-lg bg-white/10 text-accent font-semibold">Produk Hukum</a>
         </div>
     </header>
 
@@ -240,10 +244,10 @@
                 <div>
                     <h4 class="text-accent font-bold mb-3 uppercase tracking-wider text-xs">Navigasi</h4>
                     <ul class="space-y-2 text-xs text-white/75">
-                        <li><a href="index.html" class="hover:text-accent transition-colors">Beranda</a></li>
-                        <li><a href="sakti.html" class="hover:text-accent transition-colors">Portal Aspirasi SAKTi</a></li>
-                        <li><a href="aktivitas.html" class="hover:text-accent transition-colors">Dokumentasi Aktivitas</a></li>
-                        <li><a href="produk-hukum.html" class="hover:text-accent transition-colors">JDIH Produk Hukum</a></li>
+                        <li><a href="/" class="hover:text-accent transition-colors">Beranda</a></li>
+                        <li><a href="/sakti" class="hover:text-accent transition-colors">Portal Aspirasi SAKTi</a></li>
+                        <li><a href="/aktivitas" class="hover:text-accent transition-colors">Dokumentasi Aktivitas</a></li>
+                        <li><a href="/produk-hukum" class="hover:text-accent transition-colors">JDIH Produk Hukum</a></li>
                     </ul>
                 </div>
                 <div>
