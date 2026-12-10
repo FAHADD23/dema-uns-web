@@ -40,7 +40,40 @@
             const cleanPath = window.location.pathname.replace(/\/index\.html$/, '/').replace(/\.html$/, '');
             window.history.replaceState(null, '', cleanPath + window.location.search + window.location.hash);
         }
+        document.querySelectorAll('.portrait-wrap').forEach(el => {
+            el.addEventListener('click', () => el.classList.toggle('is-colored'));
+        });
     </script>
+    <style>
+        .portrait-wrap {
+            position: relative;
+            background-color: #ffffff;
+            overflow: hidden;
+            cursor: pointer;
+        }
+        .portrait-wrap img {
+            filter: grayscale(100%) contrast(1.15);
+            transition: filter 0.35s ease, transform 0.35s ease;
+        }
+        .portrait-wrap::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-color: #7F011F;
+            mix-blend-mode: screen;
+            opacity: 1;
+            transition: opacity 0.35s ease;
+            pointer-events: none;
+        }
+        .portrait-wrap:hover img,
+        .portrait-wrap.is-colored img {
+            filter: grayscale(0%) contrast(1);
+        }
+        .portrait-wrap:hover::after,
+        .portrait-wrap.is-colored::after {
+            opacity: 0;
+        }
+    </style>
 </head>
 
 <body
@@ -140,7 +173,7 @@
     <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 w-full flex-1">
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-start">
             <div class="bg-white rounded-2xl border border-stone-200 shadow-sm overflow-hidden md:col-span-1">
-                <div class="aspect-[3/4] w-full overflow-hidden bg-stone-100">
+                <div class="portrait-wrap aspect-[3/4] w-full bg-white">
                     <img src="assets/masnep.webp" alt="Muhammad Naufal Eka Putra" loading="lazy" decoding="async"
                         class="w-full h-full object-cover object-top">
                 </div>

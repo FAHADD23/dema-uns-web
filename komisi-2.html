@@ -36,7 +36,40 @@
             const cleanPath = window.location.pathname.replace(/\/index\.html$/, '/').replace(/\.html$/, '');
             window.history.replaceState(null, '', cleanPath + window.location.search + window.location.hash);
         }
+        document.querySelectorAll('.portrait-wrap').forEach(el => {
+            el.addEventListener('click', () => el.classList.toggle('is-colored'));
+        });
     </script>
+    <style>
+        .portrait-wrap {
+            position: relative;
+            background-color: #ffffff;
+            overflow: hidden;
+            cursor: pointer;
+        }
+        .portrait-wrap img {
+            filter: grayscale(100%) contrast(1.15);
+            transition: filter 0.35s ease, transform 0.35s ease;
+        }
+        .portrait-wrap::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-color: #7F011F;
+            mix-blend-mode: screen;
+            opacity: 1;
+            transition: opacity 0.35s ease;
+            pointer-events: none;
+        }
+        .portrait-wrap:hover img,
+        .portrait-wrap.is-colored img {
+            filter: grayscale(0%) contrast(1);
+        }
+        .portrait-wrap:hover::after,
+        .portrait-wrap.is-colored::after {
+            opacity: 0;
+        }
+    </style>
 </head>
 <body class="bg-light text-dark font-sans antialiased selection:bg-primary selection:text-accent min-h-screen flex flex-col justify-between">
 
@@ -167,7 +200,7 @@
 
             <div class="max-w-3xl mx-auto mb-10">
                 <div class="bg-white rounded-2xl border border-stone-200 shadow-sm overflow-hidden grid grid-cols-1 sm:grid-cols-12">
-                    <div class="sm:col-span-5 aspect-[3/4] sm:aspect-auto sm:h-80 overflow-hidden bg-stone-100">
+                    <div class="portrait-wrap sm:col-span-5 aspect-[3/4] sm:aspect-auto sm:h-80 bg-white">
                         <img src="assets/foto-ariel.webp" alt="Arilian Cahyo Nugroho" loading="lazy" decoding="async" class="w-full h-full object-cover object-top">
                     </div>
                     <div class="sm:col-span-7 p-6 sm:p-8 flex flex-col justify-between bg-gradient-to-br from-white to-light">
@@ -182,7 +215,7 @@
 
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
                 <div class="bg-white text-dark border-stone-200 rounded-2xl border shadow-sm overflow-hidden group">
-                    <div class="aspect-[3/4] w-full overflow-hidden bg-stone-100">
+                    <div class="portrait-wrap aspect-[3/4] w-full bg-white">
                         <img src="assets/foto-ahnaf.webp" alt="Ahnaf Muzakki" loading="lazy" decoding="async" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-300">
                     </div>
                     <div class="p-5">
@@ -192,7 +225,7 @@
                     </div>
                 </div>
                 <div class="bg-primary text-white border-primary rounded-2xl border shadow-sm overflow-hidden group">
-                    <div class="aspect-[3/4] w-full overflow-hidden bg-stone-100">
+                    <div class="portrait-wrap aspect-[3/4] w-full bg-white">
                         <img src="assets/foto-ali.webp" alt="Muhammad Ali Syarif" loading="lazy" decoding="async" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-300">
                     </div>
                     <div class="p-5">
@@ -202,7 +235,7 @@
                     </div>
                 </div>
                 <div class="bg-white text-dark border-stone-200 rounded-2xl border shadow-sm overflow-hidden group">
-                    <div class="aspect-[3/4] w-full overflow-hidden bg-stone-100">
+                    <div class="portrait-wrap aspect-[3/4] w-full bg-white">
                         <img src="assets/foto-rama.webp" alt="M. Enno Ramadhan Al Firdaus" loading="lazy" decoding="async" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-300">
                     </div>
                     <div class="p-5">
@@ -212,7 +245,7 @@
                     </div>
                 </div>
                 <div class="bg-primary text-white border-primary rounded-2xl border shadow-sm overflow-hidden group">
-                    <div class="aspect-[3/4] w-full overflow-hidden bg-stone-100">
+                    <div class="portrait-wrap aspect-[3/4] w-full bg-white">
                         <img src="assets/foto-jasmine.webp" alt="Zulaikhah Humaira Jasmine" loading="lazy" decoding="async" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-300">
                     </div>
                     <div class="p-5">
@@ -222,7 +255,7 @@
                     </div>
                 </div>
                 <div class="bg-white text-dark border-stone-200 rounded-2xl border shadow-sm overflow-hidden group">
-                    <div class="aspect-[3/4] w-full overflow-hidden bg-stone-100">
+                    <div class="portrait-wrap aspect-[3/4] w-full bg-white">
                         <img src="assets/foto-qeyzar.webp" alt="Qeyzar Dikka Ganeshwara" loading="lazy" decoding="async" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-300">
                     </div>
                     <div class="p-5">
