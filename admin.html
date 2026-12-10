@@ -440,6 +440,14 @@
                     <label for="edit-penjelasan" class="block text-xs font-bold uppercase tracking-wider mb-1.5">Tindak Lanjut &amp; Penjelasan Resmi</label>
                     <textarea id="edit-penjelasan" rows="4" placeholder="Tuliskan tanggapan atau hasil tindak lanjut..." class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 bg-light text-sm focus:outline-none focus:border-primary"></textarea>
                 </div>
+                <div>
+                    <label for="edit-penjelasan-foto" class="block text-xs font-bold uppercase tracking-wider mb-1.5">Lampiran Foto Tindak Lanjut (Opsional)</label>
+                    <input type="file" id="edit-penjelasan-foto" accept="image/jpeg,image/png,image/webp" class="w-full text-xs text-stone-600 file:mr-3 file:py-2 file:px-3.5 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-primary file:text-white hover:file:bg-dark cursor-pointer">
+                    <div id="edit-foto-preview-wrap" class="hidden mt-2.5 space-y-2">
+                        <img id="edit-foto-preview" src="" alt="Pratinjau foto tindak lanjut" class="max-h-48 rounded-lg border border-stone-200 object-contain bg-light">
+                        <button type="button" id="edit-foto-clear" class="text-xs font-bold text-rose-600 hover:text-rose-800 cursor-pointer">Hapus Foto Lampiran</button>
+                    </div>
+                </div>
                 <div class="flex justify-end gap-2.5 pt-2">
                     <button type="button" id="cancel-edit-modal" class="px-5 py-2.5 rounded-xl border border-stone-200 text-xs font-bold hover:bg-stone-100 cursor-pointer">Batal</button>
                     <button type="submit" id="edit-submit-btn" class="px-5 py-2.5 rounded-xl bg-primary text-white text-xs font-bold hover:bg-dark cursor-pointer">Simpan Perubahan</button>
@@ -507,6 +515,7 @@
         let currentUserEmail = '';
         let saktiCache = [];
         let saktiDeletedCache = [];
+        let editFeedbackFotoData = '';
 
         const ROLE_LABELS = {
             super_admin: 'Super Admin',
@@ -733,6 +742,9 @@
             document.getElementById('edit-detail').textContent = item.detail;
             document.getElementById('edit-status').value = item.status;
             document.getElementById('edit-penjelasan').value = item.penjelasan || '';
+            document.getElementById('edit-penjelasan-foto').value = '';
+            editFeedbackFotoData = String(item.penjelasan_foto || '');
+            updateEditFotoPreview();
 
             const waWrap = document.getElementById('edit-wa-wrap');
             const waLink = document.getElementById('edit-wa-link');
@@ -977,6 +989,62 @@
         document.getElementById('sakti-search').addEventListener('input', renderSaktiTable);
         document.getElementById('sakti-filter').addEventListener('change', renderSaktiTable);
 
+        function updateEditFotoPreview() {
+            const wrap = document.getElementById('edit-foto-preview-wrap');
+            const img = document.getElementById('edit-foto-preview');
+            if (editFeedbackFotoData && (editFeedbackFotoData.startsWith('data:image/') || /^https:\/\/[^\s]+$/i.test(editFeedbackFotoData))) {
+                img.src = editFeedbackFotoData;
+                wrap.classList.remove('hidden');
+            } else {
+                img.src = '';
+                wrap.classList.add('hidden');
+            }
+        }
+
+        function compressImageToDataUrl(file, maxSize = 1200, quality = 0.8) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = (ev) => {
+                    const img = new Image();
+                    img.onload = () => {
+                        let { width, height } = img;
+                        if (width > maxSize || height > maxSize) {
+                            const ratio = Math.min(maxSize / width, maxSize / height);
+                            width = Math.round(width * ratio);
+                            height = Math.round(height * ratio);
+                        }
+                        const canvas = document.createElement('canvas');
+                        canvas.width = width;
+                        canvas.height = height;
+                        const ctx = canvas.getContext('2d');
+                        ctx.drawImage(img, 0, 0, width, height);
+                        resolve(canvas.toDataURL('image/jpeg', quality));
+                    };
+                    img.onerror = reject;
+                    img.src = String(ev.target.result || '');
+                };
+                reader.onerror = reject;
+                reader.readAsDataURL(file);
+            });
+        }
+
+        document.getElementById('edit-penjelasan-foto').addEventListener('change', async (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            try {
+                editFeedbackFotoData = await compressImageToDataUrl(file);
+                updateEditFotoPreview();
+            } catch {
+                showToast('Gagal memproses foto lampiran.', true);
+            }
+        });
+
+        document.getElementById('edit-foto-clear').addEventListener('click', () => {
+            editFeedbackFotoData = '';
+            document.getElementById('edit-penjelasan-foto').value = '';
+            updateEditFotoPreview();
+        });
+
         document.getElementById('edit-sakti-form').addEventListener('submit', async (e) => {
             e.preventDefault();
             const errBox = document.getElementById('edit-sakti-error');
@@ -993,7 +1061,12 @@
             try {
                 const { data: updatedRows, error } = await sbClient
                     .from('sakti_reports')
-                    .update({ status, penjelasan, updated_at: new Date().toISOString() })
+                    .update({
+                        status,
+                        penjelasan,
+                        penjelasan_foto: editFeedbackFotoData || null,
+                        updated_at: new Date().toISOString()
+                    })
                     .eq('id', id)
                     .select('id, status');
 

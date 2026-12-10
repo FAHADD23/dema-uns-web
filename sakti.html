@@ -278,8 +278,11 @@
                     <h4 class="text-xs text-primary font-bold uppercase tracking-wider mb-1.5">
                         Tindak Lanjut &amp; Penjelasan DEMA UNS
                     </h4>
-                    <div class="bg-stone-50 p-4 rounded-xl border border-stone-200">
+                    <div class="bg-stone-50 p-4 rounded-xl border border-stone-200 space-y-3">
                         <p id="modal-penjelasan" class="text-sm text-dark font-medium leading-relaxed whitespace-pre-wrap"></p>
+                        <div id="modal-penjelasan-foto-wrap" class="hidden pt-1">
+                            <img id="modal-penjelasan-foto" src="" alt="Dokumentasi tindak lanjut DEMA UNS" class="max-h-72 rounded-xl border border-stone-200 object-contain bg-white">
+                        </div>
                     </div>
                 </div>
             </div>
@@ -408,6 +411,17 @@
             document.getElementById('modal-judul').textContent = sanitizeText(item.judul);
             document.getElementById('modal-detail-teks').textContent = sanitizeText(item.detail);
             document.getElementById('modal-penjelasan').textContent = sanitizeText(item.penjelasan, 'Belum ada tanggapan atau penjelasan dari admin.');
+
+            const fotoWrap = document.getElementById('modal-penjelasan-foto-wrap');
+            const fotoImg = document.getElementById('modal-penjelasan-foto');
+            const fotoSrc = String(item.penjelasan_foto || '');
+            if (fotoSrc.startsWith('data:image/') || /^https:\/\/[^\s]+$/i.test(fotoSrc)) {
+                fotoImg.src = fotoSrc;
+                fotoWrap.classList.remove('hidden');
+            } else {
+                fotoImg.src = '';
+                fotoWrap.classList.add('hidden');
+            }
 
             const kategoriBadge = document.getElementById('modal-kategori');
             kategoriBadge.textContent = sanitizeText(item.jenis, 'Umum');
@@ -562,7 +576,7 @@
 
                 const { data: sbRows, error } = await sbClient
                     .from('sakti_public_reports')
-                    .select('token, tanggal, jenis, judul, status, detail, penjelasan')
+                    .select('token, tanggal, jenis, judul, status, detail, penjelasan, penjelasan_foto')
                     .order('tanggal', { ascending: false });
 
                 if (error) throw error;
@@ -582,7 +596,8 @@
                     judul: d.judul,
                     status: d.status,
                     detail: d.detail,
-                    penjelasan: d.penjelasan
+                    penjelasan: d.penjelasan,
+                    penjelasan_foto: d.penjelasan_foto
                 }));
 
                 globalDataLaporan = safeData;

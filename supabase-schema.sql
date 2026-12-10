@@ -173,6 +173,7 @@ create table if not exists public.sakti_reports (
     ktm_data text,
     status text not null default 'Verifikasi Admin' check (status in ('Verifikasi Admin', 'Proses', 'Selesai')),
     penjelasan text default '',
+    penjelasan_foto text,
     is_deleted boolean not null default false,
     deleted_at timestamptz,
     deleted_by_id uuid references auth.users(id) on delete set null,
@@ -184,6 +185,7 @@ create table if not exists public.sakti_reports (
 
 alter table public.sakti_reports
     add column if not exists ktm_data text,
+    add column if not exists penjelasan_foto text,
     add column if not exists is_deleted boolean not null default false,
     add column if not exists deleted_at timestamptz,
     add column if not exists deleted_by_id uuid references auth.users(id) on delete set null,
@@ -194,7 +196,7 @@ alter table public.sakti_reports
 alter table public.sakti_reports enable row level security;
 
 create or replace view public.sakti_public_reports as
-select id, token, tanggal, jenis, judul, detail, status, penjelasan
+select id, token, tanggal, jenis, judul, detail, status, penjelasan, penjelasan_foto
 from public.sakti_reports
 where coalesce(is_deleted, false) = false
 order by tanggal desc;
