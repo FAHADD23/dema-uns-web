@@ -559,20 +559,24 @@
                 const sbPromise = sbClient
                     ? sbClient.from('sakti_public_reports').select('token, tanggal, jenis, judul, status, detail, penjelasan')
                     : Promise.resolve({ data: [] });
+                const sbDeletedPromise = sbClient
+                    ? sbClient.from('sakti_deleted_tokens').select('token')
+                    : Promise.resolve({ data: [] });
                 const gasPromise = fetch(SCRIPT_URL, { method: 'GET', credentials: 'omit' })
                     .then(r => r.ok ? r.json() : [])
                     .catch(() => []);
 
-                const [sbRes, gasRes] = await Promise.all([sbPromise, gasPromise]);
+                const [sbRes, sbDelRes, gasRes] = await Promise.all([sbPromise, sbDeletedPromise, gasPromise]);
                 const sbRows = Array.isArray(sbRes?.data) ? sbRes.data : [];
+                const deletedTokens = new Set((Array.isArray(sbDelRes?.data) ? sbDelRes.data : []).map(x => x.token));
                 const gasRows = Array.isArray(gasRes) ? gasRes.slice().reverse() : [];
 
                 const byToken = new Map();
                 gasRows.forEach(d => {
-                    if (d && d.token) byToken.set(d.token, d);
+                    if (d && d.token && !deletedTokens.has(d.token)) byToken.set(d.token, d);
                 });
                 sbRows.forEach(d => {
-                    if (d && d.token) byToken.set(d.token, d);
+                    if (d && d.token && !deletedTokens.has(d.token)) byToken.set(d.token, d);
                 });
 
                 const merged = Array.from(byToken.values()).sort((a, b) => new Date(b.tanggal) - new Date(a.tanggal));

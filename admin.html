@@ -14,6 +14,57 @@
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Modal Konfirmasi Hapus SAKTi -->
+    <div id="delete-sakti-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/65 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-labelledby="del-sakti-title">
+        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md overflow-hidden border border-stone-200">
+            <div class="bg-rose-700 px-6 py-4 flex justify-between items-center text-white">
+                <h3 id="del-sakti-title" class="font-bold text-sm">Hapus Laporan SAKTi</h3>
+                <button type="button" id="close-delete-modal" aria-label="Tutup" class="text-white/80 hover:text-white p-1">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+            <form id="delete-sakti-form" class="p-6 space-y-4">
+                <input type="hidden" id="del-id">
+                <p class="text-xs text-stone-600 leading-relaxed">
+                    Laporan <strong id="del-token" class="font-mono text-dark"></strong> (<span id="del-judul" class="font-semibold text-dark"></span>) akan dipindahkan ke <strong>History Penghapusan</strong> dan disembunyikan dari publik. Nama Anda akan tercatat sebagai penghapus.
+                </p>
+                <div>
+                    <label for="del-reason" class="block text-xs font-bold uppercase tracking-wider mb-1.5">Alasan Penghapusan (Opsional)</label>
+                    <input type="text" id="del-reason" maxlength="200" placeholder="Contoh: Duplikat / Spam / Pengujian" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 bg-light text-sm focus:outline-none focus:border-primary">
+                </div>
+                <div class="flex justify-end gap-2.5 pt-2">
+                    <button type="button" id="cancel-delete-modal" class="px-4 py-2 rounded-xl border border-stone-200 text-xs font-bold hover:bg-stone-100 cursor-pointer">Batal</button>
+                    <button type="submit" class="px-4 py-2 rounded-xl bg-rose-700 hover:bg-rose-800 text-white text-xs font-bold cursor-pointer">Ya, Hapus Laporan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal History Penghapusan SAKTi -->
+    <div id="history-sakti-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/65 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-labelledby="history-sakti-title">
+        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-3xl overflow-hidden flex flex-col max-h-[88vh] border border-stone-200">
+            <div class="bg-primary px-6 py-4 flex justify-between items-center text-white shrink-0">
+                <div>
+                    <h3 id="history-sakti-title" class="font-bold text-base">History Penghapusan Laporan SAKTi</h3>
+                    <p class="text-[11px] text-accent/80">Catatan audit admin yang menghapus atau memulihkan laporan</p>
+                </div>
+                <button type="button" id="close-history-modal" aria-label="Tutup" class="text-white/70 hover:text-white p-1">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+            <div class="p-6 overflow-y-auto space-y-6">
+                <div>
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-stone-500 mb-3">Laporan Terhapus (Bisa Dipulihkan)</h4>
+                    <div id="deleted-reports-list" class="space-y-3"></div>
+                </div>
+                <div class="border-t border-stone-200 pt-5">
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-stone-500 mb-3">Log Aktivitas Penghapusan &amp; Pemulihan</h4>
+                    <div id="audit-logs-list" class="space-y-2.5"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <script>
         tailwind.config = {
             theme: {
@@ -114,15 +165,22 @@
                 </div>
             </div>
 
-            <div class="flex flex-col sm:flex-row gap-3 justify-between">
+            <div class="flex flex-col sm:flex-row gap-3 justify-between items-stretch sm:items-center">
                 <input type="text" id="sakti-search" placeholder="Cari token, nama, atau judul laporan..."
                     class="w-full sm:max-w-sm px-4 py-2.5 bg-white border border-stone-200 rounded-xl text-sm focus:outline-none focus:border-primary">
-                <select id="sakti-filter" class="px-4 py-2.5 bg-white border border-stone-200 rounded-xl text-sm font-medium text-stone-700 focus:outline-none focus:border-primary cursor-pointer">
-                    <option value="all">Semua Status</option>
-                    <option value="Verifikasi Admin">Verifikasi Admin</option>
-                    <option value="Proses">Proses</option>
-                    <option value="Selesai">Selesai</option>
-                </select>
+                <div class="flex items-center gap-2.5">
+                    <select id="sakti-filter" class="px-4 py-2.5 bg-white border border-stone-200 rounded-xl text-sm font-medium text-stone-700 focus:outline-none focus:border-primary cursor-pointer">
+                        <option value="all">Semua Status</option>
+                        <option value="Verifikasi Admin">Verifikasi Admin</option>
+                        <option value="Proses">Proses</option>
+                        <option value="Selesai">Selesai</option>
+                    </select>
+                    <button type="button" id="btn-sakti-history" class="inline-flex items-center gap-2 px-4 py-2.5 bg-white border border-stone-200 hover:border-primary text-dark hover:text-primary rounded-xl text-sm font-bold transition-colors cursor-pointer shrink-0">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        <span>History</span>
+                        <span id="history-count-badge" class="hidden px-1.5 py-0.5 text-[10px] rounded-full bg-rose-100 text-rose-700 font-extrabold">0</span>
+                    </button>
+                </div>
             </div>
 
             <div class="bg-white rounded-2xl border border-stone-200 shadow-sm overflow-hidden">
@@ -389,11 +447,65 @@
         </div>
     </div>
 
+    <!-- Modal Konfirmasi Hapus SAKTi -->
+    <div id="delete-sakti-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/65 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-labelledby="del-sakti-title">
+        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md overflow-hidden border border-stone-200">
+            <div class="bg-rose-700 px-6 py-4 flex justify-between items-center text-white">
+                <h3 id="del-sakti-title" class="font-bold text-sm">Hapus Laporan SAKTi</h3>
+                <button type="button" id="close-delete-modal" aria-label="Tutup" class="text-white/80 hover:text-white p-1">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+            <form id="delete-sakti-form" class="p-6 space-y-4">
+                <input type="hidden" id="del-id">
+                <p class="text-xs text-stone-600 leading-relaxed">
+                    Laporan <strong id="del-token" class="font-mono text-dark"></strong> (<span id="del-judul" class="font-semibold text-dark"></span>) akan dipindahkan ke <strong>History Penghapusan</strong> dan disembunyikan dari publik. Nama Anda akan tercatat sebagai penghapus.
+                </p>
+                <div>
+                    <label for="del-reason" class="block text-xs font-bold uppercase tracking-wider mb-1.5">Alasan Penghapusan (Opsional)</label>
+                    <input type="text" id="del-reason" maxlength="200" placeholder="Contoh: Duplikat / Spam / Pengujian" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 bg-light text-sm focus:outline-none focus:border-primary">
+                </div>
+                <div class="flex justify-end gap-2.5 pt-2">
+                    <button type="button" id="cancel-delete-modal" class="px-4 py-2 rounded-xl border border-stone-200 text-xs font-bold hover:bg-stone-100 cursor-pointer">Batal</button>
+                    <button type="submit" class="px-4 py-2 rounded-xl bg-rose-700 hover:bg-rose-800 text-white text-xs font-bold cursor-pointer">Ya, Hapus Laporan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal History Penghapusan SAKTi -->
+    <div id="history-sakti-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/65 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-labelledby="history-sakti-title">
+        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-3xl overflow-hidden flex flex-col max-h-[88vh] border border-stone-200">
+            <div class="bg-primary px-6 py-4 flex justify-between items-center text-white shrink-0">
+                <div>
+                    <h3 id="history-sakti-title" class="font-bold text-base">History Penghapusan Laporan SAKTi</h3>
+                    <p class="text-[11px] text-accent/80">Catatan audit admin yang menghapus atau memulihkan laporan</p>
+                </div>
+                <button type="button" id="close-history-modal" aria-label="Tutup" class="text-white/70 hover:text-white p-1">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+            <div class="p-6 overflow-y-auto space-y-6">
+                <div>
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-stone-500 mb-3">Laporan Terhapus (Bisa Dipulihkan)</h4>
+                    <div id="deleted-reports-list" class="space-y-3"></div>
+                </div>
+                <div class="border-t border-stone-200 pt-5">
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-stone-500 mb-3">Log Aktivitas Penghapusan &amp; Pemulihan</h4>
+                    <div id="audit-logs-list" class="space-y-2.5"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <script>
         let sbClient = null;
         let currentUserId = null;
         let currentUserRole = 'komisi_2';
+        let currentUserName = '';
+        let currentUserEmail = '';
         let saktiCache = [];
+        let saktiDeletedCache = [];
 
         const ROLE_LABELS = {
             super_admin: 'Super Admin',
@@ -484,6 +596,8 @@
 
             currentUserId = adminRow.user_id;
             currentUserRole = adminRow.role || 'komisi_2';
+            currentUserName = adminRow.nama || 'Admin';
+            currentUserEmail = adminRow.email || '';
             const roleLabel = ROLE_LABELS[currentUserRole] || currentUserRole;
 
             document.getElementById('admin-identity').textContent = `${adminRow.nama} — ${adminRow.jabatan} (${roleLabel})`;
@@ -563,7 +677,13 @@
                 if (refreshed) rows = refreshed;
             }
 
-            saktiCache = rows;
+            saktiCache = rows.filter(r => !r.is_deleted);
+            saktiDeletedCache = rows.filter(r => Boolean(r.is_deleted));
+            const badge = document.getElementById('history-count-badge');
+            if (badge) {
+                badge.textContent = String(saktiDeletedCache.length);
+                badge.classList.toggle('hidden', saktiDeletedCache.length === 0);
+            }
             renderSaktiTable();
         }
 
@@ -622,12 +742,23 @@
 
                 const tdAksi = document.createElement('td');
                 tdAksi.className = 'p-4 text-center';
+                const btnWrap = document.createElement('div');
+                btnWrap.className = 'inline-flex items-center gap-1.5';
+
                 const btn = document.createElement('button');
                 btn.type = 'button';
                 btn.className = 'px-3 py-1.5 rounded-lg bg-primary text-white text-xs font-bold hover:bg-dark cursor-pointer';
                 btn.textContent = 'Kelola';
                 btn.addEventListener('click', () => openEditSakti(item));
-                tdAksi.appendChild(btn);
+
+                const btnDel = document.createElement('button');
+                btnDel.type = 'button';
+                btnDel.className = 'px-3 py-1.5 rounded-lg bg-rose-50 text-rose-700 border border-rose-200 text-xs font-bold hover:bg-rose-600 hover:text-white transition-colors cursor-pointer';
+                btnDel.textContent = 'Hapus';
+                btnDel.addEventListener('click', () => openDeleteSakti(item));
+
+                btnWrap.append(btn, btnDel);
+                tdAksi.appendChild(btnWrap);
 
                 tr.append(tdToken, tdPelapor, tdJenis, tdJudul, tdStatus, tdAksi);
                 tbody.appendChild(tr);
@@ -695,6 +826,194 @@
 
         document.getElementById('close-edit-modal').addEventListener('click', closeEditModal);
         document.getElementById('cancel-edit-modal').addEventListener('click', closeEditModal);
+
+        // === HAPUS & HISTORY SAKTi ===
+        function openDeleteSakti(item) {
+            document.getElementById('del-id').value = item.id;
+            document.getElementById('del-token').textContent = item.token;
+            document.getElementById('del-judul').textContent = item.judul;
+            document.getElementById('del-reason').value = '';
+            const modal = document.getElementById('delete-sakti-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeDeleteSakti() {
+            const modal = document.getElementById('delete-sakti-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        document.getElementById('close-delete-modal').addEventListener('click', closeDeleteSakti);
+        document.getElementById('cancel-delete-modal').addEventListener('click', closeDeleteSakti);
+
+        document.getElementById('delete-sakti-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const id = document.getElementById('del-id').value;
+            const reason = document.getElementById('del-reason').value.trim();
+            const item = saktiCache.find(x => String(x.id) === String(id));
+            if (!item) return;
+
+            const nowIso = new Date().toISOString();
+            const { error } = await sbClient
+                .from('sakti_reports')
+                .update({
+                    is_deleted: true,
+                    deleted_at: nowIso,
+                    deleted_by_id: currentUserId,
+                    deleted_by_name: currentUserName,
+                    deleted_by_email: currentUserEmail,
+                    deleted_reason: reason
+                })
+                .eq('id', id);
+
+            if (error) {
+                showToast('Gagal menghapus laporan SAKTi.', true);
+                return;
+            }
+
+            await sbClient.from('sakti_audit_logs').insert({
+                action: 'DELETE',
+                report_id: item.id,
+                report_token: item.token,
+                report_title: item.judul,
+                actor_id: currentUserId,
+                actor_name: currentUserName,
+                actor_email: currentUserEmail,
+                actor_role: ROLE_LABELS[currentUserRole] || currentUserRole,
+                reason
+            });
+
+            closeDeleteSakti();
+            showToast(`Laporan ${item.token} dipindahkan ke History.`);
+            await loadSakti();
+        });
+
+        async function openHistorySakti() {
+            const modal = document.getElementById('history-sakti-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+
+            const delList = document.getElementById('deleted-reports-list');
+            delList.innerHTML = '';
+            if (saktiDeletedCache.length === 0) {
+                const p = document.createElement('p');
+                p.className = 'text-xs text-stone-500';
+                p.textContent = 'Belum ada laporan yang dihapus.';
+                delList.appendChild(p);
+            } else {
+                saktiDeletedCache.forEach(item => {
+                    const card = document.createElement('div');
+                    card.className = 'p-4 rounded-xl bg-light border border-stone-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3';
+
+                    const info = document.createElement('div');
+                    const title = document.createElement('h5');
+                    title.className = 'text-sm font-bold text-dark';
+                    title.textContent = `${item.token} — ${item.judul}`;
+                    const meta = document.createElement('p');
+                    meta.className = 'text-xs text-rose-700 font-semibold mt-0.5';
+                    const tgl = item.deleted_at ? new Date(item.deleted_at).toLocaleString('id-ID') : '-';
+                    meta.textContent = `Dihapus oleh: ${item.deleted_by_name || '-'} (${item.deleted_by_email || '-'}) • ${tgl}`;
+                    info.append(title, meta);
+
+                    if (item.deleted_reason) {
+                        const rsn = document.createElement('p');
+                        rsn.className = 'text-xs text-stone-600 mt-1';
+                        rsn.textContent = `Alasan: ${item.deleted_reason}`;
+                        info.appendChild(rsn);
+                    }
+
+                    const restoreBtn = document.createElement('button');
+                    restoreBtn.type = 'button';
+                    restoreBtn.className = 'px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shrink-0 cursor-pointer';
+                    restoreBtn.textContent = 'Pulihkan';
+                    restoreBtn.addEventListener('click', async () => {
+                        const { error } = await sbClient
+                            .from('sakti_reports')
+                            .update({
+                                is_deleted: false,
+                                deleted_at: null,
+                                deleted_by_id: null,
+                                deleted_by_name: null,
+                                deleted_by_email: null,
+                                deleted_reason: null
+                            })
+                            .eq('id', item.id);
+                        if (error) return showToast('Gagal memulihkan laporan.', true);
+
+                        await sbClient.from('sakti_audit_logs').insert({
+                            action: 'RESTORE',
+                            report_id: item.id,
+                            report_token: item.token,
+                            report_title: item.judul,
+                            actor_id: currentUserId,
+                            actor_name: currentUserName,
+                            actor_email: currentUserEmail,
+                            actor_role: ROLE_LABELS[currentUserRole] || currentUserRole,
+                            reason: 'Dipulihkan dari History'
+                        });
+
+                        showToast(`Laporan ${item.token} berhasil dipulihkan.`);
+                        await loadSakti();
+                        openHistorySakti();
+                    });
+
+                    card.append(info, restoreBtn);
+                    delList.appendChild(card);
+                });
+            }
+
+            const logList = document.getElementById('audit-logs-list');
+            logList.innerHTML = '<p class="text-xs text-stone-400">Memuat riwayat...</p>';
+            const { data: logs, error: logErr } = await sbClient
+                .from('sakti_audit_logs')
+                .select('*')
+                .order('created_at', { ascending: false })
+                .limit(50);
+
+            logList.innerHTML = '';
+            if (logErr || !logs || logs.length === 0) {
+                const p = document.createElement('p');
+                p.className = 'text-xs text-stone-500';
+                p.textContent = 'Belum ada catatan riwayat.';
+                logList.appendChild(p);
+                return;
+            }
+
+            logs.forEach(log => {
+                const row = document.createElement('div');
+                row.className = 'p-3 rounded-xl bg-stone-50 border border-stone-200 text-xs flex flex-col sm:flex-row sm:items-center justify-between gap-1';
+                const left = document.createElement('div');
+                const badge = log.action === 'DELETE' ? 'HAPUS' : 'PULIHKAN';
+                const badgeCls = log.action === 'DELETE' ? 'text-rose-700 font-extrabold' : 'text-emerald-700 font-extrabold';
+                const strong = document.createElement('span');
+                strong.className = badgeCls;
+                strong.textContent = `[${badge}] `;
+                const txt = document.createElement('span');
+                txt.textContent = `${log.report_token} (${log.report_title}) oleh ${log.actor_name} (${log.actor_role})`;
+                left.append(strong, txt);
+                if (log.reason) {
+                    const r = document.createElement('p');
+                    r.className = 'text-[11px] text-stone-500 mt-0.5';
+                    r.textContent = `Catatan: ${log.reason}`;
+                    left.appendChild(r);
+                }
+                const right = document.createElement('span');
+                right.className = 'text-[11px] text-stone-400 shrink-0';
+                right.textContent = new Date(log.created_at).toLocaleString('id-ID');
+                row.append(left, right);
+                logList.appendChild(row);
+            });
+        }
+
+        function closeHistorySakti() {
+            const modal = document.getElementById('history-sakti-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        document.getElementById('btn-sakti-history').addEventListener('click', openHistorySakti);
+        document.getElementById('close-history-modal').addEventListener('click', closeHistorySakti);
         document.getElementById('sakti-search').addEventListener('input', renderSaktiTable);
         document.getElementById('sakti-filter').addEventListener('change', renderSaktiTable);
 
