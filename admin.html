@@ -340,10 +340,15 @@
                         <input type="text" id="hk-cabut" placeholder="-" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 bg-light text-sm focus:outline-none focus:border-primary">
                     </div>
                     <div>
-                        <label for="hk-file" class="block text-xs font-bold uppercase tracking-wider mb-1.5">Path / URL PDF</label>
-                        <input type="text" id="hk-file" placeholder="assets/UU_KBM_UNS_NO_1_TAHUN_2026.pdf atau https://..." required class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 bg-light text-sm focus:outline-none focus:border-primary">
+                        <label for="hk-file-upload" class="block text-xs font-bold uppercase tracking-wider mb-1.5">Unggah File PDF</label>
+                        <input type="file" id="hk-file-upload" accept=".pdf,application/pdf" class="w-full text-xs text-stone-600 file:mr-3 file:py-2 file:px-3.5 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-primary file:text-white hover:file:bg-dark cursor-pointer">
+                        <p class="text-[11px] text-stone-500 mt-1">Pilih file PDF langsung dari perangkat Anda, atau isi tautan manual di bawah jika file sudah di-host.</p>
                     </div>
-                    <button type="submit" class="w-full bg-primary hover:bg-dark text-white font-bold py-3 rounded-xl text-sm transition-colors cursor-pointer">
+                    <div>
+                        <label for="hk-file" class="block text-xs font-bold uppercase tracking-wider mb-1.5">Atau Path / URL PDF (Opsional)</label>
+                        <input type="text" id="hk-file" placeholder="assets/UU_KBM_UNS_NO_1_TAHUN_2026.pdf atau https://..." class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 bg-light text-sm focus:outline-none focus:border-primary">
+                    </div>
+                    <button type="submit" id="hk-submit-btn" class="w-full bg-primary hover:bg-dark text-white font-bold py-3 rounded-xl text-sm transition-colors cursor-pointer">
                         Simpan Produk Hukum
                     </button>
                 </form>
@@ -1339,34 +1344,89 @@
             });
         }
 
+        function readFileAsDataUrl(file) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = () => resolve(String(reader.result || ''));
+                reader.onerror = reject;
+                reader.readAsDataURL(file);
+            });
+        }
+
         document.getElementById('hukum-form').addEventListener('submit', async (e) => {
             e.preventDefault();
-            const cat = document.getElementById('hk-cat').value;
-            const catLabel = HUKUM_CAT_LABELS[cat] || cat;
-            const tglCard = document.getElementById('hk-tgl-card').value.trim();
-            const title = document.getElementById('hk-title').value.trim();
-            const subtitle = document.getElementById('hk-subtitle').value.trim();
+            const submitBtn = document.getElementById('hk-submit-btn');
+            const fileInput = document.getElementById('hk-file-upload');
+            const manualUrl = document.getElementById('hk-file').value.trim();
+            const file = fileInput.files[0];
 
-            const payload = {
-                cat,
-                cat_label: catLabel,
-                status: document.getElementById('hk-status').value,
-                title,
-                subtitle,
-                description: document.getElementById('hk-desc').value.trim(),
-                tanggal_card: tglCard,
-                jenis: catLabel,
-                tanggal: tglCard,
-                ttd: document.getElementById('hk-ttd').value.trim(),
-                cabut: document.getElementById('hk-cabut').value.trim() || '-',
-                file_url: document.getElementById('hk-file').value.trim(),
-                keywords: `${title} ${subtitle} ${catLabel}`.toLowerCase()
-            };
-            const { error } = await sbClient.from('legal_products').insert(payload);
-            if (error) return showToast('Gagal menambahkan produk hukum.', true);
-            e.target.reset();
-            showToast('Produk hukum berhasil ditambahkan.');
-            loadLegalProducts();
+            if (!file && !manualUrl) {
+                return showToast('Pilih file PDF untuk diunggah atau isi Path/URL PDF.', true);
+            }
+
+            if (file && file.type !== 'application/pdf' && !file.name.toLowerCase().endsWith('.pdf')) {
+                return showToast('File harus berformat PDF.', true);
+            }
+
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Mengunggah & Menyimpan...';
+
+            try {
+                let finalFileUrl = manualUrl;
+
+                if (file) {
+                    const safeName = `${Date.now()}-${file.name.replace(/[^a-zA-Z0-9._-]/g, '_')}`;
+                    const { error: upErr } = await sbClient.storage
+                        .from('legal-pdfs')
+                        .upload(safeName, file, { contentType: 'application/pdf', upsert: false });
+
+                    if (!upErr) {
+                        const { data: pubData } = sbClient.storage.from('legal-pdfs').getPublicUrl(safeName);
+                        finalFileUrl = pubData.publicUrl;
+                    } else {
+                        if (file.size > 5 * 1024 * 1024) {
+                            showToast('Gagal upload ke Storage dan ukuran file > 5 MB. Pastikan bucket legal-pdfs sudah dibuat di SQL Editor.', true);
+                            return;
+                        }
+                        finalFileUrl = await readFileAsDataUrl(file);
+                    }
+                }
+
+                const cat = document.getElementById('hk-cat').value;
+                const catLabel = HUKUM_CAT_LABELS[cat] || cat;
+                const tglCard = document.getElementById('hk-tgl-card').value.trim();
+                const title = document.getElementById('hk-title').value.trim();
+                const subtitle = document.getElementById('hk-subtitle').value.trim();
+
+                const payload = {
+                    cat,
+                    cat_label: catLabel,
+                    status: document.getElementById('hk-status').value,
+                    title,
+                    subtitle,
+                    description: document.getElementById('hk-desc').value.trim(),
+                    tanggal_card: tglCard,
+                    jenis: catLabel,
+                    tanggal: tglCard,
+                    ttd: document.getElementById('hk-ttd').value.trim(),
+                    cabut: document.getElementById('hk-cabut').value.trim() || '-',
+                    file_url: finalFileUrl,
+                    keywords: `${title} ${subtitle} ${catLabel}`.toLowerCase()
+                };
+                const { error } = await sbClient.from('legal_products').insert(payload);
+                if (error) {
+                    showToast('Gagal menambahkan produk hukum.', true);
+                    return;
+                }
+                e.target.reset();
+                showToast('Produk hukum berhasil ditambahkan.');
+                loadLegalProducts();
+            } catch {
+                showToast('Terjadi kesalahan saat mengunggah file PDF.', true);
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Simpan Produk Hukum';
+            }
         });
 
         // === KELOLA ADMIN (SUPER ADMIN) ===

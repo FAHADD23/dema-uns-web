@@ -373,3 +373,26 @@ select * from (values
     (date '2026-09-26', '09.00 WIB', 'Ruang Sidang Utama', 'Sidang Paripurna II DEMA UNS', 'Sidang penetapan ketetapan dan evaluasi agenda strategis DEMA UNS.')
 ) as v(event_date, time_label, location, title, description)
 where not exists (select 1 from public.agendas);
+
+-- 8. Storage Bucket untuk Upload File PDF Produk Hukum (Komisi 1 & Super Admin)
+insert into storage.buckets (id, name, public)
+values ('legal-pdfs', 'legal-pdfs', true)
+on conflict (id) do update set public = true;
+
+drop policy if exists "Publik dapat mengunduh PDF produk hukum" on storage.objects;
+create policy "Publik dapat mengunduh PDF produk hukum"
+    on storage.objects for select
+    to anon, authenticated
+    using (bucket_id = 'legal-pdfs');
+
+drop policy if exists "Komisi 1 dan Super Admin dapat upload PDF produk hukum" on storage.objects;
+create policy "Komisi 1 dan Super Admin dapat upload PDF produk hukum"
+    on storage.objects for insert
+    to authenticated
+    with check (bucket_id = 'legal-pdfs' and public.has_any_role(array['super_admin', 'komisi_1']));
+
+drop policy if exists "Komisi 1 dan Super Admin dapat hapus PDF produk hukum" on storage.objects;
+create policy "Komisi 1 dan Super Admin dapat hapus PDF produk hukum"
+    on storage.objects for delete
+    to authenticated
+    using (bucket_id = 'legal-pdfs' and public.has_any_role(array['super_admin', 'komisi_1']));
