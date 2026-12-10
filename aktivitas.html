@@ -19,8 +19,14 @@
                     sans: ['Plus Jakarta Sans', 'sans-serif'],
                     serif: ['Playfair Display', 'serif']
                 },
-                extend: {
-                    colors: {
+                                extend: {
+                    fontSize: {
+                    xs: ['0.8125rem', { lineHeight: '1.25rem' }],
+                    sm: ['0.9375rem', { lineHeight: '1.45rem' }],
+                    base: ['1.0625rem', { lineHeight: '1.65rem' }],
+                    lg: ['1.1875rem', { lineHeight: '1.75rem' }]
+                },
+                colors: {
                         primary: '#7F011F',
                         accent: '#F5EBD0',
                         dark: '#22030A',
@@ -49,7 +55,7 @@
                 <img src="assets/logo-dema.png" alt="Logo DEMA UNS" class="w-9 h-9 object-contain">
                 <div class="hidden sm:block leading-tight">
                     <span class="block text-white font-bold text-sm tracking-wide">DEMA UNS</span>
-                    <span class="block text-accent/80 text-[11px]">Parlemen Berdikari 2026</span>
+                    <span class="block text-accent/80 text-xs">Parlemen Berdikari 2026</span>
                 </div>
             </a>
 
@@ -90,7 +96,7 @@
 
         <div id="mobile-menu" class="hidden md:hidden mt-2 bg-primary/95 backdrop-blur-xl border border-white/15 rounded-2xl p-4 shadow-xl flex-col gap-1.5 text-white text-sm font-medium">
             <a href="/" class="px-3 py-2 rounded-lg hover:bg-white/10">Beranda</a>
-            <div class="px-3 pt-2 pb-1 text-[11px] text-accent/70 font-semibold uppercase tracking-wider border-t border-white/10 mt-1">Struktur &amp; Anggota</div>
+            <div class="px-3 pt-2 pb-1 text-xs text-accent/70 font-semibold uppercase tracking-wider border-t border-white/10 mt-1">Struktur &amp; Anggota</div>
             <a href="/ketua-umum" class="px-3 py-1.5 text-xs text-white/90 hover:text-accent">Ketua Umum</a>
             <a href="/sekjen" class="px-3 py-1.5 text-xs text-white/90 hover:text-accent">Sekretaris Jenderal</a>
             <a href="/komisi-1" class="px-3 py-1.5 text-xs text-white/90 hover:text-accent">Komisi 1 (Legislasi)</a>
@@ -137,7 +143,7 @@
             <div class="mb-14">
                 <div class="bg-white rounded-2xl shadow-sm border border-stone-200 overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-center">
                     <div class="lg:col-span-5 bg-stone-100 p-6 sm:p-8 flex items-center justify-center relative min-h-[260px]">
-                        <span class="absolute top-4 left-4 z-10 bg-primary text-accent text-[11px] font-bold px-3 py-1 rounded-md">
+                        <span class="absolute top-4 left-4 z-10 bg-primary text-accent text-xs font-bold px-3 py-1 rounded-md">
                             SOROTAN UTAMA
                         </span>
                         <div class="w-full max-w-[280px] aspect-square rounded-xl overflow-hidden shadow-md border border-stone-200">
@@ -198,7 +204,7 @@
                 <article data-cat="umum" class="bg-white rounded-2xl shadow-sm border border-stone-200 overflow-hidden flex flex-col hover:shadow-md transition-shadow">
                     <div class="relative h-48 overflow-hidden bg-dark">
                         <img src="assets/pleno-tengah.webp" alt="Pleno Tengah DEMA UNS 2026" loading="lazy" decoding="async" class="w-full h-full object-cover">
-                        <span class="absolute top-3 left-3 bg-primary/95 text-accent text-[11px] font-semibold px-3 py-1 rounded-md">Agenda Umum</span>
+                        <span class="absolute top-3 left-3 bg-primary/95 text-accent text-xs font-semibold px-3 py-1 rounded-md">Agenda Umum</span>
                     </div>
                     <div class="p-5 flex flex-col flex-1 justify-between">
                         <div>
@@ -221,7 +227,7 @@
                 <article data-cat="aspirasi" class="bg-white rounded-2xl shadow-sm border border-stone-200 overflow-hidden flex flex-col hover:shadow-md transition-shadow">
                     <div class="relative h-48 overflow-hidden bg-dark">
                         <img src="assets/serap-aspirasi-fk.webp" alt="Serap Aspirasi Fakultas Kedokteran UNS" loading="lazy" decoding="async" class="w-full h-full object-cover">
-                        <span class="absolute top-3 left-3 bg-primary/95 text-accent text-[11px] font-semibold px-3 py-1 rounded-md">Komisi 2 Aspirasi</span>
+                        <span class="absolute top-3 left-3 bg-primary/95 text-accent text-xs font-semibold px-3 py-1 rounded-md">Komisi 2 Aspirasi</span>
                     </div>
                     <div class="p-5 flex flex-col flex-1 justify-between">
                         <div>
@@ -244,7 +250,7 @@
                 <article data-cat="pengawasan" class="bg-white rounded-2xl shadow-sm border border-stone-200 overflow-hidden flex flex-col hover:shadow-md transition-shadow">
                     <div class="relative h-48 overflow-hidden bg-dark">
                         <img src="assets/sarasehan.webp" alt="Sarasehan DEMA UNS x BEM UNS 2026" loading="lazy" decoding="async" class="w-full h-full object-cover">
-                        <span class="absolute top-3 left-3 bg-primary/95 text-accent text-[11px] font-semibold px-3 py-1 rounded-md">Komisi 3 Pengawasan</span>
+                        <span class="absolute top-3 left-3 bg-primary/95 text-accent text-xs font-semibold px-3 py-1 rounded-md">Komisi 3 Pengawasan</span>
                     </div>
                     <div class="p-5 flex flex-col flex-1 justify-between">
                         <div>
@@ -267,7 +273,7 @@
                 <article data-cat="aspirasi" class="bg-white rounded-2xl shadow-sm border border-stone-200 overflow-hidden flex flex-col hover:shadow-md transition-shadow">
                     <div class="relative h-48 overflow-hidden bg-dark">
                         <img src="assets/sambangfkip.webp" alt="Sambang Fakultas DEMA UNS x DEMA FKIP UNS" loading="lazy" decoding="async" class="w-full h-full object-cover">
-                        <span class="absolute top-3 left-3 bg-primary/95 text-accent text-[11px] font-semibold px-3 py-1 rounded-md">Komisi 2 Aspirasi</span>
+                        <span class="absolute top-3 left-3 bg-primary/95 text-accent text-xs font-semibold px-3 py-1 rounded-md">Komisi 2 Aspirasi</span>
                     </div>
                     <div class="p-5 flex flex-col flex-1 justify-between">
                         <div>
@@ -290,7 +296,7 @@
                 <article data-cat="po" class="bg-white rounded-2xl shadow-sm border border-stone-200 overflow-hidden flex flex-col hover:shadow-md transition-shadow">
                     <div class="relative h-48 overflow-hidden bg-dark">
                         <img src="assets/untar.webp" alt="Studi Banding DEMA UNS x DPM UNTAR" loading="lazy" decoding="async" class="w-full h-full object-cover">
-                        <span class="absolute top-3 left-3 bg-primary/95 text-accent text-[11px] font-semibold px-3 py-1 rounded-md">Biro PO</span>
+                        <span class="absolute top-3 left-3 bg-primary/95 text-accent text-xs font-semibold px-3 py-1 rounded-md">Biro PO</span>
                     </div>
                     <div class="p-5 flex flex-col flex-1 justify-between">
                         <div>
@@ -313,7 +319,7 @@
                 <article data-cat="legislasi" class="bg-white rounded-2xl shadow-sm border border-stone-200 overflow-hidden flex flex-col hover:shadow-md transition-shadow">
                     <div class="relative h-48 overflow-hidden bg-dark">
                         <img src="assets/paripurna1.webp" alt="Sidang Paripurna I DEMA UNS 2026" loading="lazy" decoding="async" class="w-full h-full object-cover">
-                        <span class="absolute top-3 left-3 bg-primary/95 text-accent text-[11px] font-semibold px-3 py-1 rounded-md">Komisi 1 Legislasi</span>
+                        <span class="absolute top-3 left-3 bg-primary/95 text-accent text-xs font-semibold px-3 py-1 rounded-md">Komisi 1 Legislasi</span>
                     </div>
                     <div class="p-5 flex flex-col flex-1 justify-between">
                         <div>
@@ -395,26 +401,26 @@
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
                 </button>
             </div>
-            <p class="text-[11px] text-white/80 leading-snug">Hubungi narahubung kami melalui WhatsApp untuk pertanyaan kelembagaan:</p>
+            <p class="text-xs text-white/80 leading-snug">Hubungi narahubung kami melalui WhatsApp untuk pertanyaan kelembagaan:</p>
             <a href="https://wa.me/6283136037431?text=Halo%20Jasmine,%20saya%20ingin%20bertanya%20seputar%20DEMA%20UNS" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between bg-white/10 hover:bg-white/15 border border-white/10 p-2.5 rounded-xl transition-colors">
                 <div class="flex items-center gap-2.5">
                     <div class="w-8 h-8 rounded-lg bg-accent/20 flex items-center justify-center font-bold text-accent text-xs">J</div>
                     <div>
                         <h5 class="text-xs font-bold text-white">Jasmine</h5>
-                        <p class="text-[10px] text-white/70">Humas &amp; Kelembagaan</p>
+                        <p class="text-xs text-white/70">Humas &amp; Kelembagaan</p>
                     </div>
                 </div>
-                <span class="bg-emerald-600 text-white text-[10px] font-semibold px-2.5 py-1 rounded-md">Hubungi</span>
+                <span class="bg-emerald-600 text-white text-xs font-semibold px-2.5 py-1 rounded-md">Hubungi</span>
             </a>
             <a href="https://wa.me/6285282821923?text=Halo%20Naufal,%20saya%20ingin%20bertanya%20seputar%20DEMA%20UNS" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between bg-white/10 hover:bg-white/15 border border-white/10 p-2.5 rounded-xl transition-colors">
                 <div class="flex items-center gap-2.5">
                     <div class="w-8 h-8 rounded-lg bg-accent/20 flex items-center justify-center font-bold text-accent text-xs">N</div>
                     <div>
                         <h5 class="text-xs font-bold text-white">Naufal</h5>
-                        <p class="text-[10px] text-white/70">Presidium</p>
+                        <p class="text-xs text-white/70">Presidium</p>
                     </div>
                 </div>
-                <span class="bg-emerald-600 text-white text-[10px] font-semibold px-2.5 py-1 rounded-md">Hubungi</span>
+                <span class="bg-emerald-600 text-white text-xs font-semibold px-2.5 py-1 rounded-md">Hubungi</span>
             </a>
         </div>
         <button type="button" onclick="toggleWaPanel()" class="bg-primary hover:bg-dark border border-accent/60 text-white px-4 py-3 rounded-full shadow-lg flex items-center gap-2 transition-colors">
@@ -498,7 +504,7 @@
                     img.decoding = 'async';
                     img.className = 'w-full h-full object-cover';
                     const badge = document.createElement('span');
-                    badge.className = 'absolute top-3 left-3 bg-primary/95 text-accent text-[11px] font-semibold px-3 py-1 rounded-md';
+                    badge.className = 'absolute top-3 left-3 bg-primary/95 text-accent text-xs font-semibold px-3 py-1 rounded-md';
                     badge.textContent = act.badge_label;
                     media.append(img, badge);
 

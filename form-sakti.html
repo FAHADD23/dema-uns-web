@@ -19,8 +19,14 @@
                     sans: ['Plus Jakarta Sans', 'sans-serif'],
                     serif: ['Playfair Display', 'serif']
                 },
-                extend: {
-                    colors: {
+                                extend: {
+                    fontSize: {
+                    xs: ['0.8125rem', { lineHeight: '1.25rem' }],
+                    sm: ['0.9375rem', { lineHeight: '1.45rem' }],
+                    base: ['1.0625rem', { lineHeight: '1.65rem' }],
+                    lg: ['1.1875rem', { lineHeight: '1.75rem' }]
+                },
+                colors: {
                         primary: '#7F011F',
                         accent: '#F5EBD0',
                         dark: '#22030A',
@@ -61,7 +67,7 @@
                         <img src="assets/logo-dema.png" alt="Logo DEMA UNS" class="w-full h-full object-contain">
                     </div>
                     <div>
-                        <span class="text-accent text-[11px] font-bold uppercase tracking-wider block">Saluran Aspirasi &amp; Keluhan Terintegrasi</span>
+                        <span class="text-accent text-xs font-bold uppercase tracking-wider block">Saluran Aspirasi &amp; Keluhan Terintegrasi</span>
                         <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight mt-0.5">Formulir Pengaduan SAKTi</h1>
                     </div>
                 </div>
@@ -139,7 +145,7 @@
                     <label for="ktm" class="block text-xs font-bold text-dark uppercase tracking-wider mb-2">Unggah Foto / Scan KTM <span class="text-rose-600">*</span></label>
                     <div class="border border-dashed border-stone-300 rounded-xl p-4 bg-light">
                         <input type="file" id="ktm" accept=".jpg,.jpeg,.png,.webp,.pdf,image/jpeg,image/png,image/webp,application/pdf" class="w-full text-xs text-stone-600 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-primary file:text-white hover:file:bg-dark transition-colors cursor-pointer" required>
-                        <p class="text-[11px] text-stone-500 mt-2">Format yang diizinkan: JPG, PNG, WebP, atau PDF (Maksimal 2 MB).</p>
+                        <p class="text-xs text-stone-500 mt-2">Format yang diizinkan: JPG, PNG, WebP, atau PDF (Maksimal 2 MB).</p>
                     </div>
                 </div>
 
@@ -170,7 +176,7 @@
                 <div>
                     <label for="link-bukti" class="block text-xs font-bold text-dark uppercase tracking-wider mb-2">Tautan Bukti Pendukung (Opsional)</label>
                     <input type="url" id="link-bukti" maxlength="300" placeholder="https://drive.google.com/..." class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 focus:outline-none focus:border-primary bg-light text-sm">
-                    <p class="text-[11px] text-stone-500 mt-1">Wajib menggunakan protokol aman (https://) apabila menyertakan tautan Google Drive atau dokumen cloud.</p>
+                    <p class="text-xs text-stone-500 mt-1">Wajib menggunakan protokol aman (https://) apabila menyertakan tautan Google Drive atau dokumen cloud.</p>
                 </div>
 
                 <!-- Tombol Kirim -->

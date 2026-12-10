@@ -46,7 +46,7 @@
             <div class="bg-primary px-6 py-4 flex justify-between items-center text-white shrink-0">
                 <div>
                     <h3 id="history-sakti-title" class="font-bold text-base">History Penghapusan Laporan SAKTi</h3>
-                    <p class="text-[11px] text-accent/80">Laporan terhapus hanya dapat dipulihkan dalam 2 hari (48 jam), lalu otomatis dihapus permanen.</p>
+                    <p class="text-xs text-accent/80">Laporan terhapus hanya dapat dipulihkan dalam 2 hari (48 jam), lalu otomatis dihapus permanen.</p>
                 </div>
                 <button type="button" id="close-history-modal" aria-label="Tutup" class="text-white/70 hover:text-white p-1">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
@@ -72,8 +72,14 @@
                     sans: ['Plus Jakarta Sans', 'sans-serif'],
                     serif: ['Playfair Display', 'serif']
                 },
-                extend: {
-                    colors: {
+                                extend: {
+                    fontSize: {
+                    xs: ['0.8125rem', { lineHeight: '1.25rem' }],
+                    sm: ['0.9375rem', { lineHeight: '1.45rem' }],
+                    base: ['1.0625rem', { lineHeight: '1.65rem' }],
+                    lg: ['1.1875rem', { lineHeight: '1.75rem' }]
+                },
+                colors: {
                         primary: '#7F011F',
                         accent: '#F5EBD0',
                         dark: '#22030A',
@@ -109,7 +115,7 @@
                 <img src="assets/logo-dema.png" alt="Logo DEMA UNS" class="w-9 h-9 object-contain">
                 <div>
                     <span class="block font-bold text-sm tracking-wide">Dashboard Admin DEMA UNS</span>
-                    <span id="admin-identity" class="block text-accent/80 text-[11px]">Memuat akun...</span>
+                    <span id="admin-identity" class="block text-accent/80 text-xs">Memuat akun...</span>
                 </div>
             </div>
             <div class="flex items-center gap-2.5">
@@ -152,19 +158,19 @@
         <section id="panel-sakti" class="space-y-6">
             <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
                 <div class="bg-white rounded-2xl p-5 border border-stone-200 shadow-sm">
-                    <p class="text-[11px] text-stone-500 font-bold uppercase tracking-wider">Total Laporan</p>
+                    <p class="text-xs text-stone-500 font-bold uppercase tracking-wider">Total Laporan</p>
                     <p id="adm-stat-total" class="text-3xl font-extrabold text-primary mt-1">0</p>
                 </div>
                 <div class="bg-white rounded-2xl p-5 border border-stone-200 shadow-sm">
-                    <p class="text-[11px] text-stone-500 font-bold uppercase tracking-wider">Verifikasi Admin</p>
+                    <p class="text-xs text-stone-500 font-bold uppercase tracking-wider">Verifikasi Admin</p>
                     <p id="adm-stat-verif" class="text-3xl font-extrabold text-blue-600 mt-1">0</p>
                 </div>
                 <div class="bg-white rounded-2xl p-5 border border-stone-200 shadow-sm">
-                    <p class="text-[11px] text-stone-500 font-bold uppercase tracking-wider">Dalam Proses</p>
+                    <p class="text-xs text-stone-500 font-bold uppercase tracking-wider">Dalam Proses</p>
                     <p id="adm-stat-proses" class="text-3xl font-extrabold text-amber-600 mt-1">0</p>
                 </div>
                 <div class="bg-white rounded-2xl p-5 border border-stone-200 shadow-sm">
-                    <p class="text-[11px] text-stone-500 font-bold uppercase tracking-wider">Selesai</p>
+                    <p class="text-xs text-stone-500 font-bold uppercase tracking-wider">Selesai</p>
                     <p id="adm-stat-selesai" class="text-3xl font-extrabold text-emerald-600 mt-1">0</p>
                 </div>
             </div>
@@ -182,7 +188,7 @@
                     <button type="button" id="btn-sakti-history" class="inline-flex items-center gap-2 px-4 py-2.5 bg-white border border-stone-200 hover:border-primary text-dark hover:text-primary rounded-xl text-sm font-bold transition-colors cursor-pointer shrink-0">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                         <span>History</span>
-                        <span id="history-count-badge" class="hidden px-1.5 py-0.5 text-[10px] rounded-full bg-rose-100 text-rose-700 font-extrabold">0</span>
+                        <span id="history-count-badge" class="hidden px-1.5 py-0.5 text-xs rounded-full bg-rose-100 text-rose-700 font-extrabold">0</span>
                     </button>
                 </div>
             </div>
@@ -350,7 +356,7 @@
                     <div>
                         <label for="hk-file-upload" class="block text-xs font-bold uppercase tracking-wider mb-1.5">Unggah File PDF</label>
                         <input type="file" id="hk-file-upload" accept=".pdf,application/pdf" class="w-full text-xs text-stone-600 file:mr-3 file:py-2 file:px-3.5 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-primary file:text-white hover:file:bg-dark cursor-pointer">
-                        <p class="text-[11px] text-stone-500 mt-1">Pilih file PDF langsung dari perangkat Anda, atau isi tautan manual di bawah jika file sudah di-host.</p>
+                        <p class="text-xs text-stone-500 mt-1">Pilih file PDF langsung dari perangkat Anda, atau isi tautan manual di bawah jika file sudah di-host.</p>
                     </div>
                     <div>
                         <label for="hk-file" class="block text-xs font-bold uppercase tracking-wider mb-1.5">Atau Path / URL PDF (Opsional)</label>
@@ -501,7 +507,7 @@
             <div class="bg-primary px-6 py-4 flex justify-between items-center text-white shrink-0">
                 <div>
                     <h3 id="history-sakti-title" class="font-bold text-base">History Penghapusan Laporan SAKTi</h3>
-                    <p class="text-[11px] text-accent/80">Laporan terhapus hanya dapat dipulihkan dalam 2 hari (48 jam), lalu otomatis dihapus permanen.</p>
+                    <p class="text-xs text-accent/80">Laporan terhapus hanya dapat dipulihkan dalam 2 hari (48 jam), lalu otomatis dihapus permanen.</p>
                 </div>
                 <button type="button" id="close-history-modal" aria-label="Tutup" class="text-white/70 hover:text-white p-1">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
@@ -929,7 +935,7 @@
                     const tgl = item.deleted_at ? new Date(item.deleted_at).toLocaleString('id-ID') : '-';
                     meta.textContent = `Dihapus oleh: ${item.deleted_by_name || '-'} (${item.deleted_by_email || '-'}) • ${tgl}`;
                     const exp = document.createElement('p');
-                    exp.className = 'text-[11px] text-amber-700 font-semibold mt-0.5';
+                    exp.className = 'text-xs text-amber-700 font-semibold mt-0.5';
                     exp.textContent = `Sisa waktu pulihkan: ${remLabel}`;
                     info.append(title, meta, exp);
 
@@ -1011,12 +1017,12 @@
                 left.append(strong, txt);
                 if (log.reason) {
                     const r = document.createElement('p');
-                    r.className = 'text-[11px] text-stone-500 mt-0.5';
+                    r.className = 'text-xs text-stone-500 mt-0.5';
                     r.textContent = `Catatan: ${log.reason}`;
                     left.appendChild(r);
                 }
                 const right = document.createElement('span');
-                right.className = 'text-[11px] text-stone-400 shrink-0';
+                right.className = 'text-xs text-stone-400 shrink-0';
                 right.textContent = new Date(log.created_at).toLocaleString('id-ID');
                 row.append(left, right);
                 logList.appendChild(row);
@@ -1187,7 +1193,7 @@
 
                 const info = document.createElement('div');
                 const meta = document.createElement('p');
-                meta.className = 'text-[11px] font-bold text-primary';
+                meta.className = 'text-xs font-bold text-primary';
                 meta.textContent = `${ev.event_date} • ${ev.time_label}${ev.location ? ' • ' + ev.location : ''}`;
                 const title = document.createElement('h4');
                 title.className = 'text-sm font-bold text-dark mt-0.5';
@@ -1278,7 +1284,7 @@
 
                 const info = document.createElement('div');
                 const meta = document.createElement('p');
-                meta.className = 'text-[11px] font-bold text-primary';
+                meta.className = 'text-xs font-bold text-primary';
                 meta.textContent = `${act.badge_label} • ${act.date_label}`;
                 const title = document.createElement('h4');
                 title.className = 'text-sm font-bold text-dark mt-0.5';
@@ -1395,7 +1401,7 @@
 
                 const info = document.createElement('div');
                 const meta = document.createElement('p');
-                meta.className = 'text-[11px] font-bold text-primary';
+                meta.className = 'text-xs font-bold text-primary';
                 meta.textContent = `${doc.cat_label} • ${doc.status} • ${doc.tanggal_card}`;
                 const title = document.createElement('h4');
                 title.className = 'text-sm font-bold text-dark mt-0.5';
