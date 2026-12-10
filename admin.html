@@ -1120,19 +1120,24 @@
             const list = document.getElementById('agenda-list');
             list.innerHTML = '';
 
-            if ((!data || data.length === 0) && !agendaSeededOnce) {
-                agendaSeededOnce = true;
-                const { error: seedErr } = await sbClient.from('agendas').insert(INITIAL_AGENDAS);
-                if (!seedErr) {
-                    return loadAgendas();
-                }
-            }
-
             if (!data || data.length === 0) {
+                const wrap = document.createElement('div');
+                wrap.className = 'flex items-center justify-between gap-3 p-4 rounded-xl bg-light border border-stone-200';
                 const p = document.createElement('p');
                 p.className = 'text-xs text-stone-500';
                 p.textContent = 'Belum ada agenda di database.';
-                list.appendChild(p);
+                const seedBtn = document.createElement('button');
+                seedBtn.type = 'button';
+                seedBtn.className = 'px-3 py-1.5 rounded-lg bg-primary text-white text-xs font-bold hover:bg-dark shrink-0 cursor-pointer';
+                seedBtn.textContent = 'Muat 7 Agenda Bawaan';
+                seedBtn.addEventListener('click', async () => {
+                    const { error: seedErr } = await sbClient.from('agendas').insert(INITIAL_AGENDAS);
+                    if (seedErr) return showToast('Gagal memuat agenda bawaan.', true);
+                    showToast('7 agenda bawaan ditambahkan.');
+                    loadAgendas();
+                });
+                wrap.append(p, seedBtn);
+                list.appendChild(wrap);
                 return;
             }
 
@@ -1157,8 +1162,10 @@
                 del.className = 'text-xs font-bold text-rose-600 hover:text-rose-800 shrink-0 cursor-pointer';
                 del.textContent = 'Hapus';
                 del.addEventListener('click', async () => {
-                    const { error: delErr } = await sbClient.from('agendas').delete().eq('id', ev.id);
-                    if (delErr) return showToast('Gagal menghapus agenda.', true);
+                    const { data: delRows, error: delErr } = await sbClient.from('agendas').delete().eq('id', ev.id).select('id');
+                    if (delErr || !delRows || delRows.length === 0) {
+                        return showToast('Gagal menghapus agenda. Pastikan role & RLS sudah sesuai.', true);
+                    }
                     showToast('Agenda dihapus.');
                     loadAgendas();
                 });
@@ -1280,19 +1287,24 @@
             const list = document.getElementById('hukum-list');
             list.innerHTML = '';
 
-            if ((!data || data.length === 0) && !hukumSeededOnce) {
-                hukumSeededOnce = true;
-                const { error: seedErr } = await sbClient.from('legal_products').insert(INITIAL_LEGAL_PRODUCTS);
-                if (!seedErr) {
-                    return loadLegalProducts();
-                }
-            }
-
             if (!data || data.length === 0) {
+                const wrap = document.createElement('div');
+                wrap.className = 'flex items-center justify-between gap-3 p-4 rounded-xl bg-light border border-stone-200';
                 const p = document.createElement('p');
                 p.className = 'text-xs text-stone-500';
                 p.textContent = 'Belum ada produk hukum di database.';
-                list.appendChild(p);
+                const seedBtn = document.createElement('button');
+                seedBtn.type = 'button';
+                seedBtn.className = 'px-3 py-1.5 rounded-lg bg-primary text-white text-xs font-bold hover:bg-dark shrink-0 cursor-pointer';
+                seedBtn.textContent = 'Muat 6 Dokumen Bawaan';
+                seedBtn.addEventListener('click', async () => {
+                    const { error: seedErr } = await sbClient.from('legal_products').insert(INITIAL_LEGAL_PRODUCTS);
+                    if (seedErr) return showToast('Gagal memuat dokumen bawaan.', true);
+                    showToast('6 produk hukum bawaan ditambahkan.');
+                    loadLegalProducts();
+                });
+                wrap.append(p, seedBtn);
+                list.appendChild(wrap);
                 return;
             }
 
@@ -1332,8 +1344,10 @@
                 del.className = 'text-xs font-bold text-rose-600 hover:text-rose-800 cursor-pointer';
                 del.textContent = 'Hapus';
                 del.addEventListener('click', async () => {
-                    const { error: delErr } = await sbClient.from('legal_products').delete().eq('id', doc.id);
-                    if (delErr) return showToast('Gagal menghapus produk hukum.', true);
+                    const { data: delRows, error: delErr } = await sbClient.from('legal_products').delete().eq('id', doc.id).select('id');
+                    if (delErr || !delRows || delRows.length === 0) {
+                        return showToast('Gagal menghapus produk hukum. Pastikan role & RLS sudah sesuai.', true);
+                    }
                     showToast('Produk hukum dihapus.');
                     loadLegalProducts();
                 });
