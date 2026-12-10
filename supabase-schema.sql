@@ -237,6 +237,32 @@ create policy "Admin SAKTi dapat mencatat log history"
     to authenticated
     with check (public.has_any_role(array['super_admin', 'komisi_2']));
 
+-- Hapus permanen laporan SAKTi yang sudah berada di History lebih dari 2 hari (48 jam)
+create or replace function public.purge_expired_sakti_reports()
+returns integer
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+    deleted_count integer := 0;
+begin
+    if not public.has_any_role(array['super_admin', 'komisi_2']) then
+        return 0;
+    end if;
+
+    delete from public.sakti_reports
+    where coalesce(is_deleted, false) = true
+      and deleted_at is not null
+      and deleted_at < now() - interval '2 days';
+
+    get diagnostics deleted_count = row_count;
+    return deleted_count;
+end;
+$$;
+
+grant execute on function public.purge_expired_sakti_reports() to authenticated;
+
 drop policy if exists "Publik dapat mengirim laporan SAKTi" on public.sakti_reports;
 create policy "Publik dapat mengirim laporan SAKTi"
     on public.sakti_reports for insert

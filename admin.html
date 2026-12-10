@@ -46,7 +46,7 @@
             <div class="bg-primary px-6 py-4 flex justify-between items-center text-white shrink-0">
                 <div>
                     <h3 id="history-sakti-title" class="font-bold text-base">History Penghapusan Laporan SAKTi</h3>
-                    <p class="text-[11px] text-accent/80">Catatan audit admin yang menghapus atau memulihkan laporan</p>
+                    <p class="text-[11px] text-accent/80">Laporan terhapus hanya dapat dipulihkan dalam 2 hari (48 jam), lalu otomatis dihapus permanen.</p>
                 </div>
                 <button type="button" id="close-history-modal" aria-label="Tutup" class="text-white/70 hover:text-white p-1">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
@@ -497,7 +497,7 @@
             <div class="bg-primary px-6 py-4 flex justify-between items-center text-white shrink-0">
                 <div>
                     <h3 id="history-sakti-title" class="font-bold text-base">History Penghapusan Laporan SAKTi</h3>
-                    <p class="text-[11px] text-accent/80">Catatan audit admin yang menghapus atau memulihkan laporan</p>
+                    <p class="text-[11px] text-accent/80">Laporan terhapus hanya dapat dipulihkan dalam 2 hari (48 jam), lalu otomatis dihapus permanen.</p>
                 </div>
                 <button type="button" id="close-history-modal" aria-label="Tutup" class="text-white/70 hover:text-white p-1">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
@@ -641,7 +641,25 @@
         });
 
         // === SAKTi ===
+        const RESTORE_WINDOW_MS = 2 * 24 * 60 * 60 * 1000;
+
+        async function purgeExpiredSaktiReports() {
+            try {
+                const { error: rpcErr } = await sbClient.rpc('purge_expired_sakti_reports');
+                if (rpcErr) {
+                    const cutoffIso = new Date(Date.now() - RESTORE_WINDOW_MS).toISOString();
+                    await sbClient
+                        .from('sakti_reports')
+                        .delete()
+                        .eq('is_deleted', true)
+                        .lt('deleted_at', cutoffIso);
+                }
+            } catch {}
+        }
+
         async function loadSakti() {
+            await purgeExpiredSaktiReports();
+
             const { data, error } = await sbClient
                 .from('sakti_reports')
                 .select('*')
@@ -884,6 +902,15 @@
                 delList.appendChild(p);
             } else {
                 saktiDeletedCache.forEach(item => {
+                    const deletedAtMs = item.deleted_at ? new Date(item.deleted_at).getTime() : Date.now();
+                    const remainingMs = (deletedAtMs + RESTORE_WINDOW_MS) - Date.now();
+                    if (remainingMs <= 0) return;
+
+                    const remHours = Math.floor(remainingMs / (60 * 60 * 1000));
+                    const remDays = Math.floor(remHours / 24);
+                    const remHoursPart = remHours % 24;
+                    const remLabel = remDays > 0 ? `${remDays} hari ${remHoursPart} jam` : `${Math.max(1, remHoursPart)} jam`;
+
                     const card = document.createElement('div');
                     card.className = 'p-4 rounded-xl bg-light border border-stone-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3';
 
@@ -895,7 +922,10 @@
                     meta.className = 'text-xs text-rose-700 font-semibold mt-0.5';
                     const tgl = item.deleted_at ? new Date(item.deleted_at).toLocaleString('id-ID') : '-';
                     meta.textContent = `Dihapus oleh: ${item.deleted_by_name || '-'} (${item.deleted_by_email || '-'}) • ${tgl}`;
-                    info.append(title, meta);
+                    const exp = document.createElement('p');
+                    exp.className = 'text-[11px] text-amber-700 font-semibold mt-0.5';
+                    exp.textContent = `Sisa waktu pulihkan: ${remLabel}`;
+                    info.append(title, meta, exp);
 
                     if (item.deleted_reason) {
                         const rsn = document.createElement('p');
