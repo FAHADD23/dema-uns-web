@@ -442,8 +442,11 @@
                 alert('Laporan berhasil dikirim. Terima kasih, aspirasi Anda akan segera diverifikasi oleh Komisi II DEMA UNS.');
                 document.getElementById('form-sakti').reset();
                 window.location.href = '/sakti';
-            } catch {
-                showAlert('Terjadi gangguan jaringan saat mengirim laporan. Silakan periksa koneksi Anda dan coba kembali.');
+            } catch (err) {
+                const msg = (err && err.message && err.message.includes('3 menit'))
+                    ? err.message
+                    : 'Terjadi gangguan jaringan saat mengirim laporan. Silakan periksa koneksi Anda dan coba kembali.';
+                showAlert(msg);
                 btnSubmit.disabled = false;
                 btnSubmit.textContent = 'Kirim Laporan Pengaduan';
             }

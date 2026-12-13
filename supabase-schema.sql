@@ -235,7 +235,10 @@ drop policy if exists "Admin SAKTi dapat mencatat log history" on public.sakti_a
 create policy "Admin SAKTi dapat mencatat log history"
     on public.sakti_audit_logs for insert
     to authenticated
-    with check (public.has_any_role(array['super_admin', 'komisi_2']));
+    with check (
+        public.has_any_role(array['super_admin', 'komisi_2'])
+        and actor_id = auth.uid()
+    );
 
 -- Hapus permanen laporan SAKTi yang sudah berada di History lebih dari 2 hari (48 jam)
 create or replace function public.purge_expired_sakti_reports()
@@ -267,7 +270,54 @@ drop policy if exists "Publik dapat mengirim laporan SAKTi" on public.sakti_repo
 create policy "Publik dapat mengirim laporan SAKTi"
     on public.sakti_reports for insert
     to anon, authenticated
-    with check (true);
+    with check (
+        status = 'Verifikasi Admin'
+        and coalesce(penjelasan, '') = ''
+        and penjelasan_foto is null
+        and coalesce(is_deleted, false) = false
+        and deleted_at is null
+        and deleted_by_id is null
+        and deleted_by_name is null
+        and deleted_by_email is null
+        and deleted_reason is null
+        and char_length(trim(judul)) >= 5
+        and char_length(trim(detail)) >= 15
+        and token ~ '^SKT-[0-9]{8}-[0-9]{6}$'
+        and (link_bukti is null or link_bukti ~* '^https://')
+    );
+
+-- Anti-spam & batas ukuran KTM di level database (server-side)
+create or replace function public.guard_sakti_insert()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+    -- Pastikan panjang maksimal teks & KTM aman di server
+    if new.ktm_data is not null and length(new.ktm_data) > 3200000 then
+        raise exception 'Ukuran berkas KTM melebihi batas server.';
+    end if;
+
+    -- Rate limit per NIM (3 menit) untuk pengiriman publik
+    if new.nim is not null and trim(new.nim) <> '' then
+        if exists (
+            select 1 from public.sakti_reports
+            where lower(trim(nim)) = lower(trim(new.nim))
+              and tanggal > now() - interval '3 minutes'
+        ) then
+            raise exception 'Mohon tunggu 3 menit sebelum mengirim laporan baru dengan NIM yang sama.';
+        end if;
+    end if;
+
+    return new;
+end;
+$$;
+
+drop trigger if exists trg_guard_sakti_insert on public.sakti_reports;
+create trigger trg_guard_sakti_insert
+    before insert on public.sakti_reports
+    for each row execute function public.guard_sakti_insert();
 
 drop policy if exists "Admin dapat membaca semua laporan SAKTi" on public.sakti_reports;
 create policy "Admin dapat membaca semua laporan SAKTi"
