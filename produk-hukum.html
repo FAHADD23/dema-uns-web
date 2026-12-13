@@ -51,27 +51,27 @@
 <body class="bg-light text-dark font-sans antialiased selection:bg-primary selection:text-accent flex flex-col min-h-screen">
 
     <!-- Navbar -->
-    <header id="navbar" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[94%] max-w-7xl transition-all duration-300">
-        <nav class="bg-primary/95 backdrop-blur-md border border-white/15 shadow-lg rounded-2xl px-5 md:px-7 py-3 flex items-center justify-between">
+    <header id="navbar" class="sticky top-0 z-50 bg-primary border-b border-white/15 transition-all duration-300">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
             <a href="/" class="flex items-center gap-3 shrink-0">
                 <img src="assets/logo-dema.png" alt="Logo DEMA UNS" class="w-9 h-9 object-contain">
                 <div class="hidden sm:block leading-tight">
                     <span class="block text-white font-bold text-sm tracking-wide">DEMA UNS</span>
-                    <span class="block text-accent/80 text-xs">Parlemen Berdikari 2026</span>
+                    <span class="block text-accent/85 text-xs">Parlemen Berdikari 2026</span>
                 </div>
             </a>
 
-            <div class="hidden md:flex items-center space-x-7 text-sm font-semibold text-white/90">
-                <a href="/" class="hover:text-accent transition-colors pb-0.5">Beranda</a>
+            <div class="hidden md:flex items-center space-x-8 text-sm font-semibold text-white/90">
+                <a href="/" class="hover:text-accent transition-colors py-1">Beranda</a>
 
                 <div class="relative group">
-                    <button type="button" class="hover:text-accent transition-colors pb-0.5 flex items-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-primary rounded-lg">
+                    <button type="button" class="hover:text-accent transition-colors py-1 flex items-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-primary rounded-lg">
                         <span>Anggota</span>
                         <svg class="w-3.5 h-3.5 transition-transform group-hover:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
                         </svg>
                     </button>
-                    <div class="absolute left-0 top-full pt-3 w-60 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 invisible group-hover:visible group-focus-within:visible transition-all duration-200">
+                    <div class="absolute left-0 top-full pt-2 w-64 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 invisible group-hover:visible group-focus-within:visible transition-all duration-200">
                         <div class="bg-primary border border-white/15 rounded-xl shadow-xl overflow-hidden py-1.5 text-left">
                             <a href="/ketua-umum" class="block px-4 py-2 text-xs text-white/90 hover:bg-white/10 hover:text-accent">Ketua Umum</a>
                             <a href="/sekjen" class="block px-4 py-2 text-xs text-white/90 hover:bg-white/10 hover:text-accent">Sekretaris Jenderal</a>
@@ -84,9 +84,9 @@
                     </div>
                 </div>
 
-                <a href="/sakti" class="hover:text-accent transition-colors pb-0.5">SAKTi</a>
-                <a href="/aktivitas" class="hover:text-accent transition-colors pb-0.5">Aktivitas</a>
-                <a href="/produk-hukum" class="text-accent border-b-2 border-accent pb-0.5">Produk Hukum</a>
+                <a href="/sakti" class="hover:text-accent transition-colors py-1">SAKTi</a>
+                <a href="/aktivitas" class="hover:text-accent transition-colors py-1">Aktivitas</a>
+                <a href="/produk-hukum" class="text-accent border-b-2 border-accent py-1">Produk Hukum</a>
             </div>
 
             <button type="button" onclick="toggleMobileMenu()" aria-label="Buka menu navigasi" class="md:hidden text-white hover:text-accent p-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-primary rounded-lg">
@@ -96,9 +96,9 @@
             </button>
         </nav>
 
-        <div id="mobile-menu" class="hidden md:hidden mt-2 bg-primary/95 backdrop-blur-xl border border-white/15 rounded-2xl p-4 shadow-xl flex-col gap-1.5 text-white text-sm font-medium">
+        <div id="mobile-menu" class="hidden md:hidden bg-dark border-t border-white/10 px-4 py-4 flex-col gap-1.5 text-white text-sm font-medium">
             <a href="/" class="px-3 py-2 rounded-lg hover:bg-white/10">Beranda</a>
-            <div class="px-3 pt-2 pb-1 text-xs text-accent/70 font-semibold uppercase tracking-wider border-t border-white/10 mt-1">Struktur &amp; Anggota</div>
+            <div class="px-3 pt-2 pb-1 text-xs text-accent/80 font-semibold uppercase tracking-wider border-t border-white/10 mt-1">Struktur &amp; Anggota</div>
             <a href="/ketua-umum" class="px-3 py-1.5 text-xs text-white/90 hover:text-accent">Ketua Umum</a>
             <a href="/sekjen" class="px-3 py-1.5 text-xs text-white/90 hover:text-accent">Sekretaris Jenderal</a>
             <a href="/komisi-1" class="px-3 py-1.5 text-xs text-white/90 hover:text-accent">Komisi 1 (Legislasi)</a>
@@ -114,7 +114,7 @@
     </header>
 
     <!-- Hero Section -->
-    <section class="relative bg-dark text-white pt-36 pb-20 overflow-hidden">
+    <section class="relative bg-dark text-white pt-20 pb-20 overflow-hidden">
         <div class="absolute inset-0 z-0 pointer-events-none">
             <img src="assets/foto-uns.webp" alt="" class="w-full h-full object-cover object-center opacity-15 mix-blend-luminosity">
             <div class="absolute inset-0 bg-gradient-to-b from-primary/70 via-dark/90 to-dark"></div>
@@ -596,9 +596,9 @@
                 return;
             }
             if (prevScrollpos > current || current < 80) {
-                navbar.classList.remove('-translate-y-28', 'opacity-0');
+                navbar.classList.remove('-translate-y-full', 'opacity-0');
             } else {
-                navbar.classList.add('-translate-y-28', 'opacity-0');
+                navbar.classList.add('-translate-y-full', 'opacity-0');
             }
             prevScrollpos = current;
         });

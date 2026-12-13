@@ -84,27 +84,27 @@
     </script>
 
     <!-- Navbar -->
-    <header id="navbar" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[94%] max-w-7xl transition-all duration-300">
-        <nav class="bg-primary/95 backdrop-blur-md border border-white/15 shadow-lg rounded-2xl px-5 md:px-7 py-3 flex items-center justify-between">
+    <header id="navbar" class="sticky top-0 z-50 bg-primary border-b border-white/15 transition-all duration-300">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
             <a href="/" class="flex items-center gap-3 shrink-0">
                 <img src="assets/logo-dema.png" alt="Logo DEMA UNS" class="w-9 h-9 object-contain">
                 <div class="hidden sm:block leading-tight">
                     <span class="block text-white font-bold text-sm tracking-wide">DEMA UNS</span>
-                    <span class="block text-accent/80 text-xs">Parlemen Berdikari 2026</span>
+                    <span class="block text-accent/85 text-xs">Parlemen Berdikari 2026</span>
                 </div>
             </a>
 
-            <div class="hidden md:flex items-center space-x-7 text-sm font-semibold text-white/90">
-                <a href="/" class="text-accent border-b-2 border-accent pb-0.5">Beranda</a>
+            <div class="hidden md:flex items-center space-x-8 text-sm font-semibold text-white/90">
+                <a href="/" class="text-accent border-b-2 border-accent py-1">Beranda</a>
 
                 <div class="relative group">
-                    <button type="button" class="hover:text-accent transition-colors pb-0.5 flex items-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-primary rounded-lg">
+                    <button type="button" class="hover:text-accent transition-colors py-1 flex items-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-primary rounded-lg">
                         <span>Anggota</span>
                         <svg class="w-3.5 h-3.5 transition-transform group-hover:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
                         </svg>
                     </button>
-                    <div class="absolute left-0 top-full pt-3 w-60 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 invisible group-hover:visible group-focus-within:visible transition-all duration-200">
+                    <div class="absolute left-0 top-full pt-2 w-64 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 invisible group-hover:visible group-focus-within:visible transition-all duration-200">
                         <div class="bg-primary border border-white/15 rounded-xl shadow-xl overflow-hidden py-1.5 text-left">
                             <a href="/ketua-umum" class="block px-4 py-2 text-xs text-white/90 hover:bg-white/10 hover:text-accent">Ketua Umum</a>
                             <a href="/sekjen" class="block px-4 py-2 text-xs text-white/90 hover:bg-white/10 hover:text-accent">Sekretaris Jenderal</a>
@@ -117,9 +117,9 @@
                     </div>
                 </div>
 
-                <a href="/sakti" class="hover:text-accent transition-colors pb-0.5">SAKTi</a>
-                <a href="/aktivitas" class="hover:text-accent transition-colors pb-0.5">Aktivitas</a>
-                <a href="/produk-hukum" class="hover:text-accent transition-colors pb-0.5">Produk Hukum</a>
+                <a href="/sakti" class="hover:text-accent transition-colors py-1">SAKTi</a>
+                <a href="/aktivitas" class="hover:text-accent transition-colors py-1">Aktivitas</a>
+                <a href="/produk-hukum" class="hover:text-accent transition-colors py-1">Produk Hukum</a>
             </div>
 
             <button type="button" onclick="toggleMobileMenu()" aria-label="Buka menu navigasi" class="md:hidden text-white hover:text-accent p-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-primary rounded-lg">
@@ -129,9 +129,9 @@
             </button>
         </nav>
 
-        <div id="mobile-menu" class="hidden md:hidden mt-2 bg-primary/95 backdrop-blur-xl border border-white/15 rounded-2xl p-4 shadow-xl flex-col gap-1.5 text-white text-sm font-medium">
+        <div id="mobile-menu" class="hidden md:hidden bg-dark border-t border-white/10 px-4 py-4 flex-col gap-1.5 text-white text-sm font-medium">
             <a href="/" class="px-3 py-2 rounded-lg bg-white/10 text-accent font-semibold">Beranda</a>
-            <div class="px-3 pt-2 pb-1 text-xs text-accent/70 font-semibold uppercase tracking-wider border-t border-white/10 mt-1">Struktur &amp; Anggota</div>
+            <div class="px-3 pt-2 pb-1 text-xs text-accent/80 font-semibold uppercase tracking-wider border-t border-white/10 mt-1">Struktur &amp; Anggota</div>
             <a href="/ketua-umum" class="px-3 py-1.5 text-xs text-white/90 hover:text-accent">Ketua Umum</a>
             <a href="/sekjen" class="px-3 py-1.5 text-xs text-white/90 hover:text-accent">Sekretaris Jenderal</a>
             <a href="/komisi-1" class="px-3 py-1.5 text-xs text-white/90 hover:text-accent">Komisi 1 (Legislasi)</a>
@@ -146,68 +146,59 @@
         </div>
     </header>
 
-    <!-- Hero Section -->
-    <section class="relative min-h-[90vh] bg-dark text-white flex items-center pt-32 pb-20 overflow-hidden">
+    <!-- Hero Section (Editorial Split) -->
+    <section class="relative bg-dark text-white py-20 lg:py-28 overflow-hidden border-b border-white/10">
         <div class="absolute inset-0 z-0 pointer-events-none">
-            <img src="assets/foto-uns.webp" alt="Kampus Universitas Sebelas Maret" class="w-full h-full object-cover object-center opacity-20 mix-blend-luminosity">
-            <div class="absolute inset-0 bg-gradient-to-b from-primary/70 via-dark/90 to-dark"></div>
+            <img src="assets/foto-uns.webp" alt="Kampus Universitas Sebelas Maret" class="w-full h-full object-cover object-center opacity-15 mix-blend-luminosity">
+            <div class="absolute inset-0 bg-gradient-to-r from-dark via-dark/95 to-primary/40"></div>
         </div>
 
-        <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <div class="inline-flex items-center gap-2 bg-white/10 border border-white/15 text-accent px-4 py-1.5 rounded-full text-xs font-semibold tracking-wider uppercase mb-6">
-                <span class="w-2 h-2 rounded-full bg-accent"></span>
-                <span>Parlemen Berdikari 2026</span>
-            </div>
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <div class="lg:col-span-7 text-left">
+                <p class="text-xs font-bold uppercase tracking-[0.2em] text-accent mb-4">
+                    Parlemen Berdikari 2026
+                </p>
 
-            <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight leading-[1.15] mb-6">
-                Dewan Mahasiswa <br>
-                <span class="font-serif italic font-bold text-accent">Universitas Sebelas Maret</span>
-            </h1>
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-[-0.03em] leading-[1.08] mb-6">
+                    Dewan Mahasiswa <br>
+                    <span class="font-serif italic font-bold text-accent">Universitas Sebelas Maret</span>
+                </h1>
 
-            <p class="text-base sm:text-lg text-white/80 max-w-2xl mx-auto leading-relaxed mb-10 font-normal">
-                Lembaga legislatif mahasiswa tingkat universitas yang menjalankan fungsi legislasi, penyerapan aspirasi, dan pengawasan demi tata kelola KBM UNS yang transparan dan akuntabel.
-            </p>
+                <p class="text-base sm:text-lg text-white/80 max-w-2xl leading-relaxed mb-9 font-normal">
+                    Lembaga legislatif mahasiswa tingkat universitas yang menjalankan fungsi legislasi, penyerapan aspirasi, dan pengawasan demi tata kelola KBM UNS yang transparan dan akuntabel.
+                </p>
 
-            <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5">
-                <a href="/sakti" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-accent text-primary font-bold px-7 py-3.5 rounded-xl hover:bg-white transition-colors text-sm shadow-sm">
-                    <span>Salurkan Aspirasi (SAKTi)</span>
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
-                </a>
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">
+                    <a href="/sakti" class="inline-flex items-center justify-center gap-2.5 bg-accent text-primary font-bold px-7 py-3.5 rounded-lg hover:bg-white transition-colors text-sm">
+                        <span>Salurkan Aspirasi (SAKTi)</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                    </a>
 
-                <a href="/produk-hukum" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-white/10 border border-white/20 text-white font-semibold px-7 py-3.5 rounded-xl hover:bg-white/15 transition-colors text-sm">
-                    <svg class="w-4 h-4 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
-                    <span>Arsip Produk Hukum</span>
-                </a>
-            </div>
-
-            <div class="grid grid-cols-3 gap-4 mt-16 pt-10 border-t border-white/10 max-w-2xl mx-auto text-left sm:text-center">
-                <div class="p-3.5 rounded-xl bg-white/5 border border-white/10">
-                    <p class="text-accent text-lg sm:text-xl font-extrabold">3 Fungsi</p>
-                    <p class="text-xs text-white/70 mt-0.5">Legislasi, Aspirasi, Pengawasan</p>
+                    <a href="/produk-hukum" class="inline-flex items-center justify-center gap-2.5 bg-transparent border border-white/25 text-white font-semibold px-7 py-3.5 rounded-lg hover:bg-white/10 transition-colors text-sm">
+                        <svg class="w-4 h-4 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                        <span>Arsip Produk Hukum</span>
+                    </a>
                 </div>
-                <div class="p-3.5 rounded-xl bg-white/5 border border-white/10">
-                    <p class="text-accent text-lg sm:text-xl font-extrabold">14 Fakultas</p>
-                    <p class="text-xs text-white/70 mt-0.5">Lingkup KBM UNS</p>
-                </div>
-                <div class="p-3.5 rounded-xl bg-white/5 border border-white/10">
-                    <p class="text-accent text-lg sm:text-xl font-extrabold">Terbuka</p>
-                    <p class="text-xs text-white/70 mt-0.5">Pelaporan &amp; JDIH Publik</p>
+
+                <div class="mt-10 pt-6 border-t border-white/15 flex flex-wrap gap-x-8 gap-y-2 text-xs text-white/75 font-medium">
+                    <span>Legislasi &amp; Regulasi KBM</span>
+                    <span>Aspirasi &amp; Advokasi SAKTi</span>
+                    <span>Pengawasan Eksekutif 14 Fakultas</span>
                 </div>
             </div>
-        </div>
-    </section>
 
-    <!-- Identitas Visual Parlemen Berdikari -->
-    <section id="logo-berdikari" class="py-14 bg-white border-b border-stone-200/80">
-        <div class="max-w-4xl mx-auto px-4 text-center">
-            <img src="assets/logo-2026.PNG" alt="Identitas Parlemen Berdikari 2026" loading="lazy" decoding="async" class="w-full max-w-xl md:max-w-2xl h-auto mx-auto object-contain">
+            <div class="lg:col-span-5">
+                <div class="bg-light rounded-2xl p-8 sm:p-10 border border-accent/25 shadow-2xl">
+                    <img src="assets/logo-2026.PNG" alt="Identitas Parlemen Berdikari 2026" class="w-full max-w-md h-auto mx-auto object-contain">
+                </div>
+            </div>
         </div>
     </section>
 
     <!-- Visi & Misi -->
-    <section id="visi-misi" class="py-20 bg-light border-b border-stone-200/70">
+    <section id="visi-misi" class="py-24 bg-light border-b border-stone-200/80">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="max-w-4xl mx-auto text-center mb-16">
+            <div class="max-w-4xl mx-auto text-center mb-20">
                 <h2 class="text-3xl sm:text-4xl font-extrabold text-primary uppercase tracking-tight">Visi</h2>
                 <div class="w-28 h-1 bg-accent mx-auto mt-2 rounded-full"></div>
 
@@ -219,63 +210,51 @@
                 </p>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div class="bg-white rounded-2xl p-7 border border-stone-200/90 shadow-sm flex gap-5 items-start">
-                    <span class="w-11 h-11 rounded-xl bg-primary text-accent font-bold text-sm flex items-center justify-center shrink-0">01</span>
-                    <div>
-                        <h3 class="text-lg font-bold text-dark mb-1.5">Budaya Kerja Profesional</h3>
-                        <p class="text-stone-600 leading-relaxed text-sm">Membangun dan menguatkan budaya kerja yang aktif, profesional, dan terstruktur di seluruh komisi serta biro guna menciptakan fondasi kelembagaan yang berkelanjutan.</p>
-                    </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-10 max-w-6xl mx-auto">
+                <div class="border-t-2 border-primary pt-5">
+                    <h3 class="text-lg font-extrabold text-dark mb-2">Budaya Kerja Profesional</h3>
+                    <p class="text-stone-600 leading-relaxed text-sm">Membangun dan menguatkan budaya kerja yang aktif, profesional, dan terstruktur di seluruh komisi serta biro guna menciptakan fondasi kelembagaan yang berkelanjutan.</p>
                 </div>
 
-                <div class="bg-white rounded-2xl p-7 border border-stone-200/90 shadow-sm flex gap-5 items-start">
-                    <span class="w-11 h-11 rounded-xl bg-primary text-accent font-bold text-sm flex items-center justify-center shrink-0">02</span>
-                    <div>
-                        <h3 class="text-lg font-bold text-dark mb-1.5">Restorasi Marwah Kelembagaan</h3>
-                        <p class="text-stone-600 leading-relaxed text-sm">Mengembalikan marwah kelembagaan dengan menjalankan peran legislasi, aspirasi, dan pengawasan secara konsisten, kritis, dan bertanggung jawab.</p>
-                    </div>
+                <div class="border-t-2 border-primary pt-5">
+                    <h3 class="text-lg font-extrabold text-dark mb-2">Restorasi Marwah Kelembagaan</h3>
+                    <p class="text-stone-600 leading-relaxed text-sm">Mengembalikan marwah kelembagaan dengan menjalankan peran legislasi, aspirasi, dan pengawasan secara konsisten, kritis, dan bertanggung jawab.</p>
                 </div>
 
-                <div class="bg-white rounded-2xl p-7 border border-stone-200/90 shadow-sm flex gap-5 items-start">
-                    <span class="w-11 h-11 rounded-xl bg-primary text-accent font-bold text-sm flex items-center justify-center shrink-0">03</span>
-                    <div>
-                        <h3 class="text-lg font-bold text-dark mb-1.5">Independensi &amp; Objektivitas</h3>
-                        <p class="text-stone-600 leading-relaxed text-sm">Menjaga keteguhan sikap agar tetap objektif, berani, serta bebas dari segala bentuk intervensi dalam mengawal kebijakan kampus.</p>
-                    </div>
+                <div class="border-t-2 border-stone-300 pt-5">
+                    <h3 class="text-lg font-extrabold text-dark mb-2">Independensi &amp; Objektivitas</h3>
+                    <p class="text-stone-600 leading-relaxed text-sm">Menjaga keteguhan sikap agar tetap objektif, berani, serta bebas dari segala bentuk intervensi dalam mengawal kebijakan kampus.</p>
                 </div>
 
-                <div class="bg-white rounded-2xl p-7 border border-stone-200/90 shadow-sm flex gap-5 items-start">
-                    <span class="w-11 h-11 rounded-xl bg-primary text-accent font-bold text-sm flex items-center justify-center shrink-0">04</span>
-                    <div>
-                        <h3 class="text-lg font-bold text-dark mb-1.5">Keterbukaan &amp; Responsivitas</h3>
-                        <p class="text-stone-600 leading-relaxed text-sm">Hadir secara terbuka, responsif, dan konsisten di tengah ruang lingkup kampus guna mengawal serta memperjuangkan kepentingan seluruh mahasiswa.</p>
-                    </div>
+                <div class="border-t-2 border-stone-300 pt-5">
+                    <h3 class="text-lg font-extrabold text-dark mb-2">Keterbukaan &amp; Responsivitas</h3>
+                    <p class="text-stone-600 leading-relaxed text-sm">Hadir secara terbuka, responsif, dan konsisten di tengah ruang lingkup kampus guna mengawal serta memperjuangkan kepentingan seluruh mahasiswa.</p>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- Sambutan Ketua -->
-    <section class="py-20 bg-white border-b border-stone-200/70">
+    <section class="py-24 bg-white border-b border-stone-200/80">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 md:grid-cols-12 gap-10 items-center">
-                <div class="md:col-span-4 flex justify-center">
-                    <div class="relative w-64 h-80 rounded-2xl overflow-hidden shadow-md border border-stone-200">
-                        <img src="assets/masnep.webp" alt="Muhammad Naufal Eka Putra - Ketua DEMA UNS 2026" loading="lazy" decoding="async" class="object-cover object-top w-full h-full">
-                        <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-dark/95 via-dark/60 to-transparent p-4">
-                            <h3 class="text-white font-bold text-base">Muhammad Naufal Eka Putra</h3>
-                            <p class="text-accent text-xs font-medium">Ketua Umum DEMA UNS 2026</p>
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-12 items-center">
+                <div class="md:col-span-4">
+                    <div class="max-w-xs mx-auto md:mx-0">
+                        <div class="aspect-[3/4] rounded-2xl overflow-hidden bg-light border border-stone-200">
+                            <img src="assets/masnep.webp" alt="Muhammad Naufal Eka Putra - Ketua DEMA UNS 2026" loading="lazy" decoding="async" class="object-cover object-top w-full h-full">
+                        </div>
+                        <div class="mt-4">
+                            <h3 class="text-dark font-extrabold text-lg">Muhammad Naufal Eka Putra</h3>
+                            <p class="text-primary text-xs font-bold uppercase tracking-wider mt-0.5">Ketua Umum DEMA UNS 2026</p>
                         </div>
                     </div>
                 </div>
 
                 <div class="md:col-span-8">
-                    <span class="text-xs font-bold text-primary uppercase tracking-widest">Pengantar Presidium</span>
-                    <h2 class="text-2xl sm:text-3xl font-extrabold text-dark mt-1 mb-4">Sapa Parlemen</h2>
-                    <div class="w-12 h-1 bg-primary rounded-full mb-6"></div>
-                    <div class="space-y-4 text-stone-700 text-sm sm:text-base leading-relaxed">
-                        <p>
-                            &ldquo;Hidup Mahasiswa! Selamat datang di portal resmi Dewan Mahasiswa Universitas Sebelas Maret periode 2026. Sebagai Parlemen Berdikari, kami hadir tidak hanya menjalankan fungsi pengawasan semata, melainkan menjadi mitra kritis sekaligus ruang artikulasi bagi setiap gagasan mahasiswa UNS.&rdquo;
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-dark tracking-tight mb-6">Sapa Parlemen</h2>
+                    <div class="space-y-5 text-stone-700 text-base leading-relaxed">
+                        <p class="font-serif italic text-xl sm:text-2xl text-dark leading-relaxed">
+                            &ldquo;Hidup Mahasiswa! Sebagai Parlemen Berdikari, kami hadir tidak hanya menjalankan fungsi pengawasan semata, melainkan menjadi mitra kritis sekaligus ruang artikulasi bagi setiap gagasan mahasiswa UNS.&rdquo;
                         </p>
                         <p>
                             Melalui laman resmi ini, kami berkomitmen menghadirkan akses terbuka terhadap produk hukum KBM UNS, pelaporan kegiatan dewan, serta kanal penjaringan aspirasi yang terukur. Mari bersama-sama merawat demokrasi dan mengawal kepentingan mahasiswa di kampus kita.
@@ -418,121 +397,87 @@
         </div>
     </section>
 
-    <!-- Struktur Organisasi (Kartu Interaktif Menuju Halaman Masing-Masing) -->
-    <section id="struktur" class="py-20 bg-white border-b border-stone-200/70">
+    <!-- Struktur Organisasi (Editorial Directory) -->
+    <section id="struktur" class="py-24 bg-white border-b border-stone-200/80">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-2xl mx-auto mb-12">
-                <span class="text-xs font-bold text-primary uppercase tracking-widest">Kelengkapan Dewan</span>
-                <h2 class="text-2xl sm:text-3xl font-extrabold text-dark mt-1">
-                    Struktur Organisasi DEMA UNS 2026
-                </h2>
-                <p class="text-stone-600 text-sm mt-2">
-                    Pilih bagian struktur untuk melihat program kerja dan daftar fungsionaris.
-                </p>
-            </div>
-
-            <!-- Presidium -->
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-5 max-w-5xl mx-auto mb-6">
-                <a href="/ketua-umum" class="group bg-light hover:bg-white p-6 rounded-2xl border border-stone-200 hover:border-primary/40 transition-all flex flex-col justify-between">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+                <div class="lg:col-span-5 space-y-6">
                     <div>
-                        <span class="inline-block bg-primary text-accent text-xs font-bold px-2.5 py-0.5 rounded-md mb-3">
-                            Presidium Utama
-                        </span>
-                        <h3 class="text-lg font-bold text-dark group-hover:text-primary transition-colors">Ketua Umum</h3>
-                        <p class="text-stone-600 text-sm leading-relaxed mt-1.5">
-                            Penanggung jawab utama seluruh fungsi legislasi, pengawasan, dan arah gerak organisasi.
+                        <h2 class="text-3xl sm:text-4xl font-extrabold text-dark tracking-tight">
+                            Struktur Organisasi DEMA UNS 2026
+                        </h2>
+                        <p class="text-stone-600 text-sm sm:text-base mt-3 leading-relaxed">
+                            Pilih kelengkapan dewan untuk melihat program kerja dan daftar fungsionaris di tiap komisi maupun biro.
                         </p>
                     </div>
-                    <span class="inline-flex items-center gap-1.5 text-xs font-bold text-primary mt-4">
-                        Lihat Profil &amp; Tugas <svg class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-                    </span>
-                </a>
 
-                <a href="/sekjen" class="group bg-light hover:bg-white p-6 rounded-2xl border border-stone-200 hover:border-primary/40 transition-all flex flex-col justify-between">
-                    <div>
-                        <span class="inline-block bg-stone-200 text-dark text-xs font-bold px-2.5 py-0.5 rounded-md mb-3">
-                            Presidium Internal
-                        </span>
-                        <h3 class="text-lg font-bold text-dark group-hover:text-primary transition-colors">Sekretaris Jenderal</h3>
-                        <p class="text-stone-600 text-sm leading-relaxed mt-1.5">
-                            Mengoordinasikan tata kelola administrasi, kearsipan, dan sinergi operasional antar-komisi serta biro.
-                        </p>
-                    </div>
-                    <span class="inline-flex items-center gap-1.5 text-xs font-bold text-primary mt-4">
-                        Lihat Profil &amp; Tugas <svg class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-                    </span>
-                </a>
-            </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-4">
+                        <a href="/ketua-umum" class="group bg-primary text-white p-6 rounded-xl hover:bg-dark transition-colors flex items-center justify-between gap-4">
+                            <div>
+                                <span class="text-xs font-bold text-accent uppercase tracking-wider">Presidium Utama</span>
+                                <h3 class="text-lg font-extrabold mt-1">Ketua Umum</h3>
+                                <p class="text-xs text-white/80 mt-1">Penanggung jawab utama seluruh fungsi legislasi, pengawasan, dan arah gerak organisasi.</p>
+                            </div>
+                            <svg class="w-5 h-5 text-accent shrink-0 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                        </a>
 
-            <!-- Komisi 1 - 3 -->
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-6">
-                <a href="/komisi-1" class="group bg-light hover:bg-white p-6 rounded-2xl border border-stone-200 hover:border-primary/40 transition-all flex flex-col justify-between">
-                    <div>
-                        <span class="text-xs font-bold text-primary uppercase tracking-wider block mb-1">Komisi 1</span>
-                        <h3 class="text-lg font-bold text-dark group-hover:text-primary transition-colors">Bidang Legislasi</h3>
-                        <p class="text-stone-600 text-sm leading-relaxed mt-1.5">
-                            Merancang, membahas, dan menetapkan produk hukum serta regulasi di lingkungan KBM UNS.
-                        </p>
+                        <a href="/sekjen" class="group bg-light border border-stone-200 p-6 rounded-xl hover:border-primary transition-colors flex items-center justify-between gap-4">
+                            <div>
+                                <span class="text-xs font-bold text-primary uppercase tracking-wider">Presidium Internal</span>
+                                <h3 class="text-lg font-extrabold text-dark group-hover:text-primary transition-colors mt-1">Sekretaris Jenderal</h3>
+                                <p class="text-xs text-stone-600 mt-1">Koordinasi tata kelola administrasi, kearsipan, dan sinergi antar-komisi serta biro.</p>
+                            </div>
+                            <svg class="w-5 h-5 text-primary shrink-0 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                        </a>
                     </div>
-                    <span class="inline-flex items-center gap-1.5 text-xs font-bold text-primary mt-4">
-                        Lihat Proker &amp; Anggota <svg class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-                    </span>
-                </a>
+                </div>
 
-                <a href="/komisi-2" class="group bg-light hover:bg-white p-6 rounded-2xl border border-stone-200 hover:border-primary/40 transition-all flex flex-col justify-between">
-                    <div>
-                        <span class="text-xs font-bold text-primary uppercase tracking-wider block mb-1">Komisi 2</span>
-                        <h3 class="text-lg font-bold text-dark group-hover:text-primary transition-colors">Aspirasi &amp; Kelembagaan</h3>
-                        <p class="text-stone-600 text-sm leading-relaxed mt-1.5">
-                            Menyerap aspirasi mahasiswa, mengelola advokasi SAKTi, dan menjembatani komunikasi antar-lembaga.
-                        </p>
-                    </div>
-                    <span class="inline-flex items-center gap-1.5 text-xs font-bold text-primary mt-4">
-                        Lihat Proker &amp; Anggota <svg class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-                    </span>
-                </a>
+                <div class="lg:col-span-7 border-t border-b border-stone-200 divide-y divide-stone-200">
+                    <a href="/komisi-1" class="group py-5 px-2 flex items-center justify-between gap-6 hover:bg-light transition-colors">
+                        <div>
+                            <span class="text-xs font-bold text-primary uppercase tracking-wider">Komisi 1</span>
+                            <h3 class="text-lg font-extrabold text-dark group-hover:text-primary transition-colors mt-0.5">Bidang Legislasi</h3>
+                            <p class="text-stone-600 text-sm mt-1">Merancang, membahas, dan menetapkan produk hukum serta regulasi di lingkungan KBM UNS.</p>
+                        </div>
+                        <span class="text-xs font-bold text-primary shrink-0 inline-flex items-center gap-1">Profil <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg></span>
+                    </a>
 
-                <a href="/komisi-3" class="group bg-light hover:bg-white p-6 rounded-2xl border border-stone-200 hover:border-primary/40 transition-all flex flex-col justify-between">
-                    <div>
-                        <span class="text-xs font-bold text-primary uppercase tracking-wider block mb-1">Komisi 3</span>
-                        <h3 class="text-lg font-bold text-dark group-hover:text-primary transition-colors">Bidang Pengawasan</h3>
-                        <p class="text-stone-600 text-sm leading-relaxed mt-1.5">
-                            Mengawasi pelaksanaan program kerja, anggaran, serta akuntabilitas kinerja BEM UNS.
-                        </p>
-                    </div>
-                    <span class="inline-flex items-center gap-1.5 text-xs font-bold text-primary mt-4">
-                        Lihat Proker &amp; Anggota <svg class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-                    </span>
-                </a>
-            </div>
+                    <a href="/komisi-2" class="group py-5 px-2 flex items-center justify-between gap-6 hover:bg-light transition-colors">
+                        <div>
+                            <span class="text-xs font-bold text-primary uppercase tracking-wider">Komisi 2</span>
+                            <h3 class="text-lg font-extrabold text-dark group-hover:text-primary transition-colors mt-0.5">Aspirasi &amp; Kelembagaan</h3>
+                            <p class="text-stone-600 text-sm mt-1">Menyerap aspirasi mahasiswa, mengelola advokasi SAKTi, dan menjembatani komunikasi antar-lembaga.</p>
+                        </div>
+                        <span class="text-xs font-bold text-primary shrink-0 inline-flex items-center gap-1">Profil <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg></span>
+                    </a>
 
-            <!-- Biro -->
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-5 max-w-5xl mx-auto">
-                <a href="/biro-po" class="group bg-light hover:bg-white p-6 rounded-2xl border border-stone-200 hover:border-primary/40 transition-all flex flex-col justify-between">
-                    <div>
-                        <span class="text-xs font-bold text-primary uppercase tracking-wider block mb-1">Biro Internal</span>
-                        <h3 class="text-lg font-bold text-dark group-hover:text-primary transition-colors">Pengembangan Organisasi (PO)</h3>
-                        <p class="text-stone-600 text-sm leading-relaxed mt-1.5">
-                            Menjaga soliditas internal dan meningkatkan kapasitas kepemimpinan fungsionaris dewan.
-                        </p>
-                    </div>
-                    <span class="inline-flex items-center gap-1.5 text-xs font-bold text-primary mt-4">
-                        Lihat Proker &amp; Anggota <svg class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-                    </span>
-                </a>
+                    <a href="/komisi-3" class="group py-5 px-2 flex items-center justify-between gap-6 hover:bg-light transition-colors">
+                        <div>
+                            <span class="text-xs font-bold text-primary uppercase tracking-wider">Komisi 3</span>
+                            <h3 class="text-lg font-extrabold text-dark group-hover:text-primary transition-colors mt-0.5">Bidang Pengawasan</h3>
+                            <p class="text-stone-600 text-sm mt-1">Mengawasi pelaksanaan program kerja, anggaran, serta akuntabilitas kinerja BEM UNS.</p>
+                        </div>
+                        <span class="text-xs font-bold text-primary shrink-0 inline-flex items-center gap-1">Profil <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg></span>
+                    </a>
 
-                <a href="/biro-adkes" class="group bg-light hover:bg-white p-6 rounded-2xl border border-stone-200 hover:border-primary/40 transition-all flex flex-col justify-between">
-                    <div>
-                        <span class="text-xs font-bold text-primary uppercase tracking-wider block mb-1">Biro Internal</span>
-                        <h3 class="text-lg font-bold text-dark group-hover:text-primary transition-colors">Administrasi &amp; Kesekretariatan</h3>
-                        <p class="text-stone-600 text-sm leading-relaxed mt-1.5">
-                            Mengelola persuratan resmi, dokumentasi profil, pengarsipan, dan inventaris sekretariat.
-                        </p>
-                    </div>
-                    <span class="inline-flex items-center gap-1.5 text-xs font-bold text-primary mt-4">
-                        Lihat Proker &amp; Anggota <svg class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-                    </span>
-                </a>
+                    <a href="/biro-po" class="group py-5 px-2 flex items-center justify-between gap-6 hover:bg-light transition-colors">
+                        <div>
+                            <span class="text-xs font-bold text-primary uppercase tracking-wider">Biro Internal</span>
+                            <h3 class="text-lg font-extrabold text-dark group-hover:text-primary transition-colors mt-0.5">Pengembangan Organisasi (PO)</h3>
+                            <p class="text-stone-600 text-sm mt-1">Menjaga soliditas internal dan meningkatkan kapasitas kepemimpinan fungsionaris dewan.</p>
+                        </div>
+                        <span class="text-xs font-bold text-primary shrink-0 inline-flex items-center gap-1">Profil <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg></span>
+                    </a>
+
+                    <a href="/biro-adkes" class="group py-5 px-2 flex items-center justify-between gap-6 hover:bg-light transition-colors">
+                        <div>
+                            <span class="text-xs font-bold text-primary uppercase tracking-wider">Biro Internal</span>
+                            <h3 class="text-lg font-extrabold text-dark group-hover:text-primary transition-colors mt-0.5">Administrasi &amp; Kesekretariatan</h3>
+                            <p class="text-stone-600 text-sm mt-1">Mengelola persuratan resmi, dokumentasi profil, pengarsipan, dan inventaris sekretariat.</p>
+                        </div>
+                        <span class="text-xs font-bold text-primary shrink-0 inline-flex items-center gap-1">Profil <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg></span>
+                    </a>
+                </div>
             </div>
         </div>
     </section>
@@ -586,16 +531,16 @@
         </div>
     </section>
 
-    <!-- Banner CTA SAKTi -->
-    <section class="py-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto mb-12">
-        <div class="bg-primary text-white rounded-2xl p-8 md:p-10 flex flex-col md:flex-row items-center justify-between gap-6 shadow-md">
+    <!-- Banner CTA SAKTi (Full-Bleed Band) -->
+    <section class="bg-primary text-white py-14 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
             <div>
-                <h2 class="text-xl sm:text-2xl font-bold text-white mb-1.5">Sampaikan Aspirasi atau Pengaduan Kampus</h2>
-                <p class="text-white/80 text-sm leading-relaxed max-w-xl">
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight mb-2">Sampaikan Aspirasi atau Pengaduan Kampus</h2>
+                <p class="text-white/85 text-sm sm:text-base leading-relaxed max-w-2xl">
                     Keluhan terkait kebijakan akademik, UKT, maupun fasilitas kampus dapat dilaporkan secara aman melalui sistem SAKTi DEMA UNS.
                 </p>
             </div>
-            <a href="/form-sakti" class="inline-flex items-center gap-2.5 bg-accent text-primary font-bold px-6 py-3.5 rounded-xl hover:bg-white transition-colors text-sm shrink-0">
+            <a href="/form-sakti" class="inline-flex items-center gap-2.5 bg-accent text-primary font-bold px-7 py-3.5 rounded-lg hover:bg-white transition-colors text-sm shrink-0">
                 <span>Buat Laporan SAKTi</span>
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
             </a>
@@ -734,9 +679,9 @@
                 return;
             }
             if (prevScrollPos > current || current < 80) {
-                navbar.classList.remove('-translate-y-28', 'opacity-0');
+                navbar.classList.remove('-translate-y-full', 'opacity-0');
             } else {
-                navbar.classList.add('-translate-y-28', 'opacity-0');
+                navbar.classList.add('-translate-y-full', 'opacity-0');
             }
             prevScrollPos = current;
         });
