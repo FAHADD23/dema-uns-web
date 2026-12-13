@@ -106,7 +106,7 @@
             }
 
             if (stRef) {
-                const bgImg = hero.querySelector('img[src*="foto-uns"]');
+                const bgImg = hero.querySelector('img[src*="foto-"]');
                 if (bgImg) {
                     gsapRef.to(bgImg, {
                         yPercent: 12,
