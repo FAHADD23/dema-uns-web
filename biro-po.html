@@ -105,8 +105,8 @@
     class="bg-light text-dark font-sans antialiased selection:bg-primary selection:text-accent min-h-screen flex flex-col justify-between">
 
     <!-- Navbar -->
-    <header id="navbar" class="sticky top-0 z-50 bg-primary border-b border-white/15 transition-all duration-300">
-        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+    <header id="navbar" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[94%] max-w-7xl transition-all duration-300">
+        <nav class="bg-primary/75 backdrop-blur-xl border border-white/20 shadow-[0_8px_32px_rgba(34,3,10,0.28)] rounded-full px-5 sm:px-7 h-16 flex items-center justify-between">
             <a href="/" class="flex items-center gap-3 shrink-0">
                 <img src="assets/logo-dema.png" alt="Logo DEMA UNS" class="w-9 h-9 object-contain">
                 <div class="hidden sm:block leading-tight">
@@ -126,7 +126,7 @@
                         </svg>
                     </button>
                     <div class="absolute left-0 top-full pt-2 w-64 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 invisible group-hover:visible group-focus-within:visible transition-all duration-200">
-                        <div class="bg-primary border border-white/15 rounded-xl shadow-xl overflow-hidden py-1.5 text-left">
+                        <div class="bg-primary/90 backdrop-blur-xl border border-white/20 rounded-2xl shadow-2xl overflow-hidden py-1.5 text-left">
                             <a href="/ketua-umum" class="block px-4 py-2 text-xs text-white/90 hover:bg-white/10 hover:text-accent">Ketua Umum</a>
                             <a href="/sekjen" class="block px-4 py-2 text-xs text-white/90 hover:bg-white/10 hover:text-accent">Sekretaris Jenderal</a>
                             <a href="/komisi-1" class="block px-4 py-2 text-xs text-white/90 hover:bg-white/10 hover:text-accent">Komisi 1 — Legislasi</a>
@@ -150,7 +150,7 @@
             </button>
         </nav>
 
-        <div id="mobile-menu" class="hidden md:hidden bg-dark border-t border-white/10 px-4 py-4 flex-col gap-1.5 text-white text-sm font-medium">
+        <div id="mobile-menu" class="hidden md:hidden mt-2.5 bg-primary/90 backdrop-blur-xl border border-white/20 rounded-3xl px-4 py-4 shadow-2xl flex-col gap-1.5 text-white text-sm font-medium">
             <a href="/" class="px-3 py-2 rounded-lg hover:bg-white/10">Beranda</a>
             <div class="px-3 pt-2 pb-1 text-xs text-accent/80 font-semibold uppercase tracking-wider border-t border-white/10 mt-1">Struktur &amp; Anggota</div>
             <a href="/ketua-umum" class="px-3 py-1.5 text-xs text-white/90 hover:text-accent">Ketua Umum</a>
@@ -168,7 +168,7 @@
     </header>
 
     <!-- Hero -->
-    <section class="relative bg-dark text-white pt-20 pb-16 overflow-hidden text-center border-b border-white/10">
+    <section class="relative bg-dark text-white pt-28 pb-16 overflow-hidden text-center border-b border-white/10">
         <div class="absolute inset-0 z-0 pointer-events-none">
             <img src="assets/foto-uns.webp" alt="" class="w-full h-full object-cover object-center opacity-15 mix-blend-luminosity">
             <div class="absolute inset-0 bg-gradient-to-r from-dark via-dark/95 to-primary/40"></div>
