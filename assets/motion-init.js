@@ -1,8 +1,39 @@
 (function () {
     'use strict';
 
+    function initNavbarScroll(lenis) {
+        const navbar = document.getElementById('navbar');
+        if (!navbar || navbar.dataset.scrollBound === '1') return;
+        navbar.dataset.scrollBound = '1';
+
+        let lastY = window.scrollY || window.pageYOffset || 0;
+        const onScroll = (currentY) => {
+            const y = typeof currentY === 'number' ? currentY : (window.scrollY || window.pageYOffset || 0);
+            const mobileMenu = document.getElementById('mobile-menu');
+            if (mobileMenu && !mobileMenu.classList.contains('hidden')) {
+                lastY = y;
+                return;
+            }
+            if (y <= 80 || y < lastY - 4) {
+                navbar.classList.remove('-translate-y-28', 'opacity-0', 'pointer-events-none');
+            } else if (y > lastY + 4 && y > 80) {
+                navbar.classList.add('-translate-y-28', 'opacity-0', 'pointer-events-none');
+            }
+            lastY = y;
+        };
+
+        if (lenis && typeof lenis.on === 'function') {
+            lenis.on('scroll', (e) => onScroll(e.scroll));
+        } else {
+            window.addEventListener('scroll', () => onScroll(), { passive: true });
+        }
+    }
+
     const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReduced) return;
+    if (prefersReduced) {
+        document.addEventListener('DOMContentLoaded', () => initNavbarScroll(null));
+        return;
+    }
 
     function injectLenisStyles() {
         if (document.getElementById('lenis-base-css')) return;
@@ -139,7 +170,8 @@
 
     document.addEventListener('DOMContentLoaded', () => {
         const { gsapRef, stRef } = initGsap();
-        initLenis(gsapRef, stRef);
+        const lenis = initLenis(gsapRef, stRef);
+        initNavbarScroll(lenis);
         initMotion();
     });
 })();
