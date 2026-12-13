@@ -57,7 +57,7 @@
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
                 <span>Kembali ke Portal SAKTi</span>
             </a>
-            <span class="text-xs text-stone-400 font-medium">Komisi II DEMA UNS</span>
+            <span class="text-xs text-stone-500 font-medium">Komisi II DEMA UNS</span>
         </div>
 
         <!-- Kontainer Utama -->
@@ -100,11 +100,11 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                         <label for="nama" class="block text-xs font-bold text-dark uppercase tracking-wider mb-2">Nama Lengkap <span class="text-rose-600">*</span></label>
-                        <input type="text" id="nama" maxlength="100" autocomplete="name" placeholder="Sesuai Kartu Tanda Mahasiswa" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 focus:outline-none focus:border-primary bg-light text-sm" required>
+                        <input type="text" id="nama" maxlength="100" autocomplete="name" placeholder="Sesuai Kartu Tanda Mahasiswa" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary/25 bg-light text-sm" required>
                     </div>
                     <div>
                         <label for="nim" class="block text-xs font-bold text-dark uppercase tracking-wider mb-2">NIM <span class="text-rose-600">*</span></label>
-                        <input type="text" id="nim" maxlength="30" placeholder="Contoh: I0925001" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 focus:outline-none focus:border-primary bg-light text-sm" required>
+                        <input type="text" id="nim" maxlength="30" placeholder="Contoh: I0925001" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary/25 bg-light text-sm" required>
                     </div>
                 </div>
 
@@ -112,7 +112,7 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                         <label for="fakultas" class="block text-xs font-bold text-dark uppercase tracking-wider mb-2">Fakultas / Sekolah <span class="text-rose-600">*</span></label>
-                        <select id="fakultas" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 focus:outline-none focus:border-primary bg-light text-dark text-sm font-medium cursor-pointer" required>
+                        <select id="fakultas" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary/25 bg-light text-dark text-sm font-medium cursor-pointer" required>
                             <option value="" disabled selected>-- Pilih Fakultas --</option>
                             <option value="Fakultas Teknik">Fakultas Teknik (FT)</option>
                             <option value="FKIP">FKIP</option>
@@ -137,7 +137,7 @@
                             placeholder="081234567890"
                             maxlength="15"
                             inputmode="numeric"
-                            class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 focus:outline-none focus:border-primary bg-light text-sm">
+                            class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary/25 bg-light text-sm">
                         <p id="error-kontak" class="text-xs text-rose-600 font-semibold mt-1 hidden"></p>
                     </div>
                 </div>
@@ -154,7 +154,7 @@
                 <!-- Jenis Pengajuan -->
                 <div>
                     <label for="kategori" class="block text-xs font-bold text-dark uppercase tracking-wider mb-2">Kategori Laporan <span class="text-rose-600">*</span></label>
-                    <select id="kategori" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 focus:outline-none focus:border-primary bg-light text-dark text-sm font-medium cursor-pointer" required>
+                    <select id="kategori" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary/25 bg-light text-dark text-sm font-medium cursor-pointer" required>
                         <option value="" disabled selected>-- Pilih Kategori --</option>
                         <option value="Akademik">Akademik &amp; UKT</option>
                         <option value="Fasilitas">Fasilitas Kampus</option>
@@ -165,19 +165,19 @@
                 <!-- Judul Laporan -->
                 <div>
                     <label for="judul" class="block text-xs font-bold text-dark uppercase tracking-wider mb-2">Pokok Masalah / Judul Laporan <span class="text-rose-600">*</span></label>
-                    <input type="text" id="judul" maxlength="150" placeholder="Ringkasan pokok permasalahan secara singkat" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 focus:outline-none focus:border-primary bg-light text-sm" required>
+                    <input type="text" id="judul" maxlength="150" placeholder="Ringkasan pokok permasalahan secara singkat" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary/25 bg-light text-sm" required>
                 </div>
 
                 <!-- Detail Laporan -->
                 <div>
                     <label for="detail" class="block text-xs font-bold text-dark uppercase tracking-wider mb-2">Detail Kronologi &amp; Aspirasi <span class="text-rose-600">*</span></label>
-                    <textarea id="detail" rows="5" maxlength="3000" placeholder="Uraikan kronologi kejadian, lokasi/fakultas terkait, serta harapan penyelesaian..." class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 focus:outline-none focus:border-primary bg-light text-sm" required></textarea>
+                    <textarea id="detail" rows="5" maxlength="3000" placeholder="Uraikan kronologi kejadian, lokasi/fakultas terkait, serta harapan penyelesaian..." class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary/25 bg-light text-sm" required></textarea>
                 </div>
 
                 <!-- Link Bukti Pendukung -->
                 <div>
                     <label for="link-bukti" class="block text-xs font-bold text-dark uppercase tracking-wider mb-2">Tautan Bukti Pendukung (Opsional)</label>
-                    <input type="url" id="link-bukti" maxlength="300" placeholder="https://drive.google.com/..." class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 focus:outline-none focus:border-primary bg-light text-sm">
+                    <input type="url" id="link-bukti" maxlength="300" placeholder="https://drive.google.com/..." class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary/25 bg-light text-sm">
                     <p class="text-xs text-stone-500 mt-1">Wajib menggunakan protokol aman (https://) apabila menyertakan tautan Google Drive atau dokumen cloud.</p>
                 </div>
 

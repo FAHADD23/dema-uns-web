@@ -65,7 +65,7 @@
                 <a href="/" class="hover:text-accent transition-colors pb-0.5">Beranda</a>
 
                 <div class="relative group">
-                    <button type="button" class="hover:text-accent transition-colors pb-0.5 flex items-center gap-1.5 focus:outline-none">
+                    <button type="button" class="hover:text-accent transition-colors pb-0.5 flex items-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-primary rounded-lg">
                         <span>Anggota</span>
                         <svg class="w-3.5 h-3.5 transition-transform group-hover:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
@@ -89,7 +89,7 @@
                 <a href="/produk-hukum" class="hover:text-accent transition-colors pb-0.5">Produk Hukum</a>
             </div>
 
-            <button type="button" onclick="toggleMobileMenu()" aria-label="Buka menu navigasi" class="md:hidden text-white hover:text-accent p-1.5 focus:outline-none">
+            <button type="button" onclick="toggleMobileMenu()" aria-label="Buka menu navigasi" class="md:hidden text-white hover:text-accent p-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-primary rounded-lg">
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
                 </svg>
@@ -188,7 +188,7 @@
                 </div>
                 <div>
                     <label for="filter-bidang" class="sr-only">Filter berdasarkan komisi atau bidang</label>
-                    <select id="filter-bidang" class="px-4 py-2.5 bg-white border border-stone-200 rounded-xl text-xs sm:text-sm font-semibold text-stone-700 focus:outline-none focus:border-primary cursor-pointer">
+                    <select id="filter-bidang" class="px-4 py-2.5 bg-white border border-stone-200 rounded-xl text-xs sm:text-sm font-semibold text-stone-700 focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary/25 cursor-pointer">
                         <option value="all">Semua Bidang / Komisi</option>
                         <option value="legislasi">Komisi 1 — Legislasi</option>
                         <option value="aspirasi">Komisi 2 — Aspirasi &amp; Kelembagaan</option>
@@ -210,7 +210,7 @@
                     </div>
                     <div class="p-5 flex flex-col flex-1 justify-between">
                         <div>
-                            <time class="text-xs text-stone-400 font-medium block mb-1.5">12 September 2026</time>
+                            <time class="text-xs text-stone-500 font-medium block mb-1.5">12 September 2026</time>
                             <h4 class="text-base font-bold text-dark mb-2 leading-snug">
                                 Pleno Tengah DEMA UNS 2026
                             </h4>
@@ -233,7 +233,7 @@
                     </div>
                     <div class="p-5 flex flex-col flex-1 justify-between">
                         <div>
-                            <time class="text-xs text-stone-400 font-medium block mb-1.5">8 September 2026</time>
+                            <time class="text-xs text-stone-500 font-medium block mb-1.5">8 September 2026</time>
                             <h4 class="text-base font-bold text-dark mb-2 leading-snug">
                                 Serap Aspirasi Fakultas Kedokteran UNS
                             </h4>
@@ -256,7 +256,7 @@
                     </div>
                     <div class="p-5 flex flex-col flex-1 justify-between">
                         <div>
-                            <time class="text-xs text-stone-400 font-medium block mb-1.5">18 September 2026</time>
+                            <time class="text-xs text-stone-500 font-medium block mb-1.5">18 September 2026</time>
                             <h4 class="text-base font-bold text-dark mb-2 leading-snug">
                                 Sarasehan DEMA UNS &times; BEM UNS 2026
                             </h4>
@@ -279,7 +279,7 @@
                     </div>
                     <div class="p-5 flex flex-col flex-1 justify-between">
                         <div>
-                            <time class="text-xs text-stone-400 font-medium block mb-1.5">12 Juni 2026</time>
+                            <time class="text-xs text-stone-500 font-medium block mb-1.5">12 Juni 2026</time>
                             <h4 class="text-base font-bold text-dark mb-2 leading-snug">
                                 Sambang Fakultas: DEMA UNS &times; DEMA FKIP UNS
                             </h4>
@@ -302,7 +302,7 @@
                     </div>
                     <div class="p-5 flex flex-col flex-1 justify-between">
                         <div>
-                            <time class="text-xs text-stone-400 font-medium block mb-1.5">3 Juni 2026</time>
+                            <time class="text-xs text-stone-500 font-medium block mb-1.5">3 Juni 2026</time>
                             <h4 class="text-base font-bold text-dark mb-2 leading-snug">
                                 Studi Banding DEMA UNS &times; DPM UNTAR
                             </h4>
@@ -325,7 +325,7 @@
                     </div>
                     <div class="p-5 flex flex-col flex-1 justify-between">
                         <div>
-                            <time class="text-xs text-stone-400 font-medium block mb-1.5">23 Mei 2026</time>
+                            <time class="text-xs text-stone-500 font-medium block mb-1.5">23 Mei 2026</time>
                             <h4 class="text-base font-bold text-dark mb-2 leading-snug">
                                 Sidang Paripurna I DEMA UNS 2026
                             </h4>
@@ -387,7 +387,7 @@
                     </div>
                 </div>
             </div>
-            <div class="border-t border-white/10 pt-6 flex flex-col sm:flex-row justify-between items-center text-xs text-white/50">
+            <div class="border-t border-white/10 pt-6 flex flex-col sm:flex-row justify-between items-center text-xs text-white/75">
                 <p>&copy; 2026 Dewan Mahasiswa Universitas Sebelas Maret.</p>
                 <p class="mt-1 sm:mt-0">Parlemen Berdikari</p>
             </div>
@@ -399,7 +399,7 @@
         <div id="wa-panel" class="hidden flex-col gap-2.5 bg-primary border border-white/15 p-4 rounded-2xl shadow-xl mb-2.5 w-72 text-white">
             <div class="border-b border-white/10 pb-2 flex items-center justify-between">
                 <span class="text-xs font-bold uppercase tracking-wider text-accent">Narahubung DEMA UNS</span>
-                <button type="button" onclick="toggleWaPanel()" aria-label="Tutup panel kontak" class="text-white/60 hover:text-white">
+                <button type="button" onclick="toggleWaPanel()" aria-label="Tutup panel kontak" class="text-white/75 hover:text-white">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
                 </button>
             </div>
@@ -514,7 +514,7 @@
                     body.className = 'p-5 flex flex-col flex-1 justify-between';
                     const top = document.createElement('div');
                     const time = document.createElement('time');
-                    time.className = 'text-xs text-stone-400 font-medium block mb-1.5';
+                    time.className = 'text-xs text-stone-500 font-medium block mb-1.5';
                     time.textContent = act.date_label;
                     const h4 = document.createElement('h4');
                     h4.className = 'text-base font-bold text-dark mb-2 leading-snug';

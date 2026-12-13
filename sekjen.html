@@ -45,7 +45,17 @@
             window.history.replaceState(null, '', cleanPath + window.location.search + window.location.hash);
         }
         document.querySelectorAll('.portrait-wrap').forEach(el => {
-            el.addEventListener('click', () => el.classList.toggle('is-colored'));
+            const toggle = () => {
+                const active = el.classList.toggle('is-colored');
+                el.setAttribute('aria-pressed', String(active));
+            };
+            el.addEventListener('click', toggle);
+            el.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    toggle();
+                }
+            });
         });
     </script>
     <style>
@@ -77,6 +87,13 @@
         .portrait-wrap.is-colored::after {
             opacity: 0;
         }
+        .portrait-wrap:focus-visible {
+            outline: 3px solid #7F011F;
+            outline-offset: 2px;
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .portrait-wrap img, .portrait-wrap::after { transition: none; }
+        }
     </style>
 </head>
 <body class="bg-light text-dark font-sans antialiased selection:bg-primary selection:text-accent min-h-screen flex flex-col justify-between">
@@ -96,7 +113,7 @@
                 <a href="/" class="hover:text-accent transition-colors pb-0.5">Beranda</a>
 
                 <div class="relative group">
-                    <button type="button" class="text-accent border-b-2 border-accent pb-0.5 flex items-center gap-1.5 focus:outline-none">
+                    <button type="button" class="text-accent border-b-2 border-accent pb-0.5 flex items-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-primary rounded-lg">
                         <span>Anggota</span>
                         <svg class="w-3.5 h-3.5 transition-transform group-hover:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
@@ -120,7 +137,7 @@
                 <a href="/produk-hukum" class="hover:text-accent transition-colors pb-0.5">Produk Hukum</a>
             </div>
 
-            <button type="button" onclick="toggleMobileMenu()" aria-label="Buka menu navigasi" class="md:hidden text-white hover:text-accent p-1.5 focus:outline-none">
+            <button type="button" onclick="toggleMobileMenu()" aria-label="Buka menu navigasi" class="md:hidden text-white hover:text-accent p-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-primary rounded-lg">
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
                 </svg>
@@ -161,7 +178,7 @@
     <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 w-full flex-1">
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-start">
             <div class="bg-white rounded-2xl border border-stone-200 shadow-sm overflow-hidden md:col-span-1">
-                <div class="portrait-wrap aspect-[3/4] w-full bg-white">
+                <div tabindex="0" role="button" aria-pressed="false" aria-label="Tampilkan atau sembunyikan warna foto" class="portrait-wrap aspect-[3/4] w-full bg-white">
                     <img src="assets/foto-ella.webp" alt="Gabriella Adisti Kurnia Diva" loading="lazy" decoding="async" class="w-full h-full object-cover object-top">
                 </div>
                 <div class="p-6">
@@ -204,7 +221,7 @@
 
     <!-- Footer -->
     <footer class="bg-dark text-white py-8 border-t-2 border-primary">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-2 text-xs text-white/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-2 text-xs text-white/75">
             <p>&copy; 2026 Dewan Mahasiswa Universitas Sebelas Maret.</p>
             <p>Parlemen Berdikari</p>
         </div>

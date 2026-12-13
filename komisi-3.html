@@ -45,7 +45,17 @@
             window.history.replaceState(null, '', cleanPath + window.location.search + window.location.hash);
         }
         document.querySelectorAll('.portrait-wrap').forEach(el => {
-            el.addEventListener('click', () => el.classList.toggle('is-colored'));
+            const toggle = () => {
+                const active = el.classList.toggle('is-colored');
+                el.setAttribute('aria-pressed', String(active));
+            };
+            el.addEventListener('click', toggle);
+            el.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    toggle();
+                }
+            });
         });
     </script>
     <style>
@@ -77,6 +87,13 @@
         .portrait-wrap.is-colored::after {
             opacity: 0;
         }
+        .portrait-wrap:focus-visible {
+            outline: 3px solid #7F011F;
+            outline-offset: 2px;
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .portrait-wrap img, .portrait-wrap::after { transition: none; }
+        }
     </style>
 </head>
 <body class="bg-light text-dark font-sans antialiased selection:bg-primary selection:text-accent min-h-screen flex flex-col justify-between">
@@ -96,7 +113,7 @@
                 <a href="/" class="hover:text-accent transition-colors pb-0.5">Beranda</a>
 
                 <div class="relative group">
-                    <button type="button" class="text-accent border-b-2 border-accent pb-0.5 flex items-center gap-1.5 focus:outline-none">
+                    <button type="button" class="text-accent border-b-2 border-accent pb-0.5 flex items-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-primary rounded-lg">
                         <span>Anggota</span>
                         <svg class="w-3.5 h-3.5 transition-transform group-hover:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
@@ -120,7 +137,7 @@
                 <a href="/produk-hukum" class="hover:text-accent transition-colors pb-0.5">Produk Hukum</a>
             </div>
 
-            <button type="button" onclick="toggleMobileMenu()" aria-label="Buka menu navigasi" class="md:hidden text-white hover:text-accent p-1.5 focus:outline-none">
+            <button type="button" onclick="toggleMobileMenu()" aria-label="Buka menu navigasi" class="md:hidden text-white hover:text-accent p-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-primary rounded-lg">
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
                 </svg>
@@ -204,11 +221,11 @@
 
         <!-- Struktur Anggota -->
         <div>
-            <h2 class="text-center text-xs font-bold text-stone-400 uppercase tracking-widest mb-6">Fungsionaris Komisi 3 Pengawasan</h2>
+            <h2 class="text-center text-xs font-bold text-stone-500 uppercase tracking-widest mb-6">Fungsionaris Komisi 3 Pengawasan</h2>
 
             <div class="max-w-3xl mx-auto mb-10">
                 <div class="bg-white rounded-2xl border border-stone-200 shadow-sm overflow-hidden grid grid-cols-1 sm:grid-cols-12">
-                    <div class="portrait-wrap sm:col-span-5 aspect-[3/4] sm:aspect-auto sm:h-80 bg-white">
+                    <div tabindex="0" role="button" aria-pressed="false" aria-label="Tampilkan atau sembunyikan warna foto" class="portrait-wrap sm:col-span-5 aspect-[3/4] sm:aspect-auto sm:h-80 bg-white">
                         <img src="assets/foto-radit.webp" alt="Raditya Aruna Pradipa" loading="lazy" decoding="async" class="w-full h-full object-cover object-top">
                     </div>
                     <div class="sm:col-span-7 p-6 sm:p-8 flex flex-col justify-between bg-gradient-to-br from-white to-light">
@@ -223,7 +240,7 @@
 
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto">
                 <div class="bg-white text-dark border-stone-200 rounded-2xl border shadow-sm overflow-hidden group">
-                    <div class="portrait-wrap aspect-[3/4] w-full bg-white">
+                    <div tabindex="0" role="button" aria-pressed="false" aria-label="Tampilkan atau sembunyikan warna foto" class="portrait-wrap aspect-[3/4] w-full bg-white">
                         <img src="assets/foto-alif.webp" alt="Alif Rizkie Amdani" loading="lazy" decoding="async" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-300">
                     </div>
                     <div class="p-5">
@@ -233,7 +250,7 @@
                     </div>
                 </div>
                 <div class="bg-primary text-white border-primary rounded-2xl border shadow-sm overflow-hidden group">
-                    <div class="portrait-wrap aspect-[3/4] w-full bg-white">
+                    <div tabindex="0" role="button" aria-pressed="false" aria-label="Tampilkan atau sembunyikan warna foto" class="portrait-wrap aspect-[3/4] w-full bg-white">
                         <img src="assets/foto-abel.webp" alt="Abella Agustina" loading="lazy" decoding="async" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-300">
                     </div>
                     <div class="p-5">
@@ -243,7 +260,7 @@
                     </div>
                 </div>
                 <div class="bg-white text-dark border-stone-200 rounded-2xl border shadow-sm overflow-hidden group">
-                    <div class="portrait-wrap aspect-[3/4] w-full bg-white">
+                    <div tabindex="0" role="button" aria-pressed="false" aria-label="Tampilkan atau sembunyikan warna foto" class="portrait-wrap aspect-[3/4] w-full bg-white">
                         <img src="assets/foto-avey.webp" alt="Avelita Mehwa Repahjanu" loading="lazy" decoding="async" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-300">
                     </div>
                     <div class="p-5">
@@ -259,7 +276,7 @@
 
     <!-- Footer -->
     <footer class="bg-dark text-white py-8 border-t-2 border-primary">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-2 text-xs text-white/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-2 text-xs text-white/75">
             <p>&copy; 2026 Dewan Mahasiswa Universitas Sebelas Maret.</p>
             <p>Parlemen Berdikari</p>
         </div>

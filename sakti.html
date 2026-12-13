@@ -65,7 +65,7 @@
                 <a href="/" class="hover:text-accent transition-colors pb-0.5">Beranda</a>
 
                 <div class="relative group">
-                    <button type="button" class="hover:text-accent transition-colors pb-0.5 flex items-center gap-1.5 focus:outline-none">
+                    <button type="button" class="hover:text-accent transition-colors pb-0.5 flex items-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-primary rounded-lg">
                         <span>Anggota</span>
                         <svg class="w-3.5 h-3.5 transition-transform group-hover:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
@@ -89,7 +89,7 @@
                 <a href="/produk-hukum" class="hover:text-accent transition-colors pb-0.5">Produk Hukum</a>
             </div>
 
-            <button type="button" onclick="toggleMobileMenu()" aria-label="Buka menu navigasi" class="md:hidden text-white hover:text-accent p-1.5 focus:outline-none">
+            <button type="button" onclick="toggleMobileMenu()" aria-label="Buka menu navigasi" class="md:hidden text-white hover:text-accent p-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-primary rounded-lg">
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
                 </svg>
@@ -225,12 +225,12 @@
             <div class="mb-5 flex flex-col sm:flex-row gap-3 justify-between items-stretch sm:items-center">
                 <div class="relative w-full sm:max-w-xs">
                     <label for="input-search" class="sr-only">Cari ID atau Judul Laporan</label>
-                    <input type="text" id="input-search" maxlength="100" placeholder="Cari ID atau pokok masalah..." class="w-full pl-10 pr-4 py-2.5 bg-white border border-stone-200 rounded-xl text-sm focus:outline-none focus:border-primary">
-                    <svg class="w-4 h-4 text-stone-400 absolute left-3.5 top-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                    <input type="text" id="input-search" maxlength="100" placeholder="Cari ID atau pokok masalah..." class="w-full pl-10 pr-4 py-2.5 bg-white border border-stone-200 rounded-xl text-sm focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary/25">
+                    <svg class="w-4 h-4 text-stone-500 absolute left-3.5 top-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
                 </div>
                 <div class="w-full sm:w-auto">
                     <label for="select-status" class="sr-only">Filter Status</label>
-                    <select id="select-status" class="w-full sm:w-auto px-4 py-2.5 bg-white border border-stone-200 rounded-xl text-sm focus:outline-none focus:border-primary text-stone-700 font-medium cursor-pointer">
+                    <select id="select-status" class="w-full sm:w-auto px-4 py-2.5 bg-white border border-stone-200 rounded-xl text-sm focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary/25 text-stone-700 font-medium cursor-pointer">
                         <option value="semua">Semua Status</option>
                         <option value="Selesai">Selesai</option>
                         <option value="Proses">Proses</option>
@@ -284,11 +284,11 @@
                     <span id="modal-kategori" class="px-3 py-1 rounded-md text-xs font-bold bg-stone-100 text-stone-700 border border-stone-200">Kategori</span>
                 </div>
                 <div>
-                    <h4 class="text-xs text-stone-400 font-bold uppercase tracking-wider mb-1">Pokok Masalah</h4>
+                    <h4 class="text-xs text-stone-500 font-bold uppercase tracking-wider mb-1">Pokok Masalah</h4>
                     <p id="modal-judul" class="text-dark font-bold text-lg leading-snug"></p>
                 </div>
                 <div>
-                    <h4 class="text-xs text-stone-400 font-bold uppercase tracking-wider mb-1.5">Kronologi / Isi Aspirasi</h4>
+                    <h4 class="text-xs text-stone-500 font-bold uppercase tracking-wider mb-1.5">Kronologi / Isi Aspirasi</h4>
                     <div class="bg-light p-4 rounded-xl border border-stone-200">
                         <p id="modal-detail-teks" class="text-sm text-stone-700 leading-relaxed whitespace-pre-wrap"></p>
                     </div>
@@ -354,7 +354,7 @@
                     </div>
                 </div>
             </div>
-            <div class="border-t border-white/10 pt-6 flex flex-col sm:flex-row justify-between items-center text-xs text-white/50">
+            <div class="border-t border-white/10 pt-6 flex flex-col sm:flex-row justify-between items-center text-xs text-white/75">
                 <p>&copy; 2026 Dewan Mahasiswa Universitas Sebelas Maret.</p>
                 <p class="mt-1 sm:mt-0">Parlemen Berdikari</p>
             </div>
@@ -366,7 +366,7 @@
         <div id="wa-panel" class="hidden flex-col gap-2.5 bg-primary border border-white/15 p-4 rounded-2xl shadow-xl mb-2.5 w-72 text-white">
             <div class="border-b border-white/10 pb-2 flex items-center justify-between">
                 <span class="text-xs font-bold uppercase tracking-wider text-accent">Narahubung DEMA UNS</span>
-                <button type="button" onclick="toggleWaPanel()" aria-label="Tutup panel kontak" class="text-white/60 hover:text-white">
+                <button type="button" onclick="toggleWaPanel()" aria-label="Tutup panel kontak" class="text-white/75 hover:text-white">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
                 </button>
             </div>

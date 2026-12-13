@@ -32,7 +32,7 @@
                 </p>
                 <div>
                     <label for="del-reason" class="block text-xs font-bold uppercase tracking-wider mb-1.5">Alasan Penghapusan (Opsional)</label>
-                    <input type="text" id="del-reason" maxlength="200" placeholder="Contoh: Duplikat / Spam / Pengujian" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 bg-light text-sm focus:outline-none focus:border-primary">
+                    <input type="text" id="del-reason" maxlength="200" placeholder="Contoh: Duplikat / Spam / Pengujian" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 bg-light text-sm focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary/25">
                 </div>
                 <div class="flex justify-end gap-2.5 pt-2">
                     <button type="button" id="cancel-delete-modal" class="px-4 py-2 rounded-xl border border-stone-200 text-xs font-bold hover:bg-stone-100 cursor-pointer">Batal</button>
@@ -161,27 +161,27 @@
             <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
                 <div class="bg-white rounded-2xl p-5 border border-stone-200 shadow-sm">
                     <p class="text-xs text-stone-500 font-bold uppercase tracking-wider">Total Laporan</p>
-                    <p id="adm-stat-total" class="text-3xl font-extrabold text-primary mt-1">0</p>
+                    <p id="adm-stat-total" class="text-3xl font-extrabold text-primary mt-1 tabular-nums">0</p>
                 </div>
                 <div class="bg-white rounded-2xl p-5 border border-stone-200 shadow-sm">
                     <p class="text-xs text-stone-500 font-bold uppercase tracking-wider">Verifikasi Admin</p>
-                    <p id="adm-stat-verif" class="text-3xl font-extrabold text-blue-600 mt-1">0</p>
+                    <p id="adm-stat-verif" class="text-3xl font-extrabold text-blue-600 mt-1 tabular-nums">0</p>
                 </div>
                 <div class="bg-white rounded-2xl p-5 border border-stone-200 shadow-sm">
                     <p class="text-xs text-stone-500 font-bold uppercase tracking-wider">Dalam Proses</p>
-                    <p id="adm-stat-proses" class="text-3xl font-extrabold text-amber-600 mt-1">0</p>
+                    <p id="adm-stat-proses" class="text-3xl font-extrabold text-amber-600 mt-1 tabular-nums">0</p>
                 </div>
                 <div class="bg-white rounded-2xl p-5 border border-stone-200 shadow-sm">
                     <p class="text-xs text-stone-500 font-bold uppercase tracking-wider">Selesai</p>
-                    <p id="adm-stat-selesai" class="text-3xl font-extrabold text-emerald-600 mt-1">0</p>
+                    <p id="adm-stat-selesai" class="text-3xl font-extrabold text-emerald-600 mt-1 tabular-nums">0</p>
                 </div>
             </div>
 
             <div class="flex flex-col sm:flex-row gap-3 justify-between items-stretch sm:items-center">
                 <input type="text" id="sakti-search" placeholder="Cari token, nama, atau judul laporan..."
-                    class="w-full sm:max-w-sm px-4 py-2.5 bg-white border border-stone-200 rounded-xl text-sm focus:outline-none focus:border-primary">
+                    class="w-full sm:max-w-sm px-4 py-2.5 bg-white border border-stone-200 rounded-xl text-sm focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary/25">
                 <div class="flex items-center gap-2.5">
-                    <select id="sakti-filter" class="px-4 py-2.5 bg-white border border-stone-200 rounded-xl text-sm font-medium text-stone-700 focus:outline-none focus:border-primary cursor-pointer">
+                    <select id="sakti-filter" class="px-4 py-2.5 bg-white border border-stone-200 rounded-xl text-sm font-medium text-stone-700 focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary/25 cursor-pointer">
                         <option value="all">Semua Status</option>
                         <option value="Verifikasi Admin">Verifikasi Admin</option>
                         <option value="Proses">Proses</option>
@@ -221,25 +221,25 @@
                 <form id="agenda-form" class="space-y-4">
                     <div>
                         <label for="ag-date" class="block text-xs font-bold uppercase tracking-wider mb-1.5">Tanggal</label>
-                        <input type="date" id="ag-date" required class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 bg-light text-sm focus:outline-none focus:border-primary">
+                        <input type="date" id="ag-date" required class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 bg-light text-sm focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary/25">
                     </div>
                     <div class="grid grid-cols-2 gap-3">
                         <div>
                             <label for="ag-time" class="block text-xs font-bold uppercase tracking-wider mb-1.5">Waktu</label>
-                            <input type="text" id="ag-time" placeholder="09.00 WIB" required class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 bg-light text-sm focus:outline-none focus:border-primary">
+                            <input type="text" id="ag-time" placeholder="09.00 WIB" required class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 bg-light text-sm focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary/25">
                         </div>
                         <div>
                             <label for="ag-loc" class="block text-xs font-bold uppercase tracking-wider mb-1.5">Lokasi</label>
-                            <input type="text" id="ag-loc" placeholder="Gedung Graha Ormawa" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 bg-light text-sm focus:outline-none focus:border-primary">
+                            <input type="text" id="ag-loc" placeholder="Gedung Graha Ormawa" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 bg-light text-sm focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary/25">
                         </div>
                     </div>
                     <div>
                         <label for="ag-title" class="block text-xs font-bold uppercase tracking-wider mb-1.5">Judul Agenda</label>
-                        <input type="text" id="ag-title" placeholder="Sidang Paripurna III DEMA UNS" required class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 bg-light text-sm focus:outline-none focus:border-primary">
+                        <input type="text" id="ag-title" placeholder="Sidang Paripurna III DEMA UNS" required class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 bg-light text-sm focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary/25">
                     </div>
                     <div>
                         <label for="ag-desc" class="block text-xs font-bold uppercase tracking-wider mb-1.5">Deskripsi</label>
-                        <textarea id="ag-desc" rows="3" placeholder="Keterangan singkat agenda..." class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 bg-light text-sm focus:outline-none focus:border-primary"></textarea>
+                        <textarea id="ag-desc" rows="3" placeholder="Keterangan singkat agenda..." class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 bg-light text-sm focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary/25"></textarea>
                     </div>
                     <button type="submit" class="w-full bg-primary hover:bg-dark text-white font-bold py-3 rounded-xl text-sm transition-colors cursor-pointer">
                         Simpan Agenda
@@ -260,7 +260,7 @@
                     <div class="grid grid-cols-2 gap-3">
                         <div>
                             <label for="act-cat" class="block text-xs font-bold uppercase tracking-wider mb-1.5">Kategori</label>
-                            <select id="act-cat" required class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 bg-light text-sm focus:outline-none focus:border-primary">
+                            <select id="act-cat" required class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 bg-light text-sm focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary/25">
                                 <option value="legislasi">Legislasi</option>
                                 <option value="aspirasi">Aspirasi</option>
                                 <option value="pengawasan">Pengawasan</option>
@@ -270,20 +270,20 @@
                         </div>
                         <div>
                             <label for="act-badge" class="block text-xs font-bold uppercase tracking-wider mb-1.5">Label Badge</label>
-                            <input type="text" id="act-badge" placeholder="Komisi 1 Legislasi" required class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 bg-light text-sm focus:outline-none focus:border-primary">
+                            <input type="text" id="act-badge" placeholder="Komisi 1 Legislasi" required class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 bg-light text-sm focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary/25">
                         </div>
                     </div>
                     <div>
                         <label for="act-date" class="block text-xs font-bold uppercase tracking-wider mb-1.5">Tanggal Tampil</label>
-                        <input type="text" id="act-date" placeholder="15 Oktober 2026" required class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 bg-light text-sm focus:outline-none focus:border-primary">
+                        <input type="text" id="act-date" placeholder="15 Oktober 2026" required class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 bg-light text-sm focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary/25">
                     </div>
                     <div>
                         <label for="act-title" class="block text-xs font-bold uppercase tracking-wider mb-1.5">Judul Aktivitas</label>
-                        <input type="text" id="act-title" placeholder="Judul kegiatan..." required class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 bg-light text-sm focus:outline-none focus:border-primary">
+                        <input type="text" id="act-title" placeholder="Judul kegiatan..." required class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 bg-light text-sm focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary/25">
                     </div>
                     <div>
                         <label for="act-summary" class="block text-xs font-bold uppercase tracking-wider mb-1.5">Ringkasan</label>
-                        <textarea id="act-summary" rows="3" placeholder="Ringkasan kegiatan..." required class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 bg-light text-sm focus:outline-none focus:border-primary"></textarea>
+                        <textarea id="act-summary" rows="3" placeholder="Ringkasan kegiatan..." required class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 bg-light text-sm focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary/25"></textarea>
                     </div>
                     <div>
                         <label for="act-img-upload" class="block text-xs font-bold uppercase tracking-wider mb-1.5">Unggah Foto Kegiatan</label>
@@ -291,11 +291,11 @@
                     </div>
                     <div>
                         <label for="act-img" class="block text-xs font-bold uppercase tracking-wider mb-1.5">Atau Path / URL Gambar (Opsional)</label>
-                        <input type="text" id="act-img" placeholder="assets/berita-utama.webp" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 bg-light text-sm focus:outline-none focus:border-primary">
+                        <input type="text" id="act-img" placeholder="assets/berita-utama.webp" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 bg-light text-sm focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary/25">
                     </div>
                     <div>
                         <label for="act-ig" class="block text-xs font-bold uppercase tracking-wider mb-1.5">Tautan Instagram</label>
-                        <input type="url" id="act-ig" placeholder="https://www.instagram.com/p/..." required class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 bg-light text-sm focus:outline-none focus:border-primary">
+                        <input type="url" id="act-ig" placeholder="https://www.instagram.com/p/..." required class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 bg-light text-sm focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary/25">
                     </div>
                     <button type="submit" class="w-full bg-primary hover:bg-dark text-white font-bold py-3 rounded-xl text-sm transition-colors cursor-pointer">
                         Simpan Aktivitas
@@ -315,7 +315,7 @@
                     <div class="grid grid-cols-2 gap-3">
                         <div>
                             <label for="hk-cat" class="block text-xs font-bold uppercase tracking-wider mb-1.5">Kategori</label>
-                            <select id="hk-cat" required class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 bg-light text-sm focus:outline-none focus:border-primary">
+                            <select id="hk-cat" required class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 bg-light text-sm focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary/25">
                                 <option value="uu">Undang-Undang (UU)</option>
                                 <option value="perma">Peraturan DEMA</option>
                                 <option value="adart">AD/ART KBM UNS</option>
@@ -323,7 +323,7 @@
                         </div>
                         <div>
                             <label for="hk-status" class="block text-xs font-bold uppercase tracking-wider mb-1.5">Status</label>
-                            <select id="hk-status" required class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 bg-light text-sm focus:outline-none focus:border-primary">
+                            <select id="hk-status" required class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 bg-light text-sm focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary/25">
                                 <option value="Berlaku">Berlaku</option>
                                 <option value="Dicabut">Dicabut</option>
                             </select>
@@ -331,29 +331,29 @@
                     </div>
                     <div>
                         <label for="hk-title" class="block text-xs font-bold uppercase tracking-wider mb-1.5">Judul Peraturan</label>
-                        <input type="text" id="hk-title" placeholder="UU KBM UNS Nomor 01 Tahun 2026" required class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 bg-light text-sm focus:outline-none focus:border-primary">
+                        <input type="text" id="hk-title" placeholder="UU KBM UNS Nomor 01 Tahun 2026" required class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 bg-light text-sm focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary/25">
                     </div>
                     <div>
                         <label for="hk-subtitle" class="block text-xs font-bold uppercase tracking-wider mb-1.5">Tentang</label>
-                        <input type="text" id="hk-subtitle" placeholder="Tentang ..." required class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 bg-light text-sm focus:outline-none focus:border-primary">
+                        <input type="text" id="hk-subtitle" placeholder="Tentang ..." required class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 bg-light text-sm focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary/25">
                     </div>
                     <div>
                         <label for="hk-desc" class="block text-xs font-bold uppercase tracking-wider mb-1.5">Ringkasan Isi</label>
-                        <textarea id="hk-desc" rows="3" placeholder="Ringkasan pokok pengaturan..." required class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 bg-light text-sm focus:outline-none focus:border-primary"></textarea>
+                        <textarea id="hk-desc" rows="3" placeholder="Ringkasan pokok pengaturan..." required class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 bg-light text-sm focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary/25"></textarea>
                     </div>
                     <div class="grid grid-cols-2 gap-3">
                         <div>
                             <label for="hk-tgl-card" class="block text-xs font-bold uppercase tracking-wider mb-1.5">Tanggal Ringkas</label>
-                            <input type="text" id="hk-tgl-card" placeholder="Disahkan 10 Juni 2026" required class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 bg-light text-sm focus:outline-none focus:border-primary">
+                            <input type="text" id="hk-tgl-card" placeholder="Disahkan 10 Juni 2026" required class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 bg-light text-sm focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary/25">
                         </div>
                         <div>
                             <label for="hk-ttd" class="block text-xs font-bold uppercase tracking-wider mb-1.5">Penandatangan</label>
-                            <input type="text" id="hk-ttd" placeholder="Ketua Umum DEMA UNS 2026" required class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 bg-light text-sm focus:outline-none focus:border-primary">
+                            <input type="text" id="hk-ttd" placeholder="Ketua Umum DEMA UNS 2026" required class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 bg-light text-sm focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary/25">
                         </div>
                     </div>
                     <div>
                         <label for="hk-cabut" class="block text-xs font-bold uppercase tracking-wider mb-1.5">Mencabut (Opsional)</label>
-                        <input type="text" id="hk-cabut" placeholder="-" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 bg-light text-sm focus:outline-none focus:border-primary">
+                        <input type="text" id="hk-cabut" placeholder="-" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 bg-light text-sm focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary/25">
                     </div>
                     <div>
                         <label for="hk-file-upload" class="block text-xs font-bold uppercase tracking-wider mb-1.5">Unggah File PDF</label>
@@ -362,7 +362,7 @@
                     </div>
                     <div>
                         <label for="hk-file" class="block text-xs font-bold uppercase tracking-wider mb-1.5">Atau Path / URL PDF (Opsional)</label>
-                        <input type="text" id="hk-file" placeholder="assets/UU_KBM_UNS_NO_1_TAHUN_2026.pdf atau https://..." class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 bg-light text-sm focus:outline-none focus:border-primary">
+                        <input type="text" id="hk-file" placeholder="assets/UU_KBM_UNS_NO_1_TAHUN_2026.pdf atau https://..." class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 bg-light text-sm focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary/25">
                     </div>
                     <button type="submit" id="hk-submit-btn" class="w-full bg-primary hover:bg-dark text-white font-bold py-3 rounded-xl text-sm transition-colors cursor-pointer">
                         Simpan Produk Hukum
@@ -383,20 +383,20 @@
                 <form id="invite-admin-form" class="space-y-4">
                     <div>
                         <label for="inv-email" class="block text-xs font-bold uppercase tracking-wider mb-1.5">Email</label>
-                        <input type="email" id="inv-email" placeholder="pengurus@student.uns.ac.id" required class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 bg-light text-sm focus:outline-none focus:border-primary">
+                        <input type="email" id="inv-email" placeholder="pengurus@student.uns.ac.id" required class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 bg-light text-sm focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary/25">
                     </div>
                     <div>
                         <label for="inv-nama" class="block text-xs font-bold uppercase tracking-wider mb-1.5">Nama Lengkap</label>
-                        <input type="text" id="inv-nama" placeholder="Nama pengurus" required class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 bg-light text-sm focus:outline-none focus:border-primary">
+                        <input type="text" id="inv-nama" placeholder="Nama pengurus" required class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 bg-light text-sm focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary/25">
                     </div>
                     <div class="grid grid-cols-2 gap-3">
                         <div>
                             <label for="inv-jabatan" class="block text-xs font-bold uppercase tracking-wider mb-1.5">Jabatan</label>
-                            <input type="text" id="inv-jabatan" placeholder="Komisi II / Adkes" required class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 bg-light text-sm focus:outline-none focus:border-primary">
+                            <input type="text" id="inv-jabatan" placeholder="Komisi II / Adkes" required class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 bg-light text-sm focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary/25">
                         </div>
                         <div>
                             <label for="inv-role" class="block text-xs font-bold uppercase tracking-wider mb-1.5">Role</label>
-                            <select id="inv-role" required class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 bg-light text-sm font-medium focus:outline-none focus:border-primary">
+                            <select id="inv-role" required class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 bg-light text-sm font-medium focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary/25">
                                 <option value="komisi_1">Komisi 1 (Produk Hukum)</option>
                                 <option value="komisi_2">Komisi 2 (SAKTi)</option>
                                 <option value="komisi_3">Komisi 3 (Kalender Agenda)</option>
@@ -451,7 +451,7 @@
                 </div>
                 <div>
                     <label for="edit-status" class="block text-xs font-bold uppercase tracking-wider mb-1.5">Status Tindak Lanjut</label>
-                    <select id="edit-status" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 bg-light text-sm font-semibold focus:outline-none focus:border-primary">
+                    <select id="edit-status" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 bg-light text-sm font-semibold focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary/25">
                         <option value="Verifikasi Admin">Verifikasi Admin</option>
                         <option value="Proses">Proses</option>
                         <option value="Selesai">Selesai</option>
@@ -459,7 +459,7 @@
                 </div>
                 <div>
                     <label for="edit-penjelasan" class="block text-xs font-bold uppercase tracking-wider mb-1.5">Tindak Lanjut &amp; Penjelasan Resmi</label>
-                    <textarea id="edit-penjelasan" rows="4" placeholder="Tuliskan tanggapan atau hasil tindak lanjut..." class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 bg-light text-sm focus:outline-none focus:border-primary"></textarea>
+                    <textarea id="edit-penjelasan" rows="4" placeholder="Tuliskan tanggapan atau hasil tindak lanjut..." class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 bg-light text-sm focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary/25"></textarea>
                 </div>
                 <div>
                     <label for="edit-penjelasan-foto" class="block text-xs font-bold uppercase tracking-wider mb-1.5">Lampiran Foto Tindak Lanjut (Opsional)</label>
@@ -493,7 +493,7 @@
                 </p>
                 <div>
                     <label for="del-reason" class="block text-xs font-bold uppercase tracking-wider mb-1.5">Alasan Penghapusan (Opsional)</label>
-                    <input type="text" id="del-reason" maxlength="200" placeholder="Contoh: Duplikat / Spam / Pengujian" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 bg-light text-sm focus:outline-none focus:border-primary">
+                    <input type="text" id="del-reason" maxlength="200" placeholder="Contoh: Duplikat / Spam / Pengujian" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 bg-light text-sm focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary/25">
                 </div>
                 <div class="flex justify-end gap-2.5 pt-2">
                     <button type="button" id="cancel-delete-modal" class="px-4 py-2 rounded-xl border border-stone-200 text-xs font-bold hover:bg-stone-100 cursor-pointer">Batal</button>
@@ -989,7 +989,7 @@
             }
 
             const logList = document.getElementById('audit-logs-list');
-            logList.innerHTML = '<p class="text-xs text-stone-400">Memuat riwayat...</p>';
+            logList.innerHTML = '<p class="text-xs text-stone-500">Memuat riwayat...</p>';
             const { data: logs, error: logErr } = await sbClient
                 .from('sakti_audit_logs')
                 .select('*')
@@ -1024,7 +1024,7 @@
                     left.appendChild(r);
                 }
                 const right = document.createElement('span');
-                right.className = 'text-xs text-stone-400 shrink-0';
+                right.className = 'text-xs text-stone-500 shrink-0';
                 right.textContent = new Date(log.created_at).toLocaleString('id-ID');
                 row.append(left, right);
                 logList.appendChild(row);

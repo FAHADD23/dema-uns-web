@@ -65,7 +65,7 @@
                 <a href="/" class="hover:text-accent transition-colors pb-0.5">Beranda</a>
 
                 <div class="relative group">
-                    <button type="button" class="hover:text-accent transition-colors pb-0.5 flex items-center gap-1.5 focus:outline-none">
+                    <button type="button" class="hover:text-accent transition-colors pb-0.5 flex items-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-primary rounded-lg">
                         <span>Anggota</span>
                         <svg class="w-3.5 h-3.5 transition-transform group-hover:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
@@ -89,7 +89,7 @@
                 <a href="/produk-hukum" class="text-accent border-b-2 border-accent pb-0.5">Produk Hukum</a>
             </div>
 
-            <button type="button" onclick="toggleMobileMenu()" aria-label="Buka menu navigasi" class="md:hidden text-white hover:text-accent p-1.5 focus:outline-none">
+            <button type="button" onclick="toggleMobileMenu()" aria-label="Buka menu navigasi" class="md:hidden text-white hover:text-accent p-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-primary rounded-lg">
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
                 </svg>
@@ -137,11 +137,11 @@
 
             <div class="grid grid-cols-3 gap-4 mt-12 pt-8 border-t border-white/10 max-w-xl mx-auto">
                 <div class="p-3.5 rounded-xl bg-white/5 border border-white/10">
-                    <p id="stat-total" class="text-accent text-lg sm:text-xl font-extrabold">6</p>
+                    <p id="stat-total" class="text-accent text-lg sm:text-xl font-extrabold tabular-nums">6</p>
                     <p class="text-xs text-white/70 mt-0.5">Dokumen Resmi</p>
                 </div>
                 <div class="p-3.5 rounded-xl bg-white/5 border border-white/10">
-                    <p id="stat-berlaku" class="text-accent text-lg sm:text-xl font-extrabold">6</p>
+                    <p id="stat-berlaku" class="text-accent text-lg sm:text-xl font-extrabold tabular-nums">6</p>
                     <p class="text-xs text-white/70 mt-0.5">Status Berlaku</p>
                 </div>
                 <div class="p-3.5 rounded-xl bg-white/5 border border-white/10">
@@ -161,14 +161,14 @@
                 <div class="grid grid-cols-1 md:grid-cols-12 gap-3.5">
                     <div class="md:col-span-6 relative">
                         <label for="search-input" class="sr-only">Cari produk hukum</label>
-                        <svg class="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <svg class="w-4 h-4 text-stone-500 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
                         </svg>
-                        <input type="text" id="search-input" maxlength="100" placeholder="Cari judul, nomor, atau kata kunci regulasi..." class="w-full bg-light border border-stone-200 rounded-xl px-4 py-2.5 pl-10 text-sm focus:outline-none focus:border-primary">
+                        <input type="text" id="search-input" maxlength="100" placeholder="Cari judul, nomor, atau kata kunci regulasi..." class="w-full bg-light border border-stone-200 rounded-xl px-4 py-2.5 pl-10 text-sm focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary/25">
                     </div>
                     <div class="md:col-span-3">
                         <label for="category-filter" class="sr-only">Jenis peraturan</label>
-                        <select id="category-filter" class="w-full bg-light border border-stone-200 rounded-xl px-3.5 py-2.5 text-sm font-medium text-stone-700 focus:outline-none focus:border-primary cursor-pointer">
+                        <select id="category-filter" class="w-full bg-light border border-stone-200 rounded-xl px-3.5 py-2.5 text-sm font-medium text-stone-700 focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary/25 cursor-pointer">
                             <option value="all">Semua Jenis</option>
                             <option value="adart">AD/ART KBM UNS</option>
                             <option value="uu">Undang-Undang (UU)</option>
@@ -177,7 +177,7 @@
                     </div>
                     <div class="md:col-span-3">
                         <label for="status-filter" class="sr-only">Status</label>
-                        <select id="status-filter" class="w-full bg-light border border-stone-200 rounded-xl px-3.5 py-2.5 text-sm font-medium text-stone-700 focus:outline-none focus:border-primary cursor-pointer">
+                        <select id="status-filter" class="w-full bg-light border border-stone-200 rounded-xl px-3.5 py-2.5 text-sm font-medium text-stone-700 focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary/25 cursor-pointer">
                             <option value="all">Semua Status</option>
                             <option value="berlaku">Berlaku</option>
                             <option value="dicabut">Dicabut</option>
@@ -200,7 +200,7 @@
     <!-- Modal Detail Metadata -->
     <div id="detail-modal" class="fixed inset-0 z-[60] hidden items-center justify-center bg-black/65 backdrop-blur-sm p-4">
         <div role="dialog" aria-modal="true" aria-labelledby="m-title" class="bg-white rounded-2xl max-w-xl w-full max-h-[85vh] overflow-y-auto p-6 sm:p-8 shadow-2xl relative border border-stone-200">
-            <button type="button" data-close="detail-modal" aria-label="Tutup" class="absolute top-4 right-4 text-stone-400 hover:text-dark p-1.5 rounded-lg hover:bg-stone-100">
+            <button type="button" data-close="detail-modal" aria-label="Tutup" class="absolute top-4 right-4 text-stone-500 hover:text-dark p-1.5 rounded-lg hover:bg-stone-100">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
             </button>
 
@@ -286,7 +286,7 @@
                     </div>
                 </div>
             </div>
-            <div class="border-t border-white/10 pt-6 flex flex-col sm:flex-row justify-between items-center text-xs text-white/50">
+            <div class="border-t border-white/10 pt-6 flex flex-col sm:flex-row justify-between items-center text-xs text-white/75">
                 <p>&copy; 2026 Dewan Mahasiswa Universitas Sebelas Maret.</p>
                 <p class="mt-1 sm:mt-0">Parlemen Berdikari</p>
             </div>
@@ -298,7 +298,7 @@
         <div id="wa-panel" class="hidden flex-col gap-2.5 bg-primary border border-white/15 p-4 rounded-2xl shadow-xl mb-2.5 w-72 text-white">
             <div class="border-b border-white/10 pb-2 flex items-center justify-between">
                 <span class="text-xs font-bold uppercase tracking-wider text-accent">Narahubung DEMA UNS</span>
-                <button type="button" onclick="toggleWaPanel()" aria-label="Tutup panel kontak" class="text-white/60 hover:text-white">
+                <button type="button" onclick="toggleWaPanel()" aria-label="Tutup panel kontak" class="text-white/75 hover:text-white">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
                 </button>
             </div>
@@ -458,7 +458,7 @@
                     <div class="flex flex-wrap items-center gap-2">
                         <span class="${statusCls} text-xs font-bold px-2.5 py-0.5 rounded-md border">${isDicabut ? 'Dicabut' : 'Berlaku'}</span>
                         <span class="bg-primary text-accent text-xs font-bold px-2.5 py-0.5 rounded-md">${escapeHTML(d.catLabel)}</span>
-                        <span class="text-xs text-stone-400 font-medium">${escapeHTML(d.tanggalCard)}</span>
+                        <span class="text-xs text-stone-500 font-medium">${escapeHTML(d.tanggalCard)}</span>
                     </div>
                     <h3>
                         <button type="button" data-detail="${escapeHTML(d.id)}" class="text-left text-base sm:text-lg font-bold text-dark hover:text-primary transition-colors">${escapeHTML(d.title)}</button>
