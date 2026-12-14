@@ -35,22 +35,29 @@
         return;
     }
 
-    function injectLenisStyles() {
-        if (document.getElementById('lenis-base-css')) return;
+    function injectEnhancedStyles() {
+        if (document.getElementById('dema-motion-css')) return;
         const style = document.createElement('style');
-        style.id = 'lenis-base-css';
+        style.id = 'dema-motion-css';
         style.textContent = [
             'html.lenis, html.lenis body { height: auto; }',
             '.lenis.lenis-smooth { scroll-behavior: auto !important; }',
             '.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }',
-            '.lenis.lenis-stopped { overflow: clip; }'
+            '.lenis.lenis-stopped { overflow: clip; }',
+            '.magic-card { position: relative; overflow: hidden; }',
+            '.magic-card::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 0.25s ease; background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), rgba(127, 1, 31, 0.065), transparent 70%); }',
+            '.magic-card:hover::before { opacity: 1; }',
+            '.shiny-cta { position: relative; overflow: hidden; }',
+            '.shiny-cta::after { content: ""; position: absolute; inset: 0; transform: translateX(-120%) skewX(-20deg); background: linear-gradient(90deg, transparent, rgba(255,255,255,0.45), transparent); transition: transform 0.65s ease; pointer-events: none; }',
+            '.shiny-cta:hover::after { transform: translateX(120%) skewX(-20deg); }',
+            '.bg-dot-subtle { background-image: radial-gradient(rgba(34, 3, 10, 0.08) 1px, transparent 1px); background-size: 24px 24px; }'
         ].join('\n');
         document.head.appendChild(style);
     }
 
     function initLenis(gsapRef, stRef) {
         if (typeof window.Lenis !== 'function') return null;
-        injectLenisStyles();
+        injectEnhancedStyles();
         const lenis = new window.Lenis({
             duration: 1.15,
             easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
@@ -96,12 +103,13 @@
             const uniqueTargets = Array.from(new Set(heroTargets)).filter((el) => !el.classList.contains('lg:col-span-7'));
             if (uniqueTargets.length > 0) {
                 gsapRef.from(uniqueTargets.slice(0, 6), {
-                    y: 20,
+                    y: 18,
                     opacity: 0,
-                    duration: 0.7,
+                    filter: 'blur(6px)',
+                    duration: 0.72,
                     stagger: 0.08,
                     ease: 'power3.out',
-                    clearProps: 'transform,opacity'
+                    clearProps: 'transform,opacity,filter'
                 });
             }
 
@@ -156,6 +164,19 @@
         }
 
         if (window.matchMedia && window.matchMedia('(hover: hover)').matches) {
+            document.querySelectorAll('a[href="/sakti"].bg-accent, a[href="/form-sakti"]').forEach((cta) => {
+                cta.classList.add('shiny-cta');
+            });
+
+            document.querySelectorAll('#struktur a, .bg-white.rounded-2xl.border').forEach((card) => {
+                card.classList.add('magic-card');
+                card.addEventListener('pointermove', (e) => {
+                    const rect = card.getBoundingClientRect();
+                    card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+                    card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+                }, { passive: true });
+            });
+
             const tactileEls = document.querySelectorAll('#struktur a, a[href="/sakti"].bg-accent, a[href="/form-sakti"]');
             tactileEls.forEach((el) => {
                 el.addEventListener('pointerenter', () => {

@@ -139,18 +139,18 @@
                 </a>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-2xl mx-auto pt-8 border-t border-white/10 text-left sm:text-center">
-                <div class="p-3.5 rounded-xl bg-white/5 border border-white/10">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 max-w-2xl mx-auto pt-8 border-t border-white/15 text-left sm:text-center">
+                <div>
                     <p class="text-accent font-bold text-sm">Kerahasiaan Terjamin</p>
-                    <p class="text-xs text-white/70 mt-0.5">Identitas Pelapor Dilindungi</p>
+                    <p class="text-xs text-white/75 mt-1">Identitas Pelapor Dilindungi</p>
                 </div>
-                <div class="p-3.5 rounded-xl bg-white/5 border border-white/10">
+                <div>
                     <p class="text-accent font-bold text-sm">Pemantauan Terbuka</p>
-                    <p class="text-xs text-white/70 mt-0.5">Status Tindak Lanjut Publik</p>
+                    <p class="text-xs text-white/75 mt-1">Status Tindak Lanjut Publik</p>
                 </div>
-                <div class="p-3.5 rounded-xl bg-white/5 border border-white/10">
+                <div>
                     <p class="text-accent font-bold text-sm">Advokasi Langsung</p>
-                    <p class="text-xs text-white/70 mt-0.5">Dikawal Komisi II DEMA UNS</p>
+                    <p class="text-xs text-white/75 mt-1">Dikawal Komisi II DEMA UNS</p>
                 </div>
             </div>
         </div>
@@ -164,25 +164,25 @@
                 <h2 class="text-2xl sm:text-3xl font-extrabold text-dark mt-1">Alur Pengawalan Laporan</h2>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-                <div class="bg-light p-6 rounded-2xl border border-stone-200/80">
-                    <div class="w-9 h-9 bg-primary text-accent font-bold text-sm rounded-lg flex items-center justify-center mb-4">01</div>
-                    <h3 class="text-base font-bold text-dark mb-1.5">Pengisian Formulir</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="border-t-2 border-primary pt-5">
+                    <span class="text-xs font-bold uppercase tracking-widest text-primary">Tahap 1</span>
+                    <h3 class="text-base font-bold text-dark mt-1.5 mb-1.5">Pengisian Formulir</h3>
                     <p class="text-xs text-stone-600 leading-relaxed">Mahasiswa mengisi formulir pengaduan secara lengkap beserta bukti pendukung dan verifikasi KTM.</p>
                 </div>
-                <div class="bg-light p-6 rounded-2xl border border-stone-200/80">
-                    <div class="w-9 h-9 bg-primary text-accent font-bold text-sm rounded-lg flex items-center justify-center mb-4">02</div>
-                    <h3 class="text-base font-bold text-dark mb-1.5">Verifikasi Berkas</h3>
+                <div class="border-t-2 border-primary pt-5">
+                    <span class="text-xs font-bold uppercase tracking-widest text-primary">Tahap 2</span>
+                    <h3 class="text-base font-bold text-dark mt-1.5 mb-1.5">Verifikasi Berkas</h3>
                     <p class="text-xs text-stone-600 leading-relaxed">Komisi II memeriksa keabsahan laporan, memvalidasi bukti, dan mengklasifikasikan pokok masalah.</p>
                 </div>
-                <div class="bg-light p-6 rounded-2xl border border-stone-200/80">
-                    <div class="w-9 h-9 bg-primary text-accent font-bold text-sm rounded-lg flex items-center justify-center mb-4">03</div>
-                    <h3 class="text-base font-bold text-dark mb-1.5">Advokasi &amp; Audiensi</h3>
+                <div class="border-t-2 border-stone-300 pt-5">
+                    <span class="text-xs font-bold uppercase tracking-widest text-stone-500">Tahap 3</span>
+                    <h3 class="text-base font-bold text-dark mt-1.5 mb-1.5">Advokasi &amp; Audiensi</h3>
                     <p class="text-xs text-stone-600 leading-relaxed">DEMA UNS menyusun kajian dan mengawal penyelesaian masalah bersama jajaran dekanat atau rektorat.</p>
                 </div>
-                <div class="bg-light p-6 rounded-2xl border border-stone-200/80">
-                    <div class="w-9 h-9 bg-primary text-accent font-bold text-sm rounded-lg flex items-center justify-center mb-4">04</div>
-                    <h3 class="text-base font-bold text-dark mb-1.5">Publikasi Tindak Lanjut</h3>
+                <div class="border-t-2 border-stone-300 pt-5">
+                    <span class="text-xs font-bold uppercase tracking-widest text-stone-500">Tahap 4</span>
+                    <h3 class="text-base font-bold text-dark mt-1.5 mb-1.5">Publikasi Tindak Lanjut</h3>
                     <p class="text-xs text-stone-600 leading-relaxed">Perkembangan advokasi dan hasil penyelesaian diperbarui pada tabel transparansi di bawah ini.</p>
                 </div>
             </div>
@@ -202,19 +202,19 @@
             <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-10">
                 <div class="bg-white rounded-2xl p-6 border border-stone-200 shadow-sm">
                     <p class="text-xs text-stone-500 font-semibold uppercase tracking-wider">Total Laporan</p>
-                    <p class="text-3xl sm:text-4xl font-extrabold text-primary mt-2" id="stat-total">0</p>
+                    <p class="text-3xl sm:text-4xl font-extrabold text-primary tabular-nums mt-2" id="stat-total">0</p>
                 </div>
                 <div class="bg-white rounded-2xl p-6 border border-stone-200 shadow-sm">
                     <p class="text-xs text-stone-500 font-semibold uppercase tracking-wider">Dalam Proses</p>
-                    <p class="text-3xl sm:text-4xl font-extrabold text-amber-600 mt-2" id="stat-proses">0</p>
+                    <p class="text-3xl sm:text-4xl font-extrabold text-amber-600 tabular-nums mt-2" id="stat-proses">0</p>
                 </div>
                 <div class="bg-white rounded-2xl p-6 border border-stone-200 shadow-sm">
                     <p class="text-xs text-stone-500 font-semibold uppercase tracking-wider">Laporan Selesai</p>
-                    <p class="text-3xl sm:text-4xl font-extrabold text-emerald-600 mt-2" id="stat-selesai">0</p>
+                    <p class="text-3xl sm:text-4xl font-extrabold text-emerald-600 tabular-nums mt-2" id="stat-selesai">0</p>
                 </div>
                 <div class="bg-white rounded-2xl p-6 border border-stone-200 shadow-sm">
                     <p class="text-xs text-stone-500 font-semibold uppercase tracking-wider">Penyelesaian</p>
-                    <p class="text-3xl sm:text-4xl font-extrabold text-dark mt-2"><span id="stat-persen">0</span>%</p>
+                    <p class="text-3xl sm:text-4xl font-extrabold text-dark tabular-nums mt-2"><span id="stat-persen">0</span>%</p>
                 </div>
             </div>
 
