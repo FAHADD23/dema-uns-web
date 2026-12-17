@@ -41,18 +41,6 @@
             btn.setAttribute('aria-expanded', 'false');
         };
 
-        btn.addEventListener('click', (e) => {
-            e.stopPropagation();
-            const isHidden = sheet.classList.contains('hidden');
-            if (isHidden) {
-                sheet.classList.remove('hidden');
-                sheet.classList.add('flex');
-                btn.setAttribute('aria-expanded', 'true');
-            } else {
-                closeSheet();
-            }
-        });
-
         document.addEventListener('click', (e) => {
             const dock = document.getElementById('mobile-dock');
             if (dock && !dock.contains(e.target)) {
@@ -65,9 +53,17 @@
         });
     }
 
+    function onReady(fn) {
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', fn);
+        } else {
+            fn();
+        }
+    }
+
     const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (prefersReduced) {
-        document.addEventListener('DOMContentLoaded', () => {
+        onReady(() => {
             initNavbarScroll(null);
             initMobileDock();
         });
@@ -228,7 +224,7 @@
         }
     }
 
-    document.addEventListener('DOMContentLoaded', () => {
+    onReady(() => {
         const { gsapRef, stRef } = initGsap();
         const lenis = initLenis(gsapRef, stRef);
         initNavbarScroll(lenis);
