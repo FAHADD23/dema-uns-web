@@ -438,10 +438,15 @@
 
                 try {
                     localStorage.setItem('sakti_last_submit', String(Date.now()));
+                    sessionStorage.setItem('sakti_last_receipt', JSON.stringify({
+                        token: supabasePayload.token,
+                        judul: supabasePayload.judul,
+                        jenis: supabasePayload.jenis,
+                        submittedAt: new Date().toISOString()
+                    }));
                 } catch (err) {}
-                alert('Laporan berhasil dikirim. Terima kasih, aspirasi Anda akan segera diverifikasi oleh Komisi II DEMA UNS.');
                 document.getElementById('form-sakti').reset();
-                window.location.href = '/sakti';
+                window.location.href = '/sakti-berhasil?kode=' + encodeURIComponent(supabasePayload.token);
             } catch (err) {
                 const msg = (err && err.message && err.message.includes('3 menit'))
                     ? err.message
