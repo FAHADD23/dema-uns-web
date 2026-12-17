@@ -105,7 +105,7 @@
     class="bg-light text-dark font-sans antialiased selection:bg-primary selection:text-accent min-h-screen flex flex-col justify-between">
 
     <!-- Navbar -->
-    <header id="navbar" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[94%] max-w-7xl transition-all duration-300">
+    <header id="navbar" class="hidden md:block fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[94%] max-w-7xl transition-all duration-300">
         <nav class="bg-primary/75 backdrop-blur-xl border border-white/20 shadow-[0_8px_32px_rgba(34,3,10,0.28)] rounded-full px-5 sm:px-7 h-16 flex items-center justify-between">
             <a href="/" class="flex items-center gap-3 shrink-0">
                 <img src="assets/logo-dema.png" alt="Logo DEMA UNS" class="w-9 h-9 object-contain">
@@ -167,8 +167,44 @@
         </div>
     </header>
 
+    <!-- Mobile Bottom Glass Dock -->
+    <nav id="mobile-dock" aria-label="Navigasi Mobile" class="md:hidden fixed bottom-4 left-1/2 -translate-x-1/2 z-50 w-[94%] max-w-md">
+        <div id="mobile-anggota-sheet" class="hidden flex-col gap-1 mb-2.5 bg-primary/95 backdrop-blur-xl border border-white/20 rounded-3xl p-3 shadow-2xl">
+            <p class="px-3.5 pt-1 pb-1.5 text-[11px] font-bold uppercase tracking-widest text-accent/80 border-b border-white/10">Struktur &amp; Anggota</p>
+            <a href="/ketua-umum" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-white/15 text-accent">Ketua Umum</a>
+            <a href="/sekjen" class="px-3.5 py-2 rounded-xl text-xs text-white/90 hover:bg-white/10 hover:text-accent transition-colors">Sekretaris Jenderal</a>
+            <a href="/komisi-1" class="px-3.5 py-2 rounded-xl text-xs text-white/90 hover:bg-white/10 hover:text-accent transition-colors">Komisi 1 — Legislasi</a>
+            <a href="/komisi-2" class="px-3.5 py-2 rounded-xl text-xs text-white/90 hover:bg-white/10 hover:text-accent transition-colors">Komisi 2 — Aspirasi &amp; Kelembagaan</a>
+            <a href="/komisi-3" class="px-3.5 py-2 rounded-xl text-xs text-white/90 hover:bg-white/10 hover:text-accent transition-colors">Komisi 3 — Pengawasan</a>
+            <a href="/biro-po" class="px-3.5 py-2 rounded-xl text-xs text-white/90 hover:bg-white/10 hover:text-accent transition-colors">Biro Pengembangan Organisasi</a>
+            <a href="/biro-adkes" class="px-3.5 py-2 rounded-xl text-xs text-white/90 hover:bg-white/10 hover:text-accent transition-colors">Biro Administrasi &amp; Kesekretariatan</a>
+        </div>
+        <div class="bg-primary/85 backdrop-blur-xl border border-white/20 shadow-[0_10px_32px_rgba(34,3,10,0.38)] rounded-full px-2 py-1.5 grid grid-cols-5 items-center">
+            <a href="/" class="flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-full text-white/80 hover:text-accent font-medium text-[11px] transition-colors">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+                <span>Beranda</span>
+            </a>
+            <button type="button" id="mobile-anggota-btn" aria-expanded="false" aria-controls="mobile-anggota-sheet" class="flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-full bg-white/15 text-accent font-bold text-[11px]">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                <span>Anggota</span>
+            </button>
+            <a href="/sakti" class="flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-full text-white/80 hover:text-accent font-medium text-[11px] transition-colors">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z"/></svg>
+                <span>SAKTi</span>
+            </a>
+            <a href="/aktivitas" class="flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-full text-white/80 hover:text-accent font-medium text-[11px] transition-colors">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                <span>Aktivitas</span>
+            </a>
+            <a href="/produk-hukum" class="flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-full text-white/80 hover:text-accent font-medium text-[11px] transition-colors">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                <span>Hukum</span>
+            </a>
+        </div>
+    </nav>
+
     <!-- Hero -->
-    <section class="relative bg-dark text-white pt-28 pb-16 overflow-hidden text-center border-b border-white/10">
+    <section class="relative bg-dark text-white pt-14 pb-16 md:pt-28 overflow-hidden text-center border-b border-white/10">
         <div class="absolute inset-0 z-0 pointer-events-none">
             <img src="assets/foto-parlemen.webp" alt="" class="w-full h-full object-cover object-[center_40%] opacity-15 mix-blend-luminosity">
             <div class="absolute inset-0 bg-gradient-to-r from-dark via-dark/95 to-primary/40"></div>
@@ -235,7 +271,7 @@
     </main>
 
     <!-- Footer -->
-    <footer class="bg-primary text-white py-8 border-t border-accent/25">
+    <footer class="bg-primary text-white pt-8 pb-28 md:pb-8 border-t border-accent/25">
         <div
             class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-2 text-xs text-white/75">
             <p>&copy; 2026 Dewan Mahasiswa Universitas Sebelas Maret.</p>

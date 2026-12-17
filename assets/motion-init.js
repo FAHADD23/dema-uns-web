@@ -29,9 +29,48 @@
         }
     }
 
+    function initMobileDock() {
+        const btn = document.getElementById('mobile-anggota-btn');
+        const sheet = document.getElementById('mobile-anggota-sheet');
+        if (!btn || !sheet || btn.dataset.dockBound === '1') return;
+        btn.dataset.dockBound = '1';
+
+        const closeSheet = () => {
+            sheet.classList.add('hidden');
+            sheet.classList.remove('flex');
+            btn.setAttribute('aria-expanded', 'false');
+        };
+
+        btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const isHidden = sheet.classList.contains('hidden');
+            if (isHidden) {
+                sheet.classList.remove('hidden');
+                sheet.classList.add('flex');
+                btn.setAttribute('aria-expanded', 'true');
+            } else {
+                closeSheet();
+            }
+        });
+
+        document.addEventListener('click', (e) => {
+            const dock = document.getElementById('mobile-dock');
+            if (dock && !dock.contains(e.target)) {
+                closeSheet();
+            }
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeSheet();
+        });
+    }
+
     const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (prefersReduced) {
-        document.addEventListener('DOMContentLoaded', () => initNavbarScroll(null));
+        document.addEventListener('DOMContentLoaded', () => {
+            initNavbarScroll(null);
+            initMobileDock();
+        });
         return;
     }
 
@@ -193,6 +232,7 @@
         const { gsapRef, stRef } = initGsap();
         const lenis = initLenis(gsapRef, stRef);
         initNavbarScroll(lenis);
+        initMobileDock();
         initMotion();
     });
 })();
